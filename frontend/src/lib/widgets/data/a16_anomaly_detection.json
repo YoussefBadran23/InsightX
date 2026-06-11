@@ -1,0 +1,139 @@
+{
+  "widget": "a16",
+  "title": "Anomaly Detection",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "summary": {
+    "total_days_analyzed": 548,
+    "anomalies_detected": 23,
+    "anomaly_rate_pct": 4.2,
+    "spikes": 14,
+    "dips": 9,
+    "method": "IQR + Z-Score ensemble",
+    "z_threshold": 2.5,
+    "baseline_daily_revenue": 12847.35,
+    "upper_bound": 31200.0,
+    "lower_bound": 0.0,
+    "worst_spike": { "date": "2025-11-28", "revenue": 45230.12, "z_score": 4.21, "label": "Black Friday" },
+    "worst_dip":  { "date": "2026-01-07", "revenue": 4689.37,  "z_score": -3.08, "label": null }
+  },
+  "daily": [
+    {
+      "date": "2025-11-25",
+      "revenue": 11865.10,
+      "is_anomaly": false,
+      "z_score": 0.12,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2025-11-26",
+      "revenue": 12100.50,
+      "is_anomaly": false,
+      "z_score": 0.3,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2025-11-27",
+      "revenue": 15600.00,
+      "is_anomaly": false,
+      "z_score": 1.2,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2025-11-28",
+      "revenue": 45230.12,
+      "is_anomaly": true,
+      "z_score": 4.21,
+      "type": "spike",
+      "severity": "high",
+      "label": "Black Friday"
+    },
+    {
+      "date": "2025-11-29",
+      "revenue": 28400.00,
+      "is_anomaly": false,
+      "z_score": 1.8,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2025-11-30",
+      "revenue": 14200.00,
+      "is_anomaly": false,
+      "z_score": 0.5,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2026-01-05",
+      "revenue": 12800.00,
+      "is_anomaly": false,
+      "z_score": 0.1,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2026-01-06",
+      "revenue": 9500.00,
+      "is_anomaly": false,
+      "z_score": -1.2,
+      "type": null,
+      "severity": null,
+      "label": null
+    },
+    {
+      "date": "2026-01-07",
+      "revenue": 4689.37,
+      "is_anomaly": true,
+      "z_score": -3.08,
+      "type": "dip",
+      "severity": "high",
+      "label": null
+    },
+    {
+      "date": "2026-01-08",
+      "revenue": 11500.00,
+      "is_anomaly": false,
+      "z_score": -0.4,
+      "type": null,
+      "severity": null,
+      "label": null
+    }
+  ],
+  "anomalies": [
+    {
+      "date": "2025-11-28",
+      "revenue": 45230.12,
+      "expected": 12847.35,
+      "deviation_pct": 252.1,
+      "z_score": 4.21,
+      "type": "spike",
+      "severity": "high",
+      "label": "Black Friday"
+    },
+    {
+      "date": "2026-01-07",
+      "revenue": 4689.37,
+      "expected": 12847.35,
+      "deviation_pct": -63.5,
+      "z_score": -3.08,
+      "type": "dip",
+      "severity": "high",
+      "label": null
+    }
+  ],
+  "monthly_summary": [
+    { "month": "2024-12", "spikes": 2, "dips": 0, "net_anomalies": 2 },
+    { "month": "2025-11", "spikes": 4, "dips": 0, "net_anomalies": 4 },
+    { "month": "2026-01", "spikes": 0, "dips": 2, "net_anomalies": 2 }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "widget": "c03",
+  "title": "Geo Distribution",
+  "summary": { "top_city": "New York", "top_city_customers": 1250 },
+  "geo_chart": [
+    { "city": "New York", "customers": 1250, "rank": 1 },
+    { "city": "Los Angeles", "customers": 980, "rank": 2 },
+    { "city": "London", "customers": 850, "rank": 3 },
+    { "city": "Dubai", "customers": 620, "rank": 4 },
+    { "city": "Sydney", "customers": 410, "rank": 5 }
+  ],
+  "regional_ledger": [
+    { "city": "New York", "region": "NA", "customers": 1250, "active_rate_pct": 85.0 },
+    { "city": "Los Angeles", "region": "NA", "customers": 980, "active_rate_pct": 82.5 },
+    { "city": "London", "region": "EU", "customers": 850, "active_rate_pct": 78.0 },
+    { "city": "Dubai", "region": "MENA", "customers": 620, "active_rate_pct": 88.2 },
+    { "city": "Sydney", "region": "APAC", "customers": 410, "active_rate_pct": 75.4 }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "widget": "a01",
+  "view": "Daily Transaction Ledger & Order Volume Distribution",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "rule": "Returned == No AND Order Status != cancelled; order = distinct Order ID",
+  "high_ticket_usd": 300.0,
+  "drill_month": "2026-01",
+  "summary": {
+    "drill_label": "Jan 2026",
+    "prev_label": "Dec 2025",
+    "drill_revenue": 403014.15,
+    "prev_revenue": 611798.71,
+    "delta": -208784.56,
+    "drill_orders": 1189,
+    "prev_orders": 1976,
+    "drill_aov": 338.95,
+    "high_ticket": 365,
+    "low_ticket": 824,
+    "peak_day": {
+      "date": "2026-01-25",
+      "orders": 54,
+      "high_ticket": 15,
+      "low_ticket": 39,
+      "revenue": 21499.61,
+      "aov": 398.14
+    },
+    "slow_day": {
+      "date": "2026-01-07",
+      "orders": 25,
+      "high_ticket": 4,
+      "low_ticket": 21,
+      "revenue": 4689.37,
+      "aov": 187.57
+    },
+    "days": 31
+  },
+  "daily": [
+    {
+      "date": "2026-01-01",
+      "orders": 35,
+      "high_ticket": 10,
+      "low_ticket": 25,
+      "revenue": 12603.69,
+      "aov": 360.11
+    },
+    {
+      "date": "2026-01-02",
+      "orders": 38,
+      "high_ticket": 16,
+      "low_ticket": 22,
+      "revenue": 16169.53,
+      "aov": 425.51
+    },
+    {
+      "date": "2026-01-03",
+      "orders": 46,
+      "high_ticket": 15,
+      "low_ticket": 31,
+      "revenue": 13728.54,
+      "aov": 298.45
+    },
+    {
+      "date": "2026-01-04",
+      "orders": 51,
+      "high_ticket": 13,
+      "low_ticket": 38,
+      "revenue": 18143.69,
+      "aov": 355.76
+    },
+    {
+      "date": "2026-01-05",
+      "orders": 42,
+      "high_ticket": 12,
+      "low_ticket": 30,
+      "revenue": 13607.45,
+      "aov": 323.99
+    },
+    {
+      "date": "2026-01-06",
+      "orders": 26,
+      "high_ticket": 11,
+      "low_ticket": 15,
+      "revenue": 14218.29,
+      "aov": 546.86
+    },
+    {
+      "date": "2026-01-07",
+      "orders": 25,
+      "high_ticket": 4,
+      "low_ticket": 21,
+      "revenue": 4689.37,
+      "aov": 187.57
+    },
+    {
+      "date": "2026-01-08",
+      "orders": 46,
+      "high_ticket": 14,
+      "low_ticket": 32,
+      "revenue": 15371.67,
+      "aov": 334.17
+    },
+    {
+      "date": "2026-01-09",
+      "orders": 36,
+      "high_ticket": 14,
+      "low_ticket": 22,
+      "revenue": 11402.63,
+      "aov": 316.74
+    },
+    {
+      "date": "2026-01-10",
+      "orders": 37,
+      "high_ticket": 12,
+      "low_ticket": 25,
+      "revenue": 12783.35,
+      "aov": 345.5
+    },
+    {
+      "date": "2026-01-11",
+      "orders": 41,
+      "high_ticket": 18,
+      "low_ticket": 23,
+      "revenue": 19029.43,
+      "aov": 464.13
+    },
+    {
+      "date": "2026-01-12",
+      "orders": 21,
+      "high_ticket": 11,
+      "low_ticket": 10,
+      "revenue": 13891.31,
+      "aov": 661.49
+    },
+    {
+      "date": "2026-01-13",
+      "orders": 37,
+      "high_ticket": 12,
+      "low_ticket": 25,
+      "revenue": 10578.55,
+      "aov": 285.91
+    },
+    {
+      "date": "2026-01-14",
+      "orders": 43,
+      "high_ticket": 9,
+      "low_ticket": 34,
+      "revenue": 9664.26,
+      "aov": 224.75
+    },
+    {
+      "date": "2026-01-15",
+      "orders": 36,
+      "high_ticket": 12,
+      "low_ticket": 24,
+      "revenue": 11556.1,
+      "aov": 321.0
+    },
+    {
+      "date": "2026-01-16",
+      "orders": 42,
+      "high_ticket": 8,
+      "low_ticket": 34,
+      "revenue": 8528.65,
+      "aov": 203.06
+    },
+    {
+      "date": "2026-01-17",
+      "orders": 41,
+      "high_ticket": 11,
+      "low_ticket": 30,
+      "revenue": 9454.75,
+      "aov": 230.6
+    },
+    {
+      "date": "2026-01-18",
+      "orders": 49,
+      "high_ticket": 15,
+      "low_ticket": 34,
+      "revenue": 18719.29,
+      "aov": 382.03
+    },
+    {
+      "date": "2026-01-19",
+      "orders": 28,
+      "high_ticket": 7,
+      "low_ticket": 21,
+      "revenue": 8831.51,
+      "aov": 315.41
+    },
+    {
+      "date": "2026-01-20",
+      "orders": 34,
+      "high_ticket": 15,
+      "low_ticket": 19,
+      "revenue": 16610.17,
+      "aov": 488.53
+    },
+    {
+      "date": "2026-01-21",
+      "orders": 33,
+      "high_ticket": 8,
+      "low_ticket": 25,
+      "revenue": 8035.96,
+      "aov": 243.51
+    },
+    {
+      "date": "2026-01-22",
+      "orders": 31,
+      "high_ticket": 14,
+      "low_ticket": 17,
+      "revenue": 13733.34,
+      "aov": 443.01
+    },
+    {
+      "date": "2026-01-23",
+      "orders": 37,
+      "high_ticket": 10,
+      "low_ticket": 27,
+      "revenue": 10698.34,
+      "aov": 289.14
+    },
+    {
+      "date": "2026-01-24",
+      "orders": 40,
+      "high_ticket": 13,
+      "low_ticket": 27,
+      "revenue": 16116.22,
+      "aov": 402.91
+    },
+    {
+      "date": "2026-01-25",
+      "orders": 54,
+      "high_ticket": 15,
+      "low_ticket": 39,
+      "revenue": 21499.61,
+      "aov": 398.14
+    },
+    {
+      "date": "2026-01-26",
+      "orders": 35,
+      "high_ticket": 10,
+      "low_ticket": 25,
+      "revenue": 9821.63,
+      "aov": 280.62
+    },
+    {
+      "date": "2026-01-27",
+      "orders": 34,
+      "high_ticket": 9,
+      "low_ticket": 25,
+      "revenue": 13117.13,
+      "aov": 385.8
+    },
+    {
+      "date": "2026-01-28",
+      "orders": 42,
+      "high_ticket": 12,
+      "low_ticket": 30,
+      "revenue": 12848.77,
+      "aov": 305.92
+    },
+    {
+      "date": "2026-01-29",
+      "orders": 37,
+      "high_ticket": 11,
+      "low_ticket": 26,
+      "revenue": 11470.44,
+      "aov": 310.01
+    },
+    {
+      "date": "2026-01-30",
+      "orders": 38,
+      "high_ticket": 12,
+      "low_ticket": 26,
+      "revenue": 13061.86,
+      "aov": 343.73
+    },
+    {
+      "date": "2026-01-31",
+      "orders": 54,
+      "high_ticket": 12,
+      "low_ticket": 42,
+      "revenue": 13028.62,
+      "aov": 241.27
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2024-11",
+      "orders": 25,
+      "high_ticket": 10,
+      "low_ticket": 15,
+      "revenue": 9502.44,
+      "aov": 380.1
+    },
+    {
+      "month": "2024-12",
+      "orders": 483,
+      "high_ticket": 150,
+      "low_ticket": 333,
+      "revenue": 153167.91,
+      "aov": 317.12
+    },
+    {
+      "month": "2025-01",
+      "orders": 264,
+      "high_ticket": 72,
+      "low_ticket": 192,
+      "revenue": 76287.86,
+      "aov": 288.97
+    },
+    {
+      "month": "2025-02",
+      "orders": 290,
+      "high_ticket": 79,
+      "low_ticket": 211,
+      "revenue": 95396.26,
+      "aov": 328.95
+    },
+    {
+      "month": "2025-03",
+      "orders": 403,
+      "high_ticket": 124,
+      "low_ticket": 279,
+      "revenue": 124444.64,
+      "aov": 308.8
+    },
+    {
+      "month": "2025-04",
+      "orders": 391,
+      "high_ticket": 116,
+      "low_ticket": 275,
+      "revenue": 118603.72,
+      "aov": 303.33
+    },
+    {
+      "month": "2025-05",
+      "orders": 496,
+      "high_ticket": 153,
+      "low_ticket": 343,
+      "revenue": 163299.63,
+      "aov": 329.23
+    },
+    {
+      "month": "2025-06",
+      "orders": 478,
+      "high_ticket": 162,
+      "low_ticket": 316,
+      "revenue": 183702.05,
+      "aov": 384.31
+    },
+    {
+      "month": "2025-07",
+      "orders": 692,
+      "high_ticket": 213,
+      "low_ticket": 479,
+      "revenue": 253196.53,
+      "aov": 365.89
+    },
+    {
+      "month": "2025-08",
+      "orders": 723,
+      "high_ticket": 212,
+      "low_ticket": 511,
+      "revenue": 244833.53,
+      "aov": 338.64
+    },
+    {
+      "month": "2025-09",
+      "orders": 712,
+      "high_ticket": 198,
+      "low_ticket": 514,
+      "revenue": 196434.38,
+      "aov": 275.89
+    },
+    {
+      "month": "2025-10",
+      "orders": 931,
+      "high_ticket": 281,
+      "low_ticket": 650,
+      "revenue": 328156.11,
+      "aov": 352.48
+    },
+    {
+      "month": "2025-11",
+      "orders": 1657,
+      "high_ticket": 494,
+      "low_ticket": 1163,
+      "revenue": 520765.87,
+      "aov": 314.28
+    },
+    {
+      "month": "2025-12",
+      "orders": 1976,
+      "high_ticket": 575,
+      "low_ticket": 1401,
+      "revenue": 611798.71,
+      "aov": 309.61
+    },
+    {
+      "month": "2026-01",
+      "orders": 1189,
+      "high_ticket": 365,
+      "low_ticket": 824,
+      "revenue": 403014.15,
+      "aov": 338.95
+    },
+    {
+      "month": "2026-02",
+      "orders": 1244,
+      "high_ticket": 394,
+      "low_ticket": 850,
+      "revenue": 407723.35,
+      "aov": 327.75
+    },
+    {
+      "month": "2026-03",
+      "orders": 1788,
+      "high_ticket": 546,
+      "low_ticket": 1242,
+      "revenue": 587107.33,
+      "aov": 328.36
+    },
+    {
+      "month": "2026-04",
+      "orders": 2230,
+      "high_ticket": 616,
+      "low_ticket": 1614,
+      "revenue": 685206.08,
+      "aov": 307.27
+    },
+    {
+      "month": "2026-05",
+      "orders": 2843,
+      "high_ticket": 804,
+      "low_ticket": 2039,
+      "revenue": 877791.44,
+      "aov": 308.76
+    }
+  ]
+}

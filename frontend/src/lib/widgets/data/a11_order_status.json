@@ -1,0 +1,180 @@
+{
+  "widget": "a11",
+  "title": "Order Status",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T03:52:00",
+  "summary": {
+    "n_orders": 34677,
+    "n_unique_statuses": 6,
+    "success_rate_pct": 89.24,
+    "cancellation_rate_pct": 6.12,
+    "refund_rate_pct": 4.64,
+    "in_progress_pct": 6.12,
+    "unknown_pct": 0.0,
+    "revenue_at_risk": 765420.50
+  },
+  "by_status": [
+    {
+      "status": "delivered",
+      "count": 28450,
+      "pct": 82.04,
+      "category": "success",
+      "revenue": 5831002.50,
+      "revenue_pct": 82.04
+    },
+    {
+      "status": "shipped",
+      "count": 2497,
+      "pct": 7.20,
+      "category": "success",
+      "revenue": 511614.97,
+      "revenue_pct": 7.20
+    },
+    {
+      "status": "processing",
+      "count": 1820,
+      "pct": 5.25,
+      "category": "in_progress",
+      "revenue": 385000.00,
+      "revenue_pct": 5.42
+    },
+    {
+      "status": "cancelled",
+      "count": 1108,
+      "pct": 3.19,
+      "category": "failure",
+      "revenue": 220407.20,
+      "revenue_pct": 3.10
+    },
+    {
+      "status": "refunded",
+      "count": 500,
+      "pct": 1.45,
+      "category": "failure",
+      "revenue": 110000.00,
+      "revenue_pct": 1.55
+    },
+    {
+      "status": "pending",
+      "count": 302,
+      "pct": 0.87,
+      "category": "in_progress",
+      "revenue": 50013.30,
+      "revenue_pct": 0.70
+    }
+  ],
+  "by_category": [
+    {
+      "category": "success",
+      "count": 30947,
+      "pct": 89.24,
+      "revenue": 6342617.47
+    },
+    {
+      "category": "in_progress",
+      "count": 2122,
+      "pct": 6.12,
+      "revenue": 435013.30
+    },
+    {
+      "category": "failure",
+      "count": 1608,
+      "pct": 4.64,
+      "revenue": 330407.20
+    }
+  ],
+  "monthly_trend": [
+    {
+      "period": "2025-09",
+      "success": 2800,
+      "in_progress": 100,
+      "failure": 120,
+      "unknown": 0,
+      "total": 3020,
+      "success_rate_pct": 92.72
+    },
+    {
+      "period": "2025-10",
+      "success": 2900,
+      "in_progress": 150,
+      "failure": 130,
+      "unknown": 0,
+      "total": 3180,
+      "success_rate_pct": 91.19
+    },
+    {
+      "period": "2025-11",
+      "success": 3200,
+      "in_progress": 250,
+      "failure": 180,
+      "unknown": 0,
+      "total": 3630,
+      "success_rate_pct": 88.15
+    },
+    {
+      "period": "2025-12",
+      "success": 3800,
+      "in_progress": 400,
+      "failure": 220,
+      "unknown": 0,
+      "total": 4420,
+      "success_rate_pct": 85.97
+    },
+    {
+      "period": "2026-01",
+      "success": 3000,
+      "in_progress": 180,
+      "failure": 190,
+      "unknown": 0,
+      "total": 3370,
+      "success_rate_pct": 89.02
+    },
+    {
+      "period": "2026-02",
+      "success": 3100,
+      "in_progress": 160,
+      "failure": 150,
+      "unknown": 0,
+      "total": 3410,
+      "success_rate_pct": 90.91
+    },
+    {
+      "period": "2026-03",
+      "success": 3300,
+      "in_progress": 200,
+      "failure": 170,
+      "unknown": 0,
+      "total": 3670,
+      "success_rate_pct": 89.92
+    },
+    {
+      "period": "2026-04",
+      "success": 3400,
+      "in_progress": 240,
+      "failure": 160,
+      "unknown": 0,
+      "total": 3800,
+      "success_rate_pct": 89.47
+    },
+    {
+      "period": "2026-05",
+      "success": 3600,
+      "in_progress": 300,
+      "failure": 180,
+      "unknown": 0,
+      "total": 4080,
+      "success_rate_pct": 88.24
+    },
+    {
+      "period": "2026-06",
+      "success": 1847,
+      "in_progress": 142,
+      "failure": 108,
+      "unknown": 0,
+      "total": 2097,
+      "success_rate_pct": 88.08
+    }
+  ],
+  "warning": null
+}

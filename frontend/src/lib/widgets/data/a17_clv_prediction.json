@@ -1,0 +1,108 @@
+{
+  "widget": "a17",
+  "title": "CLV Prediction",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "summary": {
+    "model_engine": "BG/NBD + Gamma-Gamma",
+    "snapshot_date": "2026-05-31",
+    "n_customers": 6000,
+    "horizon_days": [90, 180, 365],
+    "predicted_total_clv_90d": 1254320.50,
+    "predicted_total_clv_180d": 2408760.80,
+    "predicted_total_clv_365d": 4812400.20,
+    "avg_predicted_clv_90d": 209.05,
+    "avg_historical_clv": 1184.67,
+    "holdout_mae": 45.20,
+    "holdout_mape": 18.4
+  },
+  "by_segment": [
+    {
+      "segment": "Champions",
+      "color": "#059669",
+      "n": 1189,
+      "avg_historical_clv": 3397.71,
+      "avg_predicted_clv_90d": 852.40,
+      "avg_predicted_clv_365d": 3290.80,
+      "total_predicted_clv_90d": 1013499.60,
+      "total_predicted_clv_365d": 3912782.20,
+      "avg_expected_orders_90d": 7.2
+    },
+    {
+      "segment": "Loyal Customers",
+      "color": "#10b981",
+      "n": 1380,
+      "avg_historical_clv": 1088.98,
+      "avg_predicted_clv_90d": 215.10,
+      "avg_predicted_clv_365d": 820.40,
+      "total_predicted_clv_90d": 296838.00,
+      "total_predicted_clv_365d": 1132152.00,
+      "avg_expected_orders_90d": 2.1
+    },
+    {
+      "segment": "Cannot Lose Them",
+      "color": "#f59e0b",
+      "n": 296,
+      "avg_historical_clv": 1862.08,
+      "avg_predicted_clv_90d": 140.50,
+      "avg_predicted_clv_365d": 520.20,
+      "total_predicted_clv_90d": 41588.00,
+      "total_predicted_clv_365d": 153979.20,
+      "avg_expected_orders_90d": 0.8
+    },
+    {
+      "segment": "At Risk",
+      "color": "#ef4444",
+      "n": 1094,
+      "avg_historical_clv": 536.49,
+      "avg_predicted_clv_90d": 42.30,
+      "avg_predicted_clv_365d": 168.50,
+      "total_predicted_clv_90d": 46276.20,
+      "total_predicted_clv_365d": 184339.00,
+      "avg_expected_orders_90d": 0.4
+    },
+    {
+      "segment": "Hibernating",
+      "color": "#f43f5e",
+      "n": 453,
+      "avg_historical_clv": 66.30,
+      "avg_predicted_clv_90d": 8.50,
+      "avg_predicted_clv_365d": 35.10,
+      "total_predicted_clv_90d": 3850.50,
+      "total_predicted_clv_365d": 15900.30,
+      "avg_expected_orders_90d": 0.1
+    }
+  ],
+  "top_predicted": [
+    {
+      "customer_id": "C104430",
+      "segment": "Champions",
+      "historical_clv": 20669.27,
+      "predicted_clv_90d": 5240.10,
+      "predicted_clv_365d": 19800.50,
+      "expected_orders_90d": 18.2,
+      "recency_days": 14,
+      "frequency": 69
+    },
+    {
+      "customer_id": "C104781",
+      "segment": "Champions",
+      "historical_clv": 14177.11,
+      "predicted_clv_90d": 3500.50,
+      "predicted_clv_365d": 14200.20,
+      "expected_orders_90d": 14.5,
+      "recency_days": 32,
+      "frequency": 52
+    },
+    {
+      "customer_id": "C102594",
+      "segment": "Champions",
+      "historical_clv": 14030.15,
+      "predicted_clv_90d": 3800.00,
+      "predicted_clv_365d": 14800.50,
+      "expected_orders_90d": 16.1,
+      "recency_days": 0,
+      "frequency": 47
+    }
+  ]
+}

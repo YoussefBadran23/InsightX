@@ -1,0 +1,30 @@
+{
+  "widget": "a21",
+  "title": "Return Rate",
+  "summary": {
+    "overall_return_rate_pct": 4.64,
+    "total_returns": 1608,
+    "lost_revenue": 328450.20,
+    "worst_category": "Electronics",
+    "worst_category_rate_pct": 12.3
+  },
+  "monthly_trend": [
+    { "month": "2025-06", "orders": 3100, "returns_count": 124, "return_rate_pct": 4.0 },
+    { "month": "2025-07", "orders": 3200, "returns_count": 130, "return_rate_pct": 4.06 },
+    { "month": "2025-08", "orders": 3500, "returns_count": 140, "return_rate_pct": 4.0 },
+    { "month": "2025-09", "orders": 3600, "returns_count": 145, "return_rate_pct": 4.02 },
+    { "month": "2025-10", "orders": 4100, "returns_count": 170, "return_rate_pct": 4.14 },
+    { "month": "2025-11", "orders": 4500, "returns_count": 180, "return_rate_pct": 4.0 },
+    { "month": "2025-12", "orders": 6200, "returns_count": 310, "return_rate_pct": 5.0 },
+    { "month": "2026-01", "orders": 4800, "returns_count": 280, "return_rate_pct": 5.83 },
+    { "month": "2026-02", "orders": 4900, "returns_count": 250, "return_rate_pct": 5.10 },
+    { "month": "2026-03", "orders": 5100, "returns_count": 240, "return_rate_pct": 4.70 }
+  ],
+  "top_returned_products": [
+    { "product_id": "SKU-10070", "name": "JBL Pulse Smartphones XL", "category": "Electronics", "orders": 215, "returns": 61, "return_rate_pct": 28.4, "lost_revenue": 14200.50 },
+    { "product_id": "SKU-10045", "name": "Sony Fit Laptops", "category": "Electronics", "orders": 420, "returns": 85, "return_rate_pct": 20.2, "lost_revenue": 18400.00 },
+    { "product_id": "SKU-30012", "name": "Nike Run Smartwatches", "category": "Apparel", "orders": 310, "returns": 52, "return_rate_pct": 16.7, "lost_revenue": 9500.00 },
+    { "product_id": "SKU-40088", "name": "Adidas FlexFit Running Shoes", "category": "Apparel", "orders": 500, "returns": 75, "return_rate_pct": 15.0, "lost_revenue": 8250.00 },
+    { "product_id": "SKU-20033", "name": "L'Oréal Pro Skin Care", "category": "Beauty", "orders": 850, "returns": 80, "return_rate_pct": 9.4, "lost_revenue": 4500.00 }
+  ]
+}

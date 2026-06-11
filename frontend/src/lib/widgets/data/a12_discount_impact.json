@@ -1,0 +1,237 @@
+{
+  "widget": "a12",
+  "title": "Discount Impact",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T03:53:00",
+  "summary": {
+    "n_orders": 34677,
+    "total_gross_revenue": 7108037.97,
+    "total_discount": 582450.40,
+    "discount_pct_of_gross": 8.20,
+    "n_discounted": 12450,
+    "n_full_price": 22227,
+    "discounted_pct": 35.90,
+    "avg_discount_amount": 46.78,
+    "avg_discount_pct": 14.50
+  },
+  "comparison": {
+    "discounted": {
+      "orders": 12450,
+      "revenue": 2150420.50,
+      "aov": 172.72,
+      "discount": 582450.40,
+      "avg_discount_pct": 14.50
+    },
+    "full_price": {
+      "orders": 22227,
+      "revenue": 4957617.47,
+      "aov": 223.04
+    },
+    "aov_ratio": 0.774
+  },
+  "distribution": [
+    {
+      "bucket": "0-5%",
+      "orders": 3480,
+      "discount": 28450.50,
+      "revenue": 845000.00,
+      "avg_order_value": 242.82,
+      "pct_of_orders": 10.04
+    },
+    {
+      "bucket": "5-10%",
+      "orders": 4120,
+      "discount": 125400.20,
+      "revenue": 1450000.00,
+      "avg_order_value": 351.94,
+      "pct_of_orders": 11.88
+    },
+    {
+      "bucket": "10-25%",
+      "orders": 3820,
+      "discount": 298500.40,
+      "revenue": 1650000.00,
+      "avg_order_value": 431.94,
+      "pct_of_orders": 11.02
+    },
+    {
+      "bucket": "25-50%",
+      "orders": 980,
+      "discount": 124500.30,
+      "revenue": 480000.00,
+      "avg_order_value": 489.80,
+      "pct_of_orders": 2.83
+    },
+    {
+      "bucket": "50-100%",
+      "orders": 50,
+      "discount": 5599.00,
+      "revenue": 9450.00,
+      "avg_order_value": 189.00,
+      "pct_of_orders": 0.14
+    }
+  ],
+  "by_category": [
+    {
+      "category": "Electronics",
+      "orders": 4120,
+      "gross": 2845000.00,
+      "discount": 224500.40,
+      "discount_pct": 7.89
+    },
+    {
+      "category": "Home & Kitchen",
+      "orders": 3020,
+      "gross": 1850000.00,
+      "discount": 154500.20,
+      "discount_pct": 8.35
+    },
+    {
+      "category": "Sports & Outdoors",
+      "orders": 2450,
+      "gross": 1150000.00,
+      "discount": 95400.60,
+      "discount_pct": 8.30
+    },
+    {
+      "category": "Beauty",
+      "orders": 1860,
+      "gross": 850000.00,
+      "discount": 68049.20,
+      "discount_pct": 8.01
+    },
+    {
+      "category": "Fashion",
+      "orders": 1000,
+      "gross": 413037.97,
+      "discount": 40000.00,
+      "discount_pct": 9.68
+    }
+  ],
+  "top_discounted_products": [
+    {
+      "product_id": "SKU-10001",
+      "name": "Logitech Pulse Cameras Max",
+      "orders": 210,
+      "gross": 240000.00,
+      "discount": 24500.20,
+      "avg_discount_pct": 10.21
+    },
+    {
+      "product_id": "SKU-10002",
+      "name": "HP Galaxy Buds Cameras 2",
+      "orders": 180,
+      "gross": 98000.00,
+      "discount": 11200.50,
+      "avg_discount_pct": 11.43
+    },
+    {
+      "product_id": "SKU-10011",
+      "name": "Sony MX Master Laptops",
+      "orders": 95,
+      "gross": 99000.00,
+      "discount": 9900.00,
+      "avg_discount_pct": 10.00
+    },
+    {
+      "product_id": "SKU-10021",
+      "name": "Bose MX Master Smartwatches Pro",
+      "orders": 72,
+      "gross": 83000.00,
+      "discount": 8300.00,
+      "avg_discount_pct": 10.00
+    },
+    {
+      "product_id": "SKU-10060",
+      "name": "Sony AirFlow Smartwatches XL",
+      "orders": 65,
+      "gross": 66500.00,
+      "discount": 7980.00,
+      "avg_discount_pct": 12.00
+    }
+  ],
+  "monthly_trend": [
+    {
+      "period": "2025-09",
+      "orders": 3020,
+      "gross": 620450.50,
+      "discount": 51200.40,
+      "discount_pct": 8.25,
+      "discounted_orders_pct": 34.50
+    },
+    {
+      "period": "2025-10",
+      "orders": 3180,
+      "gross": 652300.10,
+      "discount": 53500.20,
+      "discount_pct": 8.20,
+      "discounted_orders_pct": 34.80
+    },
+    {
+      "period": "2025-11",
+      "orders": 3630,
+      "gross": 745100.80,
+      "discount": 62100.50,
+      "discount_pct": 8.33,
+      "discounted_orders_pct": 36.10
+    },
+    {
+      "period": "2025-12",
+      "orders": 4420,
+      "gross": 907200.20,
+      "discount": 76800.60,
+      "discount_pct": 8.47,
+      "discounted_orders_pct": 37.90
+    },
+    {
+      "period": "2026-01",
+      "orders": 3370,
+      "gross": 690500.40,
+      "discount": 55100.20,
+      "discount_pct": 7.98,
+      "discounted_orders_pct": 34.10
+    },
+    {
+      "period": "2026-02",
+      "orders": 3410,
+      "gross": 698900.50,
+      "discount": 56200.30,
+      "discount_pct": 8.04,
+      "discounted_orders_pct": 34.30
+    },
+    {
+      "period": "2026-03",
+      "orders": 3670,
+      "gross": 752300.90,
+      "discount": 61200.50,
+      "discount_pct": 8.14,
+      "discounted_orders_pct": 35.10
+    },
+    {
+      "period": "2026-04",
+      "orders": 3800,
+      "gross": 778900.20,
+      "discount": 63900.40,
+      "discount_pct": 8.20,
+      "discounted_orders_pct": 35.80
+    },
+    {
+      "period": "2026-05",
+      "orders": 4080,
+      "gross": 836500.50,
+      "discount": 69100.80,
+      "discount_pct": 8.26,
+      "discounted_orders_pct": 36.40
+    },
+    {
+      "period": "2026-06",
+      "orders": 2097,
+      "gross": 429683.87,
+      "discount": 34847.50,
+      "discount_pct": 8.11,
+      "discounted_orders_pct": 36.00
+    }
+  ],
+  "warning": null
+}

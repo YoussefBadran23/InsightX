@@ -1,0 +1,19 @@
+{
+  "widget": "p05",
+  "title": "Stock Health",
+  "summary": { "below_minimum": 14, "overstock_value": 45000.00 },
+  "stock_chart": [
+    { "product": "MacBook Air", "current_stock": 12, "reorder_point": 20 },
+    { "product": "iPhone 15 Case", "current_stock": 45, "reorder_point": 100 },
+    { "product": "USB-C Hub", "current_stock": 18, "reorder_point": 50 },
+    { "product": "Logitech Mouse", "current_stock": 8, "reorder_point": 30 },
+    { "product": "AirTag 4-Pack", "current_stock": 25, "reorder_point": 40 }
+  ],
+  "stock_ledger": [
+    { "sku": "SKU-33", "name": "MacBook Air", "current_stock": 12, "reorder_point": 20, "status": "Critical" },
+    { "sku": "SKU-34", "name": "iPhone 15 Case", "current_stock": 45, "reorder_point": 100, "status": "Warning" },
+    { "sku": "SKU-35", "name": "USB-C Hub", "current_stock": 18, "reorder_point": 50, "status": "Critical" },
+    { "sku": "SKU-36", "name": "Logitech Mouse", "current_stock": 8, "reorder_point": 30, "status": "Critical" },
+    { "sku": "SKU-37", "name": "AirTag 4-Pack", "current_stock": 25, "reorder_point": 40, "status": "Warning" }
+  ]
+}

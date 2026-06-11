@@ -1,0 +1,631 @@
+{
+  "model": "gemini-flash-latest",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T03:35:00",
+  "widgets": {
+    "a01": {
+      "title": "Revenue Summary",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Net revenue peaked at an all-time high of USD 877,791.44 in May 2026, marking a strong 28.1% month-over-month growth.",
+          "ar": "حقق صافي الإيرادات ذروة تاريخية بلغت 877,791.44 USD في مايو 2026، مسجلاً نمواً شهرياً قوياً بنسبة 28.1%."
+        },
+        {
+          "type": "opportunity",
+          "en": "Capitalize on the year-end surge by preparing early for November and December, which generated over USD 1.1 million combined in late 2025.",
+          "ar": "استعد مبكراً لطفرة نهاية العام في نوفمبر وديسمبر، بعد أن حققا معاً أكثر من 1.1 مليون USD في أواخر عام 2025."
+        },
+        {
+          "type": "watch",
+          "en": "Monitor the post-holiday slump, as net revenue dropped sharply by over USD 208,000 in January 2026 compared to the previous month.",
+          "ar": "راقب تراجع ما بعد الأعياد، حيث انخفض صافي الإيرادات بشكل حاد بأكثر من 208,000 USD في يناير 2026 مقارنة بالشهر السابق."
+        }
+      ]
+    },
+    "a02": {
+      "title": "RFM Scoring",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Our 1,189 Champions are a massive powerhouse, driving 56.84% of total revenue. We must maintain their high engagement.",
+          "ar": "يمثل عملاؤنا الأبطال البالغ عددهم 1,189 عميلاً قوة هائلة، حيث يساهمون بنسبة 56.84% من إجمالي الإيرادات."
+        },
+        {
+          "type": "opportunity",
+          "en": "Target the 1,380 Loyal Customers with exclusive loyalty perks to upsell them into Champions and boost their 21.14% revenue share.",
+          "ar": "استهدف العملاء الأوفياء البالغ عددهم 1,380 بمزايا حصرية لترقيتهم إلى فئة الأبطال وزيادة حصتهم الحالية من الإيرادات البالغة 21.14%."
+        },
+        {
+          "type": "watch",
+          "en": "We risk losing 296 high-value 'Cannot Lose Them' customers who account for 7.75% of revenue; launch immediate win-back campaigns.",
+          "ar": "نواجه خطر خسارة 296 عميلاً في فئة 'لا يمكن خسارتهم' والذين يمثلون 7.75% من الإيرادات؛ أطلق حملات استعادة فورية لهم."
+        }
+      ]
+    },
+    "a03": {
+      "title": "Market Basket",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Over 37% of all baskets contain multiple items, demonstrating strong customer interest in buying more than one product per order.",
+          "ar": "أكثر من 37% من السلال تحتوي على منتجات متعددة، مما يظهر اهتماماً قوياً من العملاء بشراء أكثر من منتج في الطلب الواحد."
+        },
+        {
+          "type": "opportunity",
+          "en": "Bundle OXO Studio Bedding XL and Logitech Pulse Cameras Max together at checkout to capture up to USD 19,691 in high-value revenue.",
+          "ar": "اعرض سرير OXO Studio Bedding XL وكاميرا Logitech Pulse Max معاً كحزمة عند الدفع لتحقيق إيرادات تصل إلى 19,691 USD."
+        },
+        {
+          "type": "watch",
+          "en": "Monitor the Adidas FlexFit Cycling and L'Oréal Fragrance pair; despite a high 1.711 lift, they only co-occurred 12 times.",
+          "ar": "راقب زوج Adidas FlexFit Cycling وعطر L'Oréal Radiance؛ فعلى الرغم من قوة الرفع البالغة 1.711، إلا أنهما تكررا معاً 12 مرة فقط."
+        }
+      ]
+    },
+    "a04": {
+      "title": "Gross Margin",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Total gross margin reached USD 1,954,164.91, delivering a healthy 27.49% blended margin across all categories.",
+          "ar": "بلغ إجمالي الهامش الإجمالي 1,954,164.91 USD، محققاً هامشاً مدمجاً جيداً بنسبة 27.49% عبر جميع الفئات."
+        },
+        {
+          "type": "opportunity",
+          "en": "Expand the Beauty catalogue, which boasts our highest margin at 55.71%, to shift sales mix and increase overall profitability.",
+          "ar": "قم بتوسيع كتالوج منتجات التجميل، التي تسجل أعلى هامش ربح بنسبة 55.71%، لتحسين مزيج المبيعات وزيادة الربحية الإجمالية."
+        },
+        {
+          "type": "watch",
+          "en": "Address the 1,574 loss-making order lines by setting strict minimum pricing rules to prevent selling below cost.",
+          "ar": "عالج 1,574 من بنود الطلبات الخاسرة عبر وضع قواعد تسعير دنيا صارمة لمنع البيع بأقل من التكلفة."
+        }
+      ]
+    },
+    "a05": {
+      "title": "Cohort Retention",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Long-term loyalty is exceptionally strong, with average retention rising to a peak of 23.92% by Month 12.",
+          "ar": "الولاء طويل الأجل قوي بشكل استثنائي، حيث ارتفع متوسط الاحتفاظ بالعملاء ليصل إلى ذروته عند 23.92% بحلول الشهر 12."
+        },
+        {
+          "type": "opportunity",
+          "en": "Launch automated win-back email sequences to boost our 20.45% average Month 1 retention, replicating the success of our best cohorts.",
+          "ar": "أطلق سلاسل رسائل بريد إلكتروني تلقائية لاستعادة العملاء لتعزيز متوسط الاحتفاظ بالشهر 1 البالغ 20.45%، تكراراً لنجاح أفضل المجموعات."
+        },
+        {
+          "type": "watch",
+          "en": "Monitor the huge 17.12% gap in Month 3 retention, which plummeted to a low of 10.0% for the November 2024 cohort.",
+          "ar": "راقب الفجوة الضخمة البالغة 17.12% في الاحتفاظ بالشهر 3، والتي تراجعت إلى أدنى مستوى لها عند 10.0% لمجموعة نوفمبر 2024."
+        }
+      ]
+    },
+    "a06": {
+      "title": "Geographic Revenue",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "NA is our top region, driving USD 2,388,858.86 or 35.03% of total sales, showing strong customer demand.",
+          "ar": "تعد أمريكا الشمالية منطقتنا الأولى، حيث حققت 2,388,858.86 دولار أمريكي أو 35.03% من إجمالي المبيعات."
+        },
+        {
+          "type": "opportunity",
+          "en": "Move inventory to a local 3PL in Singapore, our top city with USD 371,755.75 in sales, to lower shipping costs.",
+          "ar": "انقل المخزون إلى مركز لوجستي محلي في سنغافورة، مدينتنا الأولى بمبيعات بلغت 371,755.75 دولار أمريكي، لتقليل تكاليف الشحن."
+        },
+        {
+          "type": "watch",
+          "en": "Our HHI index is concentrated at 0.2527; we must diversify marketing into MENA to reduce geographic dependence.",
+          "ar": "مؤشر هيرفيندال لدينا يظهر تركيزاً مرتفعاً عند 0.2527؛ يجب تنويع التسويق في الشرق الأوسط لتقليل الاعتماد الجغرافي."
+        }
+      ]
+    },
+    "a07": {
+      "title": "ABC Classification",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Our Pareto check confirms success: the top 20% of your products generate 78.7% of your USD 7.1M total revenue.",
+          "ar": "يؤذن تحليل باريتو نجاح متجرك: تحقق أفضل 20% من المنتجات نسبة 78.7% من إجمالي إيراداتك البالغة 7.1M USD."
+        },
+        {
+          "type": "opportunity",
+          "en": "Stockpile the 68 VIP products in Tier A immediately to prevent stockouts and protect your USD 5.68M revenue stream.",
+          "ar": "قم بتخزين 68 منتجاً متميزاً من الفئة (أ) فوراً لتجنب نفاد المخزون وحماية تدفقات أرباحك البالغة 5.68M USD."
+        },
+        {
+          "type": "watch",
+          "en": "Tier C holds 148 slow-moving products yielding just USD 356,282; stop replenishing and liquidate them to free up cash.",
+          "ar": "تضم الفئة (ج) 148 منتجاً راكداً تدر 356,282 USD فقط؛ توقف عن توريدها وقم بتسييلها لتحرير رأس المال."
+        }
+      ]
+    },
+    "a08": {
+      "title": "Average Order Value",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Overall Average Order Value holds steady at USD 204.98, showing consistent baseline basket sizes across 34,677 orders.",
+          "ar": "متوسط قيمة الطلب الإجمالية مستقر عند 204.98 USD، مما يظهر ثباتاً في أحجام السلال عبر 34,677 طلباً."
+        },
+        {
+          "type": "opportunity",
+          "en": "Set free shipping thresholds at USD 235 (15% above average) to incentivize customers to add more items and lift AOV.",
+          "ar": "ضع حد شحن مجاني عند 235 USD (أعلى بـ 15% من المتوسط) لتحفيز العملاء على إضافة المزيد من المنتجات ورفع متوسط الطلب."
+        },
+        {
+          "type": "watch",
+          "en": "Monitor weekend dips in average order value and launch targeted Tuesday promotions to optimize weekday spending peaks.",
+          "ar": "راقب الانخفاضات في متوسط قيمة الطلبات عطلة نهاية الأسبوع واضبط عروض يوم الثلاثاء للاستفادة من ذروة الإنفاق."
+        }
+      ]
+    },
+    "a09": {
+      "title": "Top Products",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Logitech Pulse Cameras Max is the top revenue generator, contributing USD 1,144,324.81 with a stable 28.0% profit margin.",
+          "ar": "تعتبر كاميرا Logitech Pulse Max المنتج الأكثر تحقيقاً للإيرادات، حيث ساهمت بمبلغ 1,144,324.81 USD مع هامش ربح مستقر بنسبة 28.0%."
+        },
+        {
+          "type": "opportunity",
+          "en": "Bose AirFlow Laptops and Sony AirFlow Smartwatches XL lead AOV trends at over USD 1,400 per order; focus marketing to highlight these premium offerings.",
+          "ar": "تتصدر أجهزة كمبيوتر Bose AirFlow وساعات Sony AirFlow XL اتجاهات متوسط الطلب بأكثر من 1,400 USD للطلب؛ ركز التسويق لإبراز هذه العروض الفاخرة."
+        },
+        {
+          "type": "watch",
+          "en": "Identify low-revenue candidates like Garnier Clean Care Wipes (USD 120 total) to liquidate shelf space and free up working capital.",
+          "ar": "حدد المنتجات منخفضة الأداء مثل Garnier Clean Care Wipes (إجمالي 120 USD) لتسييل المساحة وتحرير رأس المال العامل."
+        }
+      ]
+    },
+    "a10": {
+      "title": "Customer Lifetime Value",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "A powerful Whale Effect is active: just 1.32% of customers in the USD 5k+ tier generate 56.85% of total revenue.",
+          "ar": "تأثير عملاء النخبة (Whale Effect) قوي جداً: 1.32% فقط من العملاء في فئة +5k USD يدرون 56.85% من إجمالي الإيرادات."
+        },
+        {
+          "type": "opportunity",
+          "en": "With 37.45% of buyers classified as One-Timers, launch a Day-30 win-back email sequence in Klaviyo to convert them to repeat buyers.",
+          "ar": "نظراً لأن 37.45% من المشترين هم عملاء للمرة الأولى فقط، أطلق حملة بريد إلكتروني لاستعادتهم في اليوم 30 لتحويلهم إلى عملاء متكررين."
+        },
+        {
+          "type": "watch",
+          "en": "Dormant customers account for 1,807 profiles (no order in 90 days); re-engage them before acquisition costs climb further.",
+          "ar": "يمثل العملاء الراكدون 1,807 ملفاً شخصياً (لم يطلبوا منذ 90 يوماً)؛ أعد تنشيطهم قبل أن ترتفع تكاليف الاستحواذ."
+        }
+      ]
+    },
+    "a11": {
+      "title": "Order Status",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Fulfillment health is solid with an overall Success Rate of 89.24% across 34,677 total processed orders.",
+          "ar": "صحة تنفيذ الطلبات مستقرة مع معدل نجاح إجمالي يبلغ 89.24% عبر 34,677 طلباً تم معالجتها."
+        },
+        {
+          "type": "opportunity",
+          "en": "Secure USD 765,420.50 in Revenue at Risk by prioritising pending and processing backlogs to prevent chargeback risks.",
+          "ar": "أمّن 765,420.50 USD من الإيرادات المعرضة للمخاطر عبر إعطاء الأولوية للطلبات المعلقة وقيد المعالجة لتجنب طلبات الاسترداد."
+        },
+        {
+          "type": "watch",
+          "en": "Monitor the 4.64% cancellation and refund rate; check if supplier stockout spikes are causing recent order failures.",
+          "ar": "راقب معدل الإلغاء والاسترداد البالغ 4.64%؛ تحقق مما إذا كان نفاد مخزون المورد هو السبب الرئيسي في ذلك."
+        }
+      ]
+    },
+    "a12": {
+      "title": "Discount Impact",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Discounts account for 8.20% of gross revenue, yielding USD 582,450.40 in promotional sales across 35.90% of total orders.",
+          "ar": "تمثل الخصومات 8.20% من إجمالي الإيرادات، مما حقق 582,450.40 USD في المبيعات الترويجية عبر 35.90% من إجمالي الطلبات."
+        },
+        {
+          "type": "opportunity",
+          "en": "Focus promotions on the 25-50% discount range where order values peak at USD 489.80; avoid >50% discounts which attract low-value baskets.",
+          "ar": "ركز العروض الترويجية على نطاق خصم 25-50% حيث تبلغ قيمة الطلبات ذروتها عند 489.80 USD؛ وتجنب خصومات >50% التي تجذب سلال منخفضة القيمة."
+        },
+        {
+          "type": "watch",
+          "en": "Monitor the 23% AOV dilution (USD 172 discounted vs USD 223 full price) to ensure markdown strategies remain profitable.",
+          "ar": "راقب تراجع متوسط قيمة الطلب بنسبة 23% (172 USD مع الخصم مقابل 223 USD بالسر الكامل) لضمان ربحية استراتيجيات خفض الأسعار."
+        }
+      ]
+    },
+    "a13": {
+      "title": "Growth Rates",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Compound Monthly Growth Rate (CMGR) stands at an exceptional 28.23%, driving cumulative revenue to USD 7,108,037.97 over 19 months.",
+          "ar": "يبلغ معدل النمو الشهري المركب (CMGR) نسبة استثنائية تصل إلى 28.23%، مما دفع الإيرادات التراكمية إلى 7,108,037.97 USD على مدار 19 شهراً."
+        },
+        {
+          "type": "opportunity",
+          "en": "Year-over-Year revenue surged by 618.76% (USD 6.24M vs USD 868.1K), confirming strong product-market fit. Reinvest capital into customer acquisition to scale operations further.",
+          "ar": "قفزت الإيرادات السنوية (YoY) بنسبة 618.76% (6.24 مليون USD مقابل 868.1 ألف USD)، مما يؤكد ملاءمة المنتج للسوق. أعد استثمار الأرباح لجذب عملاء جدد والتوسع."
+        },
+        {
+          "type": "watch",
+          "en": "Watch out for seasonal dips; revenue dropped by 38.01% in January 2026 (USD 454.9K vs USD 733.9K in Dec), similar to the 48.37% drop in January 2025.",
+          "ar": "احذر من التراجعات الموسمية؛ حيث انخفضت الإيرادات بنسبة 38.01% في يناير 2026 (454.9 ألف USD مقابل 733.9 ألف USD في ديسمبر)، وهو ما يشابه الانخفاض البالغ 48.37% في يناير 2025."
+        }
+      ]
+    },
+    "a14": {
+      "title": "Acquisition Channel",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Organic Search is our top customer acquisition channel, generating USD 1,828,342.28 (25.72% of total revenue) across 1,562 customers.",
+          "ar": "تعد قنوات البحث الطبيعي (Organic Search) المصدر الأكبر لجذب العملاء، حيث حققت 1,828,342.28 USD (25.72% من إجمالي الإيرادات) عبر 1,562 عميلاً."
+        },
+        {
+          "type": "opportunity",
+          "en": "While Organic Search brings the highest volume, Referral yields the highest quality customer base with an outstanding average LTV of USD 1,394.86. Scale referral marketing to capture high-value shoppers.",
+          "ar": "في حين يجذب البحث الطبيعي الحجم الأكبر، فإن الإحالات (Referral) تقدم عملاء ذوي جودة أعلى بمتوسط قيمة عمرية (LTV) تبلغ 1,394.86 USD. قم بتنشيط برامج الإحالات للاستحواذ على عملاء ذوي قيمة مرتفعة."
+        },
+        {
+          "type": "watch",
+          "en": "Attribution Concentration (HHI) is healthy at 0.1613, showing well-diversified channel reliance. Monitor Instagram and Google Ads, which represent 32.08% of revenue combined, to maintain low acquisition costs.",
+          "ar": "مؤشر التركيز التسويقي (HHI) صحي ومتوازن عند 0.1613، مما يظهر تنوعاً جيداً. راقب تكاليف الإعلانات على إنستغرام وجوجل اللذين يمثلان معاً 32.08% من الإيرادات."
+        }
+      ]
+    },
+    "a15": {
+      "title": "Revenue Forecast",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Our AI model predicts a strong upward trajectory with USD 830,172.48 in projected revenue over the next 30 days, expanding to USD 2,630,798.24 over the next 90 days.",
+          "ar": "يتوقع نموذج الذكاء الاصطناعي مساراً تصاعدياً قوياً بقيمة 830,172.48 USD من الأرباح المتوقعة خلال الـ 30 يوماً القادمة، لتصل إلى 2,630,798.24 USD خلال الـ 90 يوماً."
+        },
+        {
+          "type": "opportunity",
+          "en": "Capitalize on weekend spikes; Sunday (+USD 1,589.34) and Saturday (+USD 1,156.27) show the strongest positive daily revenue offsets. Optimize marketing campaign budgets for weekend launches.",
+          "ar": "استفد من طفرة عطلة نهاية الأسبوع؛ حيث يظهر الأحد (+1,589.34 USD) والسبت (+1,156.27 USD) أعلى فارق إيجابي في الإيرادات اليومية. وجه ميزانياتك الترويجية لعطلة نهاية الأسبوع."
+        },
+        {
+          "type": "watch",
+          "en": "Model backtesting shows an error margin of ±26.23% (MAPE) over a 30-day holdout window. Monitor weekly cash flow against lower projection bounds to guard against unexpected dips.",
+          "ar": "يظهر اختبار دقة النموذج هامش خطأ بمعدل ±26.23% (MAPE) على مدار 30 يوماً سابقة. راقب التدفقات النقدية الأسبوعية مقارنة بالحدود الدنيا للتنبؤات لتفادي التراجعات المفاجئة."
+        }
+      ]
+    },
+    "a16": {
+      "title": "Anomaly Detection",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "The anomaly detection model successfully identified 23 anomalies across 548 days, filtering out normal seasonal noise to give you pure signal.",
+          "ar": "نجح نموذج اكتشاف الشذوذ في تحديد 23 حالة شاذة عبر 548 يوماً، مما عزل الضوضاء الموسمية العادية ليعطيك إشارات دقيقة."
+        },
+        {
+          "type": "opportunity",
+          "en": "The massive +4.2σ spike on Black Friday proves your promotional strategy is highly effective. Double down on this exact playbook for the upcoming holidays.",
+          "ar": "يثبت الارتفاع الهائل بمقدار +4.2σ في الجمعة السوداء أن استراتيجيتك الترويجية فعالة للغاية. ضاعف جهودك باستخدام نفس الخطة للعطلات القادمة."
+        },
+        {
+          "type": "watch",
+          "en": "A severe -3.1σ dip occurred on January 7. Investigate if this was a technical outage or a post-holiday crash, and build contingency plans to prevent recurrence.",
+          "ar": "حدث انخفاض حاد بمقدار -3.1σ في 7 يناير. حقق فيما إذا كان هذا انقطاعاً تقنياً أو انهياراً بعد الأعياد، وضع خطط طوارئ لمنع تكراره."
+        }
+      ]
+    },
+    "a17": {
+      "title": "CLV Prediction",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Your Champions segment is projected to generate over USD 1.01M in the next 90 days alone, confirming their status as your ultimate growth engine.",
+          "ar": "من المتوقع أن تحقق فئة الأبطال أكثر من 1.01 مليون دولار في الـ 90 يوماً القادمة وحدها، مما يؤكد مكانتهم كمحرك النمو الأساسي لك."
+        },
+        {
+          "type": "opportunity",
+          "en": "The BG/NBD model predicts a total of USD 1.25M across all customers in the next 90 days. You can safely increase your customer acquisition cost (CAC) ceilings to outbid competitors.",
+          "ar": "يتوقع نموذج BG/NBD إجمالي 1.25 مليون دولار عبر جميع العملاء في الـ 90 يوماً القادمة. يمكنك بأمان زيادة سقف تكلفة اكتساب العملاء (CAC) للتفوق على المنافسين."
+        },
+        {
+          "type": "watch",
+          "en": "The 'At Risk' segment is projected to contribute a dismal USD 42.30 average CLV per user over 90 days. Intervene immediately before they churn completely.",
+          "ar": "من المتوقع أن تساهم فئة 'في خطر' بمتوسط قيمة عمرية (CLV) ضعيف يبلغ 42.30 دولار للمستخدم خلال 90 يوماً. تدخل فوراً قبل أن نخسرهم تماماً."
+        }
+      ]
+    },
+    "a18": {
+      "title": "Sentiment Analysis",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "The Beauty category leads with an outstanding 84.2 sentiment score, driven by an exceptional 68.4% repeat purchase rate and a minuscule 2.1% return rate.",
+          "ar": "تتصدر فئة التجميل بدرجة مشاعر رائعة تبلغ 84.2، مدفوعة بمعدل شراء متكرر استثنائي يبلغ 68.4% ومعدل إرجاع ضئيل يبلغ 2.1%."
+        },
+        {
+          "type": "opportunity",
+          "en": "Positive behavioral proxies indicate strong brand loyalty overall (72.4/100). Leverage this goodwill to launch a referral program among buyers in top-performing categories.",
+          "ar": "تشير المؤشرات السلوكية الإيجابية إلى ولاء قوي للعلامة التجارية بشكل عام (72.4/100). استفد من هذه السمعة الطيبة لإطلاق برنامج إحالة بين المشترين في الفئات الأفضل أداءً."
+        },
+        {
+          "type": "watch",
+          "en": "Electronics requires urgent attention with a neutral score of 58.1, plagued by a 12.3% return rate. Audit the bottom products immediately for quality control issues.",
+          "ar": "تتطلب فئة الإلكترونيات اهتماماً عاجلاً بدرجة محايدة تبلغ 58.1، متأثرة بمعدل إرجاع يبلغ 12.3%. راجع المنتجات الأسوأ أداءً فوراً لحل مشاكل مراقبة الجودة."
+        }
+      ]
+    },
+    "a19": {
+      "title": "Customer Segmentation",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "The K-Means algorithm successfully identified 5 distinct, highly actionable customer clusters, breaking beyond simple demographics into true behavioral profiling.",
+          "ar": "نجحت خوارزمية K-Means في تحديد 5 مجموعات عملاء متميزة وقابلة للتنفيذ، متجاوزة الخصائص الديموغرافية البسيطة إلى تحليل السلوك الحقيقي."
+        },
+        {
+          "type": "opportunity",
+          "en": "Power Users (13.7% of your base) generate an outsized USD 2.81M. Create an invite-only VIP tier exclusively for them to lock in their loyalty permanently.",
+          "ar": "يولد المستخدمون النشطون (13.7% من عملائك) مبلغاً ضخماً قدره 2.81 مليون دولار. أنشئ فئة VIP حصرية بدعوة فقط لضمان ولائهم الدائم."
+        },
+        {
+          "type": "watch",
+          "en": "35% of your base are Occasional Buyers with a long 90-day gap between orders. Implement automated mid-cycle re-engagement emails to shorten their purchase frequency.",
+          "ar": "يمثل المشترون العرضيون 35% من عملائك مع فجوة طويلة تبلغ 90 يوماً بين الطلبات. قم بتنفيذ رسائل بريد إلكتروني آلية لإعادة التنشيط في منتصف الدورة لتقصير وتيرة الشراء."
+        }
+      ]
+    },
+    "a20": {
+      "title": "Churn Prediction",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "The Random Forest model achieves a highly reliable 0.87 AUC, giving you precise, mathematically validated targets for your retention campaigns.",
+          "ar": "يحقق نموذج Random Forest دقة (AUC) موثوقة للغاية تبلغ 0.87، مما يمنحك أهدافاً دقيقة ومثبتة رياضياً لحملات الاحتفاظ بالعملاء."
+        },
+        {
+          "type": "opportunity",
+          "en": "By proactively targeting the 892 high-risk customers, you have the opportunity to rescue up to USD 481,240 in at-risk revenue before it walks out the door.",
+          "ar": "من خلال استهداف 892 عميلاً عالي المخاطر بشكل استباقي، لديك الفرصة لإنقاذ ما يصل إلى 481,240 دولاراً من الإيرادات المعرضة للخطر قبل ضياعها."
+        },
+        {
+          "type": "watch",
+          "en": "Recency (days since last order) is the top predictor of churn at 42% importance. Never let a customer go silent for too long; deploy time-based triggers aggressively.",
+          "ar": "الحداثة (الأيام منذ آخر طلب) هي المؤشر الأول للتسرب بأهمية 42%. لا تدع أي عميل يصمت لفترة طويلة؛ استخدم المحفزات المعتمدة على الوقت بقوة."
+        }
+      ]
+    },
+    "a21": {
+      "title": "Return Rate",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Your overall return rate is healthy at 4.64%, significantly outperforming the industry average of 15% and preserving your net margins.",
+          "ar": "معدل الإرجاع الإجمالي الخاص بك صحي ويبلغ 4.64%، متفوقاً بشكل كبير على متوسط الصناعة البالغ 15% ومحافظاً على هوامش الربح الصافية."
+        },
+        {
+          "type": "opportunity",
+          "en": "Implement a strict 'Final Sale' policy for high-return items to immediately recoup the USD 328,450 currently lost to refunds.",
+          "ar": "نفذ سياسة 'بيع نهائي' صارمة للمنتجات عالية الإرجاع لاسترداد 328,450 دولاراً المفقودة حالياً بسبب الاستردادات."
+        },
+        {
+          "type": "watch",
+          "en": "Electronics leads the return rate at 12.3%, primarily driven by JBL Pulse Smartphones (28.4%). Audit the sizing or technical specs immediately to stop the bleed.",
+          "ar": "تتصدر الإلكترونيات معدل الإرجاع بنسبة 12.3%، مدفوعة بشكل أساسي بهواتف JBL Pulse (28.4%). راجع المواصفات الفنية أو المقاسات فوراً لوقف النزيف."
+        }
+      ]
+    },
+    "a22": {
+      "title": "Fulfillment SLA",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Your logistics network is performing exceptionally well with an 89.2% on-time delivery rate, ensuring strong customer satisfaction.",
+          "ar": "تعمل شبكتك اللوجستية بشكل استثنائي بمعدل تسليم في الوقت المحدد يبلغ 89.2%، مما يضمن رضا العملاء العالي."
+        },
+        {
+          "type": "opportunity",
+          "en": "Renegotiate contracts with underperforming carriers responsible for the 142 active breaches, or shift volume to your top-performing 3PL partners.",
+          "ar": "أعد التفاوض على العقود مع شركات الشحن ضعيفة الأداء المسؤولة عن 142 اختراقاً نشطاً، أو حول الحجم إلى شركائك اللوجستيين الأفضل أداءً."
+        },
+        {
+          "type": "watch",
+          "en": "There is a severe spike in late deliveries over the last 3 days (up to 30 per day). Intervene immediately before this triggers a wave of negative reviews and chargebacks.",
+          "ar": "هناك ارتفاع حاد في تأخر التسليم خلال الأيام الثلاثة الماضية (ما يصل إلى 30 يومياً). تدخل فوراً قبل أن يؤدي ذلك إلى موجة من التقييمات السلبية وطلبات الاسترداد."
+        }
+      ]
+    },
+    "a23": {
+      "title": "Product Lifecycle",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "115 products are currently in the high-growth phase, rapidly capturing market share and driving overall portfolio expansion.",
+          "ar": "هناك 115 منتجاً حالياً في مرحلة النمو المرتفع، حيث تستحوذ بسرعة على حصة السوق وتدفع توسع المحفظة بشكل عام."
+        },
+        {
+          "type": "opportunity",
+          "en": "You have 118 mature 'Cash Cows.' Maximize their profitability by reducing ad spend and harvesting the organic search volume they already command.",
+          "ar": "لديك 118 منتجاً ناضجاً يمثلون 'بقرة حلوب'. قم بزيادة ربحيتها عن طريق تقليل الإنفاق الإعلاني وحصد حجم البحث العضوي الذي تتمتع به بالفعل."
+        },
+        {
+          "type": "watch",
+          "en": "42 products have entered the decline phase, tying up crucial warehouse space. Immediately liquidate the 415 units of JBL Pulse Smartphones to free up capital.",
+          "ar": "دخل 42 منتجاً في مرحلة التراجع، مما يستهلك مساحة تخزين حيوية. قم بتصفية 415 وحدة من هواتف JBL Pulse فوراً لتحرير رأس المال."
+        }
+      ]
+    },
+    "a24": {
+      "title": "Basket Recommendations",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "The recommendation engine has mapped strong cross-sell rules covering 84% of your catalog, enabling high-precision upselling at checkout.",
+          "ar": "قام محرك التوصيات بوضع قواعد قوية للبيع المتقاطع تغطي 84% من كتالوجك، مما يتيح فرص بيع إضافية بدقة عالية عند الدفع."
+        },
+        {
+          "type": "opportunity",
+          "en": "Hardcoding the 'Laptops -> Cases' rule (78.4% match probability) directly into the shopping cart UI could unlock an estimated USD 145,000 in immediate upsell revenue.",
+          "ar": "إن دمج قاعدة 'أجهزة الكمبيوتر المحمولة -> الحقائب' (احتمال تطابق 78.4%) مباشرة في واجهة سلة التسوق يمكن أن يطلق إيرادات بيع إضافية فورية تقدر بحوالي 145,000 دولار."
+        },
+        {
+          "type": "watch",
+          "en": "The 'Cameras -> Memory Cards' rule shows a 58.7% probability but is rarely triggered. Audit the product page placement to ensure the bundle is highly visible.",
+          "ar": "تظهر قاعدة 'الكاميرات -> بطاقات الذاكرة' احتمالاً بنسبة 58.7% ولكن نادراً ما يتم تفعيلها. راجع موضعها على صفحة المنتج لضمان وضوح الحزمة بشكل كبير."
+        }
+      ]
+    },
+    "a25": {
+      "title": "Stockout Risk",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Automated inventory forecasting is actively tracking burn rates across all SKUs, preventing unexpected stockouts and protecting your ad spend ROI.",
+          "ar": "يقوم التنبؤ الآلي بالمخزون بتتبع معدلات الاستهلاك بشكل نشط عبر جميع المنتجات، مما يمنع نفاد المخزون المفاجئ ويحمي عائد الإنفاق الإعلاني."
+        },
+        {
+          "type": "opportunity",
+          "en": "Pre-empt the stockout of Bose QuietComfort 45 (11 days to zero) by placing an immediate reorder of 150 units with Apex Trading to secure your supply chain.",
+          "ar": "استبق نفاد مخزون سماعات Bose QuietComfort 45 (11 يوماً للوصول للصفر) بتقديم طلب فوري لـ 150 وحدة من Apex Trading لتأمين سلسلة التوريد."
+        },
+        {
+          "type": "watch",
+          "en": "18 high-value items are at critical risk of stocking out within 14 days, exposing USD 84,000 in potential lost revenue. Pause active ad campaigns for these SKUs immediately.",
+          "ar": "هناك 18 منتجاً عالي القيمة معرضون لخطر حرج بنفاد المخزون خلال 14 يوماً، مما يعرض 84,000 دولار من الإيرادات المحتملة للضياع. أوقف الحملات الإعلانية النشطة لهذه المنتجات فوراً."
+        }
+      ]
+    },
+    "a26": {
+      "title": "Sentiment × LTV",
+      "bullets": [
+        {
+          "type": "win",
+          "en": "Your 'Delighted' customer cohort boasts a massive USD 890 Average LTV and an incredible 75% repeat purchase rate, proving the massive ROI of exceptional service.",
+          "ar": "تتميز مجموعة عملائك 'السعداء جداً' بمتوسط قيمة عمرية ضخم يبلغ 890 دولاراً ومعدل شراء متكرر مذهل يبلغ 75%، مما يثبت العائد الهائل للخدمة الاستثنائية."
+        },
+        {
+          "type": "opportunity",
+          "en": "Happy customers spend 3.2x more than unhappy ones. Investing just USD 10,000 in proactive customer support could yield a massive multiplier effect on overall revenue.",
+          "ar": "ينفق العملاء السعداء 3.2 ضعف ما ينفقه العملاء غير الراضين. إن استثمار 10,000 دولار فقط في الدعم الاستباقي للعملاء يمكن أن يحدث تأثيراً مضاعفاً هائلاً على الإيرادات الإجمالية."
+        },
+        {
+          "type": "watch",
+          "en": "The 'Angry' cohort (0-19 score) has a disastrous 45% return rate and an LTV of only USD 95. Flag these users for immediate VIP intervention to prevent permanent churn.",
+          "ar": "تعاني مجموعة 'الغاضبين' (درجة 0-19) من معدل إرجاع كارثي يبلغ 45% وقيمة عمرية (LTV) تبلغ 95 دولاراً فقط. قم بتمييز هؤلاء المستخدمين لتدخل فوري من فريق VIP لمنع خسارتهم الدائمة."
+        }
+      ]
+    },
+    "c01": {
+      "title": "Demographics",
+      "bullets": [
+        { "type": "win", "en": "Female 25-34 is our strongest cohort.", "ar": "الإناث 25-34 هن أقوى فئة لدينا." },
+        { "type": "opportunity", "en": "Target marketing towards older demographics.", "ar": "توجيه التسويق نحو الفئات الأكبر سناً." },
+        { "type": "watch", "en": "Male engagement is dropping.", "ar": "تفاعل الذكور في تراجع." }
+      ]
+    },
+    "c02": {
+      "title": "Top Customers",
+      "bullets": [
+        { "type": "win", "en": "Top 5 customers drive 18.5% of revenue.", "ar": "أفضل 5 عملاء يدرون 18.5% من الإيرادات." },
+        { "type": "opportunity", "en": "Send handwritten notes to top spenders.", "ar": "إرسال رسائل بخط اليد لكبار المشترين." },
+        { "type": "watch", "en": "High reliance on a few whales.", "ar": "اعتماد كبير على عدد قليل من كبار المشترين." }
+      ]
+    },
+    "c03": {
+      "title": "Geo Distribution",
+      "bullets": [
+        { "type": "win", "en": "New York leads with 1250 customers.", "ar": "نيويورك تتصدر بـ 1250 عميل." },
+        { "type": "opportunity", "en": "Optimize logistics for top cities.", "ar": "تحسين الخدمات اللوجستية لأهم المدن." },
+        { "type": "watch", "en": "Low density in mid-west regions.", "ar": "كثافة منخفضة في مناطق الغرب الأوسط." }
+      ]
+    },
+    "c04": {
+      "title": "New vs Returning",
+      "bullets": [
+        { "type": "win", "en": "Returning rate holds at 42.5%.", "ar": "معدل العودة مستقر عند 42.5%." },
+        { "type": "opportunity", "en": "Focus on customer acquisition.", "ar": "التركيز على اكتساب العملاء." },
+        { "type": "watch", "en": "New revenue dropped last month.", "ar": "انخفاض الإيرادات الجديدة الشهر الماضي." }
+      ]
+    },
+    "c05": {
+      "title": "Segment Breakdown",
+      "bullets": [
+        { "type": "win", "en": "Bargain Hunters are highly active.", "ar": "صائدو الصفقات نشطون للغاية." },
+        { "type": "opportunity", "en": "Upsell Bargain Hunters to Premium Buyers.", "ar": "ترقية صائدي الصفقات إلى مشترين متميزين." },
+        { "type": "watch", "en": "One-and-Done segment is growing.", "ar": "فئة الشراء لمرة واحدة آخذة في النمو." }
+      ]
+    },
+    "c06": {
+      "title": "Activity Timeline",
+      "bullets": [
+        { "type": "win", "en": "Thursday 8 PM is peak hour.", "ar": "الخميس 8 مساءً هي ساعة الذروة." },
+        { "type": "opportunity", "en": "Schedule social media posts for Thursday evening.", "ar": "جدولة منشورات وسائل التواصل الاجتماعي لمساء الخميس." },
+        { "type": "watch", "en": "Low engagement on Sunday mornings.", "ar": "تفاعل منخفض صباح الأحد." }
+      ]
+    },
+    "p01": {
+      "title": "Product Ranking",
+      "bullets": [
+        { "type": "win", "en": "iPhone 15 Pro dominates revenue.", "ar": "يهيمن iPhone 15 Pro على الإيرادات." },
+        { "type": "opportunity", "en": "Bundle top products with accessories.", "ar": "جمع أفضل المنتجات مع الملحقات." },
+        { "type": "watch", "en": "Wired Earbuds are dead stock.", "ar": "سماعات الأذن السلكية مخزون ميت." }
+      ]
+    },
+    "p02": {
+      "title": "Category Performance",
+      "bullets": [
+        { "type": "win", "en": "Electronics is our core category.", "ar": "الإلكترونيات هي فئتنا الأساسية." },
+        { "type": "opportunity", "en": "Apparel shows 15% growth.", "ar": "تظهر الملابس نمواً بنسبة 15%." },
+        { "type": "watch", "en": "Toys category is shrinking.", "ar": "فئة الألعاب تتقلص." }
+      ]
+    },
+    "p03": {
+      "title": "Brand Performance",
+      "bullets": [
+        { "type": "win", "en": "Apple drives 28.4% of sales.", "ar": "تحقق Apple نسبة 28.4% من المبيعات." },
+        { "type": "opportunity", "en": "Negotiate better margins with top brands.", "ar": "التفاوض على هوامش أفضل مع كبار العلامات التجارية." },
+        { "type": "watch", "en": "Sony sales are dipping.", "ar": "مبيعات Sony تتراجع." }
+      ]
+    },
+    "p04": {
+      "title": "Product Sales Trend",
+      "bullets": [
+        { "type": "win", "en": "AirPods Pro are fastest growing.", "ar": "AirPods Pro هي الأسرع نمواً." },
+        { "type": "opportunity", "en": "Ride the AirPods trend with bundles.", "ar": "استغلال مسار AirPods بعروض الحزم." },
+        { "type": "watch", "en": "Sony XM5 growth is slowing.", "ar": "نمو Sony XM5 يتباطأ." }
+      ]
+    },
+    "p05": {
+      "title": "Stock Health",
+      "bullets": [
+        { "type": "win", "en": "Inventory turnover is efficient.", "ar": "دوران المخزون فعال." },
+        { "type": "opportunity", "en": "Liquidate overstock immediately.", "ar": "تصفية المخزون الزائد فوراً." },
+        { "type": "watch", "en": "14 items below minimum stock.", "ar": "14 عنصراً أقل من الحد الأدنى للمخزون." }
+      ]
+    },
+    "p06": {
+      "title": "Return Heatmap",
+      "bullets": [
+        { "type": "win", "en": "Overall returns are controlled.", "ar": "إجمالي المرتجعات تحت السيطرة." },
+        { "type": "opportunity", "en": "Update sizing guides for footwear.", "ar": "تحديث أدلة المقاسات للأحذية." },
+        { "type": "watch", "en": "Footwear has high return rates.", "ar": "معدلات إرجاع عالية في الأحذية." }
+      ]
+    },
+    "p07": {
+      "title": "Price vs Volume",
+      "bullets": [
+        { "type": "win", "en": "Sweet spot is $45-$60.", "ar": "نطاق السعر المثالي هو $45-$60." },
+        { "type": "opportunity", "en": "A/B Price Testing: Tweak prices up by 5% strictly in the highest-grossing bands ($100-$150) to safely extract more margin without killing sales volume.", "ar": "اختبار السعر أ/ب: ارفع الأسعار بنسبة 5% بدقة في نطاقات الإيرادات الأعلى (100 دولار - 150 دولار) لاستخراج المزيد من الهامش بأمان دون التأثير على حجم المبيعات." },
+        { "type": "watch", "en": "Volume drops sharply above $200.", "ar": "ينخفض الحجم بشكل حاد فوق $200." }
+      ]
+    }
+  }
+}

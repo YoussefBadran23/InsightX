@@ -1,0 +1,21 @@
+{
+  "widget": "p07",
+  "title": "Price vs Volume",
+  "summary": { "sweet_spot": "$45-$60", "highest_grossing_band": "$100-$150" },
+  "elasticity_scatter": [
+    { "product": "Basic Tee", "price": 25.00, "volume": 4500 },
+    { "product": "Standard Cap", "price": 35.00, "volume": 3200 },
+    { "product": "Polo Shirt", "price": 55.00, "volume": 2800 },
+    { "product": "Premium Hoodie", "price": 85.00, "volume": 1200 },
+    { "product": "Running Shoes", "price": 120.00, "volume": 950 },
+    { "product": "Winter Jacket", "price": 180.00, "volume": 420 },
+    { "product": "Designer Bag", "price": 350.00, "volume": 150 }
+  ],
+  "elasticity_ledger": [
+    { "price_band": "$0 - $25", "total_units": 8500, "total_revenue": 125000.00 },
+    { "price_band": "$26 - $50", "total_units": 6200, "total_revenue": 210000.00 },
+    { "price_band": "$51 - $100", "total_units": 4500, "total_revenue": 345000.00 },
+    { "price_band": "$101 - $200", "total_units": 1800, "total_revenue": 260000.00 },
+    { "price_band": "$201+", "total_units": 500, "total_revenue": 160000.00 }
+  ]
+}

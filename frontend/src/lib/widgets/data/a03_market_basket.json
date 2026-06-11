@@ -1,0 +1,296 @@
+{
+  "widget": "a03",
+  "title": "Market Basket Analysis",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T01:20:44",
+  "_meta": {
+    "rows": 34677
+  },
+  "summary": {
+    "n_orders": 21631,
+    "n_unique_products": 320,
+    "n_multi_item_baskets": 8138,
+    "multi_item_pct": 37.62,
+    "avg_basket_size": 1.603,
+    "max_basket_size": 6
+  },
+  "top_pairs": [
+    {
+      "antecedent": "SKU-10073",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Adidas FlexFit Cycling XL",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 12,
+      "support": 0.0006,
+      "confidence": 0.1143,
+      "lift": 1.711,
+      "revenue_impact": 934.94
+    },
+    {
+      "antecedent": "SKU-10044",
+      "consequent": "SKU-10000",
+      "antecedent_name": "The Ordinary Hydrating Fragrance Mini",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 14,
+      "support": 0.0006,
+      "confidence": 0.0927,
+      "lift": 1.388,
+      "revenue_impact": 1621.98
+    },
+    {
+      "antecedent": "SKU-10008",
+      "consequent": "SKU-10003",
+      "antecedent_name": "Logitech Lite Smartphones XL",
+      "consequent_name": "Logitech AirFlow Laptops",
+      "co_occurrences": 17,
+      "support": 0.0008,
+      "confidence": 0.0414,
+      "lift": 1.354,
+      "revenue_impact": 1361.26
+    },
+    {
+      "antecedent": "SKU-10023",
+      "consequent": "SKU-10001",
+      "antecedent_name": "Samsung Galaxy Buds Smartphones Plus",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 15,
+      "support": 0.0007,
+      "confidence": 0.0622,
+      "lift": 1.352,
+      "revenue_impact": 17366.85
+    },
+    {
+      "antecedent": "SKU-10043",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Russell Hobbs Classic Bedding v2",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 13,
+      "support": 0.0006,
+      "confidence": 0.089,
+      "lift": 1.333,
+      "revenue_impact": 4330.63
+    },
+    {
+      "antecedent": "SKU-10014",
+      "consequent": "SKU-10001",
+      "antecedent_name": "Logitech WH-1000 Smartphones Pro",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 17,
+      "support": 0.0008,
+      "confidence": 0.0561,
+      "lift": 1.218,
+      "revenue_impact": 15148.62
+    },
+    {
+      "antecedent": "SKU-10020",
+      "consequent": "SKU-10001",
+      "antecedent_name": "Coleman Core Fitness",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 12,
+      "support": 0.0006,
+      "confidence": 0.0526,
+      "lift": 1.143,
+      "revenue_impact": 14019.23
+    },
+    {
+      "antecedent": "SKU-10025",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Bioderma Radiance Makeup Pro",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 15,
+      "support": 0.0007,
+      "confidence": 0.0718,
+      "lift": 1.074,
+      "revenue_impact": 2106.0
+    },
+    {
+      "antecedent": "SKU-10040",
+      "consequent": "SKU-10000",
+      "antecedent_name": "L'Oréal Renewal Fragrance 2",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 13,
+      "support": 0.0006,
+      "confidence": 0.0714,
+      "lift": 1.069,
+      "revenue_impact": 1838.4
+    },
+    {
+      "antecedent": "SKU-10036",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Nike Heritage Bags Mini",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 13,
+      "support": 0.0006,
+      "confidence": 0.0703,
+      "lift": 1.052,
+      "revenue_impact": 2544.76
+    },
+    {
+      "antecedent": "SKU-10009",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Nivea Matte Hair Care Max",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 23,
+      "support": 0.0011,
+      "confidence": 0.0674,
+      "lift": 1.01,
+      "revenue_impact": 2620.12
+    },
+    {
+      "antecedent": "SKU-10006",
+      "consequent": "SKU-10003",
+      "antecedent_name": "Nivea Radiance Hair Care v2",
+      "consequent_name": "Logitech AirFlow Laptops",
+      "co_occurrences": 14,
+      "support": 0.0006,
+      "confidence": 0.0307,
+      "lift": 1.005,
+      "revenue_impact": 1311.38
+    },
+    {
+      "antecedent": "SKU-10037",
+      "consequent": "SKU-10000",
+      "antecedent_name": "CeraVe Repair Skincare v2",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 13,
+      "support": 0.0006,
+      "confidence": 0.0663,
+      "lift": 0.993,
+      "revenue_impact": 1605.73
+    },
+    {
+      "antecedent": "SKU-10015",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Tervis Essential Bedding",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 20,
+      "support": 0.0009,
+      "confidence": 0.0654,
+      "lift": 0.978,
+      "revenue_impact": 6785.04
+    },
+    {
+      "antecedent": "SKU-10028",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Brabantia Compact Cookware XL",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 12,
+      "support": 0.0006,
+      "confidence": 0.0652,
+      "lift": 0.976,
+      "revenue_impact": 1120.66
+    },
+    {
+      "antecedent": "SKU-10022",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Uniqlo Slim Fit Bags Plus",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 14,
+      "support": 0.0006,
+      "confidence": 0.0628,
+      "lift": 0.94,
+      "revenue_impact": 1072.76
+    },
+    {
+      "antecedent": "SKU-10005",
+      "consequent": "SKU-10001",
+      "antecedent_name": "OXO Studio Bedding XL",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 22,
+      "support": 0.001,
+      "confidence": 0.0432,
+      "lift": 0.939,
+      "revenue_impact": 19691.06
+    },
+    {
+      "antecedent": "SKU-10010",
+      "consequent": "SKU-10001",
+      "antecedent_name": "JBL Lite Cameras Plus",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 16,
+      "support": 0.0007,
+      "confidence": 0.043,
+      "lift": 0.934,
+      "revenue_impact": 18962.46
+    },
+    {
+      "antecedent": "SKU-10012",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Nike Slim Fit Bags",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 21,
+      "support": 0.001,
+      "confidence": 0.0614,
+      "lift": 0.919,
+      "revenue_impact": 4618.74
+    },
+    {
+      "antecedent": "SKU-10007",
+      "consequent": "SKU-10001",
+      "antecedent_name": "Mango Slim Fit Watches v2",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 20,
+      "support": 0.0009,
+      "confidence": 0.0413,
+      "lift": 0.897,
+      "revenue_impact": 18740.24
+    },
+    {
+      "antecedent": "SKU-10013",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Coleman Endure Fitness v2",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 18,
+      "support": 0.0008,
+      "confidence": 0.0584,
+      "lift": 0.875,
+      "revenue_impact": 1778.04
+    },
+    {
+      "antecedent": "SKU-10024",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Coleman Trail Fitness v2",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 12,
+      "support": 0.0006,
+      "confidence": 0.0571,
+      "lift": 0.855,
+      "revenue_impact": 757.7
+    },
+    {
+      "antecedent": "SKU-10010",
+      "consequent": "SKU-10000",
+      "antecedent_name": "JBL Lite Cameras Plus",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 21,
+      "support": 0.001,
+      "confidence": 0.0565,
+      "lift": 0.845,
+      "revenue_impact": 7835.98
+    },
+    {
+      "antecedent": "SKU-10014",
+      "consequent": "SKU-10000",
+      "antecedent_name": "Logitech WH-1000 Smartphones Pro",
+      "consequent_name": "L'Oréal Radiance Fragrance XL",
+      "co_occurrences": 17,
+      "support": 0.0008,
+      "confidence": 0.0561,
+      "lift": 0.84,
+      "revenue_impact": 1344.42
+    },
+    {
+      "antecedent": "SKU-10009",
+      "consequent": "SKU-10001",
+      "antecedent_name": "Nivea Matte Hair Care Max",
+      "consequent_name": "Logitech Pulse Cameras Max",
+      "co_occurrences": 13,
+      "support": 0.0006,
+      "confidence": 0.0381,
+      "lift": 0.828,
+      "revenue_impact": 12037.09
+    }
+  ],
+  "warning": null
+}

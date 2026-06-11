@@ -1,0 +1,18 @@
+{
+  "widget": "p06",
+  "title": "Return Heatmap",
+  "summary": { "worst_category": "Footwear", "total_returned_units": 850 },
+  "heatmap_scatter": [
+    { "category": "Footwear", "volume": 1200, "return_rate_pct": 18.5 },
+    { "category": "Apparel", "volume": 3500, "return_rate_pct": 12.0 },
+    { "category": "Electronics", "volume": 850, "return_rate_pct": 4.5 },
+    { "category": "Home", "volume": 1800, "return_rate_pct": 2.1 },
+    { "category": "Beauty", "volume": 2100, "return_rate_pct": 1.2 }
+  ],
+  "returns_ledger": [
+    { "sku": "SKU-44", "name": "Nike Air Max", "units_sold": 450, "returns": 95, "return_rate_pct": 21.1 },
+    { "sku": "SKU-45", "name": "Adidas Ultraboost", "units_sold": 380, "returns": 65, "return_rate_pct": 17.1 },
+    { "sku": "SKU-46", "name": "Basic Tee Pack", "units_sold": 1200, "returns": 150, "return_rate_pct": 12.5 },
+    { "sku": "SKU-47", "name": "Premium Hoodie", "units_sold": 550, "returns": 60, "return_rate_pct": 10.9 }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "summary": {
+    "n_customers": 6000,
+    "n_channels": 8,
+    "total_revenue": 7108037.97,
+    "best_channel_revenue": {
+      "name": "Organic Search",
+      "revenue": 1828342.28,
+      "share_pct": 25.72
+    },
+    "best_channel_aov": {
+      "name": "Affiliate",
+      "aov": 345.08
+    },
+    "best_channel_ltv": {
+      "name": "Referral",
+      "avg_ltv": 1394.86
+    },
+    "channel_concentration": 0.1613
+  },
+  "by_channel": [
+    {
+      "channel": "Organic Search",
+      "rank": 1,
+      "customers": 1562,
+      "orders": 5467,
+      "revenue": 1828342.28,
+      "aov": 334.43,
+      "avg_ltv": 1170.51,
+      "rev_share_pct": 25.72,
+      "cust_share_pct": 26.03
+    },
+    {
+      "channel": "Instagram Ads",
+      "rank": 2,
+      "customers": 1101,
+      "orders": 3645,
+      "revenue": 1177753.62,
+      "aov": 323.11,
+      "avg_ltv": 1069.71,
+      "rev_share_pct": 16.57,
+      "cust_share_pct": 18.35
+    },
+    {
+      "channel": "Google Ads",
+      "rank": 3,
+      "customers": 916,
+      "orders": 3380,
+      "revenue": 1102279.22,
+      "aov": 326.12,
+      "avg_ltv": 1203.36,
+      "rev_share_pct": 15.51,
+      "cust_share_pct": 15.27
+    },
+    {
+      "channel": "Referral",
+      "rank": 4,
+      "customers": 735,
+      "orders": 3166,
+      "revenue": 1025221.0,
+      "aov": 323.82,
+      "avg_ltv": 1394.86,
+      "rev_share_pct": 14.42,
+      "cust_share_pct": 12.25
+    },
+    {
+      "channel": "Email",
+      "rank": 5,
+      "customers": 580,
+      "orders": 2318,
+      "revenue": 763792.7,
+      "aov": 329.51,
+      "avg_ltv": 1316.88,
+      "rev_share_pct": 10.75,
+      "cust_share_pct": 9.67
+    },
+    {
+      "channel": "TikTok Ads",
+      "rank": 6,
+      "customers": 493,
+      "orders": 1426,
+      "revenue": 471864.25,
+      "aov": 330.9,
+      "avg_ltv": 957.13,
+      "rev_share_pct": 6.64,
+      "cust_share_pct": 8.22
+    },
+    {
+      "channel": "Direct",
+      "rank": 7,
+      "customers": 370,
+      "orders": 1399,
+      "revenue": 452366.66,
+      "aov": 323.35,
+      "avg_ltv": 1222.61,
+      "rev_share_pct": 6.36,
+      "cust_share_pct": 6.17
+    },
+    {
+      "channel": "Affiliate",
+      "rank": 8,
+      "customers": 243,
+      "orders": 830,
+      "revenue": 286418.24,
+      "aov": 345.08,
+      "avg_ltv": 1178.68,
+      "rev_share_pct": 4.03,
+      "cust_share_pct": 4.05
+    }
+  ],
+  "monthly_acquisition": [
+    {
+      "period": "2024-11",
+      "channel": "Direct",
+      "new_customers": 2
+    },
+    {
+      "period": "2024-11",
+      "channel": "Email",
+      "new_customers": 3
+    },
+    {
+      "period": "2024-11",
+      "channel": "Google Ads",
+      "new_customers": 4
+    },
+    {
+      "period": "2024-11",
+      "channel": "Instagram Ads",
+      "new_customers": 6
+    },
+    {
+      "period": "2024-11",
+      "channel": "Organic Search",
+      "new_customers": 10
+    },
+    {
+      "period": "2024-11",
+      "channel": "Referral",
+      "new_customers": 5
+    },
+    {
+      "period": "2024-12",
+      "channel": "Affiliate",
+      "new_customers": 20
+    },
+    {
+      "period": "2024-12",
+      "channel": "Direct",
+      "new_customers": 24
+    },
+    {
+      "period": "2024-12",
+      "channel": "Email",
+      "new_customers": 49
+    },
+    {
+      "period": "2024-12",
+      "channel": "Google Ads",
+      "new_customers": 53
+    },
+    {
+      "period": "2024-12",
+      "channel": "Instagram Ads",
+      "new_customers": 87
+    },
+    {
+      "period": "2024-12",
+      "channel": "Organic Search",
+      "new_customers": 114
+    },
+    {
+      "period": "2024-12",
+      "channel": "Referral",
+      "new_customers": 46
+    },
+    {
+      "period": "2024-12",
+      "channel": "TikTok Ads",
+      "new_customers": 33
+    },
+    {
+      "period": "2025-01",
+      "channel": "Affiliate",
+      "new_customers": 5
+    },
+    {
+      "period": "2025-01",
+      "channel": "Direct",
+      "new_customers": 15
+    },
+    {
+      "period": "2025-01",
+      "channel": "Email",
+      "new_customers": 18
+    },
+    {
+      "period": "2025-01",
+      "channel": "Google Ads",
+      "new_customers": 22
+    },
+    {
+      "period": "2025-01",
+      "channel": "Instagram Ads",
+      "new_customers": 27
+    },
+    {
+      "period": "2025-01",
+      "channel": "Organic Search",
+      "new_customers": 49
+    },
+    {
+      "period": "2025-01",
+      "channel": "Referral",
+      "new_customers": 18
+    },
+    {
+      "period": "2025-01",
+      "channel": "TikTok Ads",
+      "new_customers": 13
+    },
+    {
+      "period": "2025-02",
+      "channel": "Affiliate",
+      "new_customers": 6
+    },
+    {
+      "period": "2025-02",
+      "channel": "Direct",
+      "new_customers": 11
+    },
+    {
+      "period": "2025-02",
+      "channel": "Email",
+      "new_customers": 19
+    },
+    {
+      "period": "2025-02",
+      "channel": "Google Ads",
+      "new_customers": 24
+    },
+    {
+      "period": "2025-02",
+      "channel": "Instagram Ads",
+      "new_customers": 35
+    },
+    {
+      "period": "2025-02",
+      "channel": "Organic Search",
+      "new_customers": 35
+    },
+    {
+      "period": "2025-02",
+      "channel": "Referral",
+      "new_customers": 29
+    },
+    {
+      "period": "2025-02",
+      "channel": "TikTok Ads",
+      "new_customers": 11
+    },
+    {
+      "period": "2025-03",
+      "channel": "Affiliate",
+      "new_customers": 6
+    },
+    {
+      "period": "2025-03",
+      "channel": "Direct",
+      "new_customers": 16
+    },
+    {
+      "period": "2025-03",
+      "channel": "Email",
+      "new_customers": 24
+    },
+    {
+      "period": "2025-03",
+      "channel": "Google Ads",
+      "new_customers": 37
+    },
+    {
+      "period": "2025-03",
+      "channel": "Instagram Ads",
+      "new_customers": 35
+    },
+    {
+      "period": "2025-03",
+      "channel": "Organic Search",
+      "new_customers": 52
+    },
+    {
+      "period": "2025-03",
+      "channel": "Referral",
+      "new_customers": 34
+    },
+    {
+      "period": "2025-03",
+      "channel": "TikTok Ads",
+      "new_customers": 23
+    },
+    {
+      "period": "2025-04",
+      "channel": "Affiliate",
+      "new_customers": 6
+    },
+    {
+      "period": "2025-04",
+      "channel": "Direct",
+      "new_customers": 9
+    },
+    {
+      "period": "2025-04",
+      "channel": "Email",
+      "new_customers": 21
+    },
+    {
+      "period": "2025-04",
+      "channel": "Google Ads",
+      "new_customers": 31
+    },
+    {
+      "period": "2025-04",
+      "channel": "Instagram Ads",
+      "new_customers": 29
+    },
+    {
+      "period": "2025-04",
+      "channel": "Organic Search",
+      "new_customers": 35
+    },
+    {
+      "period": "2025-04",
+      "channel": "Referral",
+      "new_customers": 31
+    },
+    {
+      "period": "2025-04",
+      "channel": "TikTok Ads",
+      "new_customers": 17
+    },
+    {
+      "period": "2025-05",
+      "channel": "Affiliate",
+      "new_customers": 13
+    },
+    {
+      "period": "2025-05",
+      "channel": "Direct",
+      "new_customers": 20
+    },
+    {
+      "period": "2025-05",
+      "channel": "Email",
+      "new_customers": 24
+    },
+    {
+      "period": "2025-05",
+      "channel": "Google Ads",
+      "new_customers": 34
+    },
+    {
+      "period": "2025-05",
+      "channel": "Instagram Ads",
+      "new_customers": 40
+    },
+    {
+      "period": "2025-05",
+      "channel": "Organic Search",
+      "new_customers": 75
+    },
+    {
+      "period": "2025-05",
+      "channel": "Referral",
+      "new_customers": 28
+    },
+    {
+      "period": "2025-05",
+      "channel": "TikTok Ads",
+      "new_customers": 17
+    },
+    {
+      "period": "2025-06",
+      "channel": "Affiliate",
+      "new_customers": 12
+    },
+    {
+      "period": "2025-06",
+      "channel": "Direct",
+      "new_customers": 13
+    },
+    {
+      "period": "2025-06",
+      "channel": "Email",
+      "new_customers": 20
+    },
+    {
+      "period": "2025-06",
+      "channel": "Google Ads",
+      "new_customers": 33
+    },
+    {
+      "period": "2025-06",
+      "channel": "Instagram Ads",
+      "new_customers": 41
+    },
+    {
+      "period": "2025-06",
+      "channel": "Organic Search",
+      "new_customers": 50
+    },
+    {
+      "period": "2025-06",
+      "channel": "Referral",
+      "new_customers": 28
+    },
+    {
+      "period": "2025-06",
+      "channel": "TikTok Ads",
+      "new_customers": 14
+    },
+    {
+      "period": "2025-07",
+      "channel": "Affiliate",
+      "new_customers": 12
+    },
+    {
+      "period": "2025-07",
+      "channel": "Direct",
+      "new_customers": 29
+    },
+    {
+      "period": "2025-07",
+      "channel": "Email",
+      "new_customers": 31
+    },
+    {
+      "period": "2025-07",
+      "channel": "Google Ads",
+      "new_customers": 43
+    },
+    {
+      "period": "2025-07",
+      "channel": "Instagram Ads",
+      "new_customers": 50
+    },
+    {
+      "period": "2025-07",
+      "channel": "Organic Search",
+      "new_customers": 78
+    },
+    {
+      "period": "2025-07",
+      "channel": "Referral",
+      "new_customers": 39
+    },
+    {
+      "period": "2025-07",
+      "channel": "TikTok Ads",
+      "new_customers": 19
+    },
+    {
+      "period": "2025-08",
+      "channel": "Affiliate",
+      "new_customers": 14
+    },
+    {
+      "period": "2025-08",
+      "channel": "Direct",
+      "new_customers": 17
+    },
+    {
+      "period": "2025-08",
+      "channel": "Email",
+      "new_customers": 28
+    },
+    {
+      "period": "2025-08",
+      "channel": "Google Ads",
+      "new_customers": 47
+    },
+    {
+      "period": "2025-08",
+      "channel": "Instagram Ads",
+      "new_customers": 49
+    },
+    {
+      "period": "2025-08",
+      "channel": "Organic Search",
+      "new_customers": 71
+    },
+    {
+      "period": "2025-08",
+      "channel": "Referral",
+      "new_customers": 40
+    },
+    {
+      "period": "2025-08",
+      "channel": "TikTok Ads",
+      "new_customers": 29
+    },
+    {
+      "period": "2025-09",
+      "channel": "Affiliate",
+      "new_customers": 10
+    },
+    {
+      "period": "2025-09",
+      "channel": "Direct",
+      "new_customers": 14
+    },
+    {
+      "period": "2025-09",
+      "channel": "Email",
+      "new_customers": 26
+    },
+    {
+      "period": "2025-09",
+      "channel": "Google Ads",
+      "new_customers": 46
+    },
+    {
+      "period": "2025-09",
+      "channel": "Instagram Ads",
+      "new_customers": 65
+    },
+    {
+      "period": "2025-09",
+      "channel": "Organic Search",
+      "new_customers": 68
+    },
+    {
+      "period": "2025-09",
+      "channel": "Referral",
+      "new_customers": 37
+    },
+    {
+      "period": "2025-09",
+      "channel": "TikTok Ads",
+      "new_customers": 16
+    },
+    {
+      "period": "2025-10",
+      "channel": "Affiliate",
+      "new_customers": 10
+    },
+    {
+      "period": "2025-10",
+      "channel": "Direct",
+      "new_customers": 16
+    },
+    {
+      "period": "2025-10",
+      "channel": "Email",
+      "new_customers": 24
+    },
+    {
+      "period": "2025-10",
+      "channel": "Google Ads",
+      "new_customers": 51
+    },
+    {
+      "period": "2025-10",
+      "channel": "Instagram Ads",
+      "new_customers": 58
+    },
+    {
+      "period": "2025-10",
+      "channel": "Organic Search",
+      "new_customers": 85
+    },
+    {
+      "period": "2025-10",
+      "channel": "Referral",
+      "new_customers": 43
+    },
+    {
+      "period": "2025-10",
+      "channel": "TikTok Ads",
+      "new_customers": 16
+    },
+    {
+      "period": "2025-11",
+      "channel": "Affiliate",
+      "new_customers": 24
+    },
+    {
+      "period": "2025-11",
+      "channel": "Direct",
+      "new_customers": 26
+    },
+    {
+      "period": "2025-11",
+      "channel": "Email",
+      "new_customers": 47
+    },
+    {
+      "period": "2025-11",
+      "channel": "Google Ads",
+      "new_customers": 89
+    },
+    {
+      "period": "2025-11",
+      "channel": "Instagram Ads",
+      "new_customers": 83
+    },
+    {
+      "period": "2025-11",
+      "channel": "Organic Search",
+      "new_customers": 125
+    },
+    {
+      "period": "2025-11",
+      "channel": "Referral",
+      "new_customers": 51
+    },
+    {
+      "period": "2025-11",
+      "channel": "TikTok Ads",
+      "new_customers": 40
+    },
+    {
+      "period": "2025-12",
+      "channel": "Affiliate",
+      "new_customers": 23
+    },
+    {
+      "period": "2025-12",
+      "channel": "Direct",
+      "new_customers": 32
+    },
+    {
+      "period": "2025-12",
+      "channel": "Email",
+      "new_customers": 37
+    },
+    {
+      "period": "2025-12",
+      "channel": "Google Ads",
+      "new_customers": 76
+    },
+    {
+      "period": "2025-12",
+      "channel": "Instagram Ads",
+      "new_customers": 104
+    },
+    {
+      "period": "2025-12",
+      "channel": "Organic Search",
+      "new_customers": 143
+    },
+    {
+      "period": "2025-12",
+      "channel": "Referral",
+      "new_customers": 62
+    },
+    {
+      "period": "2025-12",
+      "channel": "TikTok Ads",
+      "new_customers": 44
+    },
+    {
+      "period": "2026-01",
+      "channel": "Affiliate",
+      "new_customers": 8
+    },
+    {
+      "period": "2026-01",
+      "channel": "Direct",
+      "new_customers": 17
+    },
+    {
+      "period": "2026-01",
+      "channel": "Email",
+      "new_customers": 28
+    },
+    {
+      "period": "2026-01",
+      "channel": "Google Ads",
+      "new_customers": 52
+    },
+    {
+      "period": "2026-01",
+      "channel": "Instagram Ads",
+      "new_customers": 60
+    },
+    {
+      "period": "2026-01",
+      "channel": "Organic Search",
+      "new_customers": 80
+    },
+    {
+      "period": "2026-01",
+      "channel": "Referral",
+      "new_customers": 44
+    },
+    {
+      "period": "2026-01",
+      "channel": "TikTok Ads",
+      "new_customers": 24
+    },
+    {
+      "period": "2026-02",
+      "channel": "Affiliate",
+      "new_customers": 15
+    },
+    {
+      "period": "2026-02",
+      "channel": "Direct",
+      "new_customers": 25
+    },
+    {
+      "period": "2026-02",
+      "channel": "Email",
+      "new_customers": 29
+    },
+    {
+      "period": "2026-02",
+      "channel": "Google Ads",
+      "new_customers": 54
+    },
+    {
+      "period": "2026-02",
+      "channel": "Instagram Ads",
+      "new_customers": 54
+    },
+    {
+      "period": "2026-02",
+      "channel": "Organic Search",
+      "new_customers": 89
+    },
+    {
+      "period": "2026-02",
+      "channel": "Referral",
+      "new_customers": 35
+    },
+    {
+      "period": "2026-02",
+      "channel": "TikTok Ads",
+      "new_customers": 19
+    },
+    {
+      "period": "2026-03",
+      "channel": "Affiliate",
+      "new_customers": 11
+    },
+    {
+      "period": "2026-03",
+      "channel": "Direct",
+      "new_customers": 29
+    },
+    {
+      "period": "2026-03",
+      "channel": "Email",
+      "new_customers": 45
+    },
+    {
+      "period": "2026-03",
+      "channel": "Google Ads",
+      "new_customers": 63
+    },
+    {
+      "period": "2026-03",
+      "channel": "Instagram Ads",
+      "new_customers": 79
+    },
+    {
+      "period": "2026-03",
+      "channel": "Organic Search",
+      "new_customers": 119
+    },
+    {
+      "period": "2026-03",
+      "channel": "Referral",
+      "new_customers": 51
+    },
+    {
+      "period": "2026-03",
+      "channel": "TikTok Ads",
+      "new_customers": 43
+    },
+    {
+      "period": "2026-04",
+      "channel": "Affiliate",
+      "new_customers": 22
+    },
+    {
+      "period": "2026-04",
+      "channel": "Direct",
+      "new_customers": 28
+    },
+    {
+      "period": "2026-04",
+      "channel": "Email",
+      "new_customers": 58
+    },
+    {
+      "period": "2026-04",
+      "channel": "Google Ads",
+      "new_customers": 82
+    },
+    {
+      "period": "2026-04",
+      "channel": "Instagram Ads",
+      "new_customers": 96
+    },
+    {
+      "period": "2026-04",
+      "channel": "Organic Search",
+      "new_customers": 150
+    },
+    {
+      "period": "2026-04",
+      "channel": "Referral",
+      "new_customers": 63
+    },
+    {
+      "period": "2026-04",
+      "channel": "TikTok Ads",
+      "new_customers": 50
+    },
+    {
+      "period": "2026-05",
+      "channel": "Affiliate",
+      "new_customers": 26
+    },
+    {
+      "period": "2026-05",
+      "channel": "Direct",
+      "new_customers": 27
+    },
+    {
+      "period": "2026-05",
+      "channel": "Email",
+      "new_customers": 49
+    },
+    {
+      "period": "2026-05",
+      "channel": "Google Ads",
+      "new_customers": 75
+    },
+    {
+      "period": "2026-05",
+      "channel": "Instagram Ads",
+      "new_customers": 103
+    },
+    {
+      "period": "2026-05",
+      "channel": "Organic Search",
+      "new_customers": 134
+    },
+    {
+      "period": "2026-05",
+      "channel": "Referral",
+      "new_customers": 51
+    },
+    {
+      "period": "2026-05",
+      "channel": "TikTok Ads",
+      "new_customers": 65
+    }
+  ],
+  "channel_x_segment": [
+    {
+      "channel": "Affiliate",
+      "segment": "New",
+      "customers": 107
+    },
+    {
+      "channel": "Affiliate",
+      "segment": "Returning",
+      "customers": 85
+    },
+    {
+      "channel": "Affiliate",
+      "segment": "Loyal",
+      "customers": 41
+    },
+    {
+      "channel": "Affiliate",
+      "segment": "VIP",
+      "customers": 10
+    },
+    {
+      "channel": "Direct",
+      "segment": "New",
+      "customers": 175
+    },
+    {
+      "channel": "Direct",
+      "segment": "Returning",
+      "customers": 130
+    },
+    {
+      "channel": "Direct",
+      "segment": "Loyal",
+      "customers": 54
+    },
+    {
+      "channel": "Direct",
+      "segment": "VIP",
+      "customers": 11
+    },
+    {
+      "channel": "Email",
+      "segment": "New",
+      "customers": 270
+    },
+    {
+      "channel": "Email",
+      "segment": "Returning",
+      "customers": 224
+    },
+    {
+      "channel": "Email",
+      "segment": "Loyal",
+      "customers": 65
+    },
+    {
+      "channel": "Email",
+      "segment": "VIP",
+      "customers": 21
+    },
+    {
+      "channel": "Google Ads",
+      "segment": "New",
+      "customers": 448
+    },
+    {
+      "channel": "Google Ads",
+      "segment": "Returning",
+      "customers": 302
+    },
+    {
+      "channel": "Google Ads",
+      "segment": "Loyal",
+      "customers": 133
+    },
+    {
+      "channel": "Google Ads",
+      "segment": "VIP",
+      "customers": 33
+    },
+    {
+      "channel": "Instagram Ads",
+      "segment": "New",
+      "customers": 517
+    },
+    {
+      "channel": "Instagram Ads",
+      "segment": "Returning",
+      "customers": 383
+    },
+    {
+      "channel": "Instagram Ads",
+      "segment": "Loyal",
+      "customers": 152
+    },
+    {
+      "channel": "Instagram Ads",
+      "segment": "VIP",
+      "customers": 49
+    },
+    {
+      "channel": "Organic Search",
+      "segment": "New",
+      "customers": 733
+    },
+    {
+      "channel": "Organic Search",
+      "segment": "Returning",
+      "customers": 558
+    },
+    {
+      "channel": "Organic Search",
+      "segment": "Loyal",
+      "customers": 209
+    },
+    {
+      "channel": "Organic Search",
+      "segment": "VIP",
+      "customers": 62
+    },
+    {
+      "channel": "Referral",
+      "segment": "New",
+      "customers": 381
+    },
+    {
+      "channel": "Referral",
+      "segment": "Returning",
+      "customers": 238
+    },
+    {
+      "channel": "Referral",
+      "segment": "Loyal",
+      "customers": 90
+    },
+    {
+      "channel": "Referral",
+      "segment": "VIP",
+      "customers": 26
+    },
+    {
+      "channel": "TikTok Ads",
+      "segment": "New",
+      "customers": 251
+    },
+    {
+      "channel": "TikTok Ads",
+      "segment": "Returning",
+      "customers": 166
+    },
+    {
+      "channel": "TikTok Ads",
+      "segment": "Loyal",
+      "customers": 54
+    },
+    {
+      "channel": "TikTok Ads",
+      "segment": "VIP",
+      "customers": 22
+    }
+  ],
+  "warning": null,
+  "currency": "USD",
+  "widget": "a14",
+  "title": "Acquisition Channel",
+  "source": "sales_global.csv"
+}

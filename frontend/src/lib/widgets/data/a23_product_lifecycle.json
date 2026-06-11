@@ -1,0 +1,26 @@
+{
+  "widget": "a23",
+  "title": "Product Lifecycle",
+  "summary": {
+    "total_products": 320,
+    "in_intro": 45,
+    "in_growth": 115,
+    "in_maturity": 118,
+    "in_decline": 42
+  },
+  "scatter_plot": [
+    { "product_id": "SKU-101", "name": "New Tech Watch", "days_active": 45, "mom_growth_pct": 120.5, "stage": "intro", "monthly_revenue": 15000.00 },
+    { "product_id": "SKU-102", "name": "Bose AirFlow Laptops", "days_active": 120, "mom_growth_pct": 45.0, "stage": "growth", "monthly_revenue": 45000.00 },
+    { "product_id": "SKU-103", "name": "Standard Charging Cable", "days_active": 300, "mom_growth_pct": 2.5, "stage": "maturity", "monthly_revenue": 8500.00 },
+    { "product_id": "SKU-10070", "name": "JBL Pulse Smartphones", "days_active": 450, "mom_growth_pct": -15.4, "stage": "decline", "monthly_revenue": 1200.00 },
+    { "product_id": "SKU-104", "name": "Old Phone Case Model A", "days_active": 600, "mom_growth_pct": -25.0, "stage": "decline", "monthly_revenue": 400.00 },
+    { "product_id": "SKU-105", "name": "Wireless Mouse Gen 1", "days_active": 500, "mom_growth_pct": -18.2, "stage": "decline", "monthly_revenue": 850.00 }
+  ],
+  "declining_products": [
+    { "product_id": "SKU-10070", "name": "JBL Pulse Smartphones", "stock_qty": 415, "mom_growth_pct": -15.4, "revenue_loss": -4500.00, "recommendation": "Liquidate" },
+    { "product_id": "SKU-104", "name": "Old Phone Case Model A", "stock_qty": 850, "mom_growth_pct": -25.0, "revenue_loss": -2100.00, "recommendation": "Discount 50%" },
+    { "product_id": "SKU-105", "name": "Wireless Mouse Gen 1", "stock_qty": 210, "mom_growth_pct": -18.2, "revenue_loss": -1200.00, "recommendation": "Bundle" },
+    { "product_id": "SKU-106", "name": "Screen Protector Pack", "stock_qty": 1200, "mom_growth_pct": -12.0, "revenue_loss": -800.00, "recommendation": "Discount 30%" },
+    { "product_id": "SKU-107", "name": "Wired Earbuds Classic", "stock_qty": 650, "mom_growth_pct": -22.5, "revenue_loss": -1500.00, "recommendation": "Liquidate" }
+  ]
+}

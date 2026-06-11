@@ -1,0 +1,386 @@
+{
+  "widget": "a02",
+  "title": "RFM Scoring & Segmentation",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-04T23:12:40",
+  "_meta": {
+    "rows": 34677,
+    "kept": 34677
+  },
+  "summary": {
+    "n_customers": 6000,
+    "snapshot_date": "2026-05-31",
+    "total_revenue": 7108037.97,
+    "avg_recency": 119.92,
+    "avg_frequency": 5.78,
+    "avg_monetary": 1184.67
+  },
+  "segments": [
+    {
+      "segment": "Champions",
+      "count": 1189,
+      "pct": 19.82,
+      "revenue": 4039881.27,
+      "rev_pct": 56.84,
+      "avg_monetary": 3397.71
+    },
+    {
+      "segment": "Loyal Customers",
+      "count": 1380,
+      "pct": 23.0,
+      "revenue": 1502790.96,
+      "rev_pct": 21.14,
+      "avg_monetary": 1088.98
+    },
+    {
+      "segment": "At Risk",
+      "count": 1094,
+      "pct": 18.23,
+      "revenue": 586923.62,
+      "rev_pct": 8.26,
+      "avg_monetary": 536.49
+    },
+    {
+      "segment": "Cannot Lose Them",
+      "count": 296,
+      "pct": 4.93,
+      "revenue": 551176.4,
+      "rev_pct": 7.75,
+      "avg_monetary": 1862.08
+    },
+    {
+      "segment": "About to Sleep",
+      "count": 489,
+      "pct": 8.15,
+      "revenue": 123584.24,
+      "rev_pct": 1.74,
+      "avg_monetary": 252.73
+    },
+    {
+      "segment": "Potential Loyalists",
+      "count": 303,
+      "pct": 5.05,
+      "revenue": 88972.62,
+      "rev_pct": 1.25,
+      "avg_monetary": 293.64
+    },
+    {
+      "segment": "Promising",
+      "count": 411,
+      "pct": 6.85,
+      "revenue": 70630.75,
+      "rev_pct": 0.99,
+      "avg_monetary": 171.85
+    },
+    {
+      "segment": "New Customers",
+      "count": 278,
+      "pct": 4.63,
+      "revenue": 60149.36,
+      "rev_pct": 0.85,
+      "avg_monetary": 216.36
+    },
+    {
+      "segment": "Other",
+      "count": 107,
+      "pct": 1.78,
+      "revenue": 53893.64,
+      "rev_pct": 0.76,
+      "avg_monetary": 503.68
+    },
+    {
+      "segment": "Hibernating",
+      "count": 453,
+      "pct": 7.55,
+      "revenue": 30035.11,
+      "rev_pct": 0.42,
+      "avg_monetary": 66.3
+    }
+  ],
+  "score_distribution": {
+    "R": {
+      "1": 1200,
+      "2": 1200,
+      "3": 1200,
+      "4": 1200,
+      "5": 1200
+    },
+    "F": {
+      "1": 1200,
+      "2": 1200,
+      "3": 1200,
+      "4": 1200,
+      "5": 1200
+    },
+    "M": {
+      "1": 1200,
+      "2": 1200,
+      "3": 1200,
+      "4": 1200,
+      "5": 1200
+    }
+  },
+  "top_customers": [
+    {
+      "customer_id": "C104430",
+      "first_name": "Penelope",
+      "email": "penelopetaylor1515@gmail.com",
+      "recency_days": 14,
+      "frequency": 69,
+      "monetary": 20669.27,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C104781",
+      "first_name": "Caleb",
+      "email": "caleb_clark73@gmail.com",
+      "recency_days": 32,
+      "frequency": 52,
+      "monetary": 14177.11,
+      "R": 4,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "455",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C102594",
+      "first_name": "Caleb",
+      "email": "caleb.nguyen@hotmail.com",
+      "recency_days": 0,
+      "frequency": 47,
+      "monetary": 14030.15,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C101521",
+      "first_name": "Ava",
+      "email": "ava.hall861@yahoo.com",
+      "recency_days": 57,
+      "frequency": 50,
+      "monetary": 13960.2,
+      "R": 3,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "355",
+      "segment": "Loyal Customers"
+    },
+    {
+      "customer_id": "C104035",
+      "first_name": "Adrian",
+      "email": "adrian_white890@gmail.com",
+      "recency_days": 4,
+      "frequency": 50,
+      "monetary": 13867.78,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C103645",
+      "first_name": "James",
+      "email": "james_walker54@hotmail.com",
+      "recency_days": 0,
+      "frequency": 50,
+      "monetary": 13781.19,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C104857",
+      "first_name": "Sophia",
+      "email": "sophia.miller1128@outlook.com",
+      "recency_days": 2,
+      "frequency": 49,
+      "monetary": 13776.6,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C103065",
+      "first_name": "Matthew",
+      "email": "matthewthompson97@icloud.com",
+      "recency_days": 7,
+      "frequency": 42,
+      "monetary": 13646.73,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C100549",
+      "first_name": "Aaron",
+      "email": "aaron.young@hotmail.com",
+      "recency_days": 6,
+      "frequency": 40,
+      "monetary": 13278.33,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C105301",
+      "first_name": "Caleb",
+      "email": "calebhall73@hotmail.com",
+      "recency_days": 5,
+      "frequency": 60,
+      "monetary": 13260.71,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C105611",
+      "first_name": "Hala",
+      "email": "halanahyan62@icloud.com",
+      "recency_days": 7,
+      "frequency": 51,
+      "monetary": 13202.23,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C104949",
+      "first_name": "Layla",
+      "email": "layla_najjar15@hotmail.com",
+      "recency_days": 19,
+      "frequency": 57,
+      "monetary": 13023.19,
+      "R": 4,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "455",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C100896",
+      "first_name": "Julian",
+      "email": "juliangonzalez1886@gmail.com",
+      "recency_days": 30,
+      "frequency": 47,
+      "monetary": 12938.91,
+      "R": 4,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "455",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C104296",
+      "first_name": "Ella",
+      "email": "ella_lewis@icloud.com",
+      "recency_days": 16,
+      "frequency": 55,
+      "monetary": 12937.05,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C101798",
+      "first_name": "Matthew",
+      "email": "matthew_kowalski827@hotmail.com",
+      "recency_days": 2,
+      "frequency": 54,
+      "monetary": 12711.73,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C104611",
+      "first_name": "Sophia",
+      "email": "sophia.baker33@icloud.com",
+      "recency_days": 9,
+      "frequency": 57,
+      "monetary": 12657.78,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C104966",
+      "first_name": "Liam",
+      "email": "liam_rodriguez@icloud.com",
+      "recency_days": 14,
+      "frequency": 42,
+      "monetary": 12470.23,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C101596",
+      "first_name": "Nora",
+      "email": "nora.ramirez30@yahoo.com",
+      "recency_days": 3,
+      "frequency": 29,
+      "monetary": 12235.94,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C100975",
+      "first_name": "Mia",
+      "email": "miawilson@icloud.com",
+      "recency_days": 0,
+      "frequency": 61,
+      "monetary": 12097.24,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    },
+    {
+      "customer_id": "C102299",
+      "first_name": "Caleb",
+      "email": "calebrobinson@gmail.com",
+      "recency_days": 0,
+      "frequency": 49,
+      "monetary": 11774.96,
+      "R": 5,
+      "F": 5,
+      "M": 5,
+      "RFM_score": "555",
+      "segment": "Champions"
+    }
+  ]
+}

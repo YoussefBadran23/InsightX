@@ -1,0 +1,20 @@
+{
+  "widget": "p02",
+  "title": "Category Performance",
+  "summary": { "top_category": "Electronics", "top_growth_category": "Apparel" },
+  "radar_chart": [
+    { "category": "Electronics", "revenue": 150000, "volume": 1200 },
+    { "category": "Apparel", "revenue": 85000, "volume": 3500 },
+    { "category": "Home & Garden", "revenue": 65000, "volume": 1800 },
+    { "category": "Sports", "revenue": 45000, "volume": 950 },
+    { "category": "Beauty", "revenue": 35000, "volume": 2100 },
+    { "category": "Toys", "revenue": 25000, "volume": 1500 }
+  ],
+  "category_ledger": [
+    { "category": "Electronics", "revenue": 150000, "units": 1200, "pct_of_total": 37.0 },
+    { "category": "Apparel", "revenue": 85000, "units": 3500, "pct_of_total": 21.0 },
+    { "category": "Home & Garden", "revenue": 65000, "units": 1800, "pct_of_total": 16.0 },
+    { "category": "Sports", "revenue": 45000, "units": 950, "pct_of_total": 11.1 },
+    { "category": "Beauty", "revenue": 35000, "units": 2100, "pct_of_total": 8.6 }
+  ]
+}

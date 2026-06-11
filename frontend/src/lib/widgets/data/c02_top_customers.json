@@ -1,0 +1,19 @@
+{
+  "widget": "c02",
+  "title": "Top Customers",
+  "summary": { "top_ltv": 4200.00, "top_5_contribution_pct": 18.5 },
+  "top_spenders_chart": [
+    { "customer_name": "Sarah J.", "ltv": 4200.00, "rank": 1 },
+    { "customer_name": "Michael T.", "ltv": 3850.00, "rank": 2 },
+    { "customer_name": "Emily C.", "ltv": 3400.00, "rank": 3 },
+    { "customer_name": "David R.", "ltv": 3100.00, "rank": 4 },
+    { "customer_name": "Jessica W.", "ltv": 2900.00, "rank": 5 }
+  ],
+  "vip_ledger": [
+    { "customer_id": "C-001", "name": "Sarah J.", "orders": 45, "ltv": 4200.00, "recency_days": 2 },
+    { "customer_id": "C-002", "name": "Michael T.", "orders": 38, "ltv": 3850.00, "recency_days": 5 },
+    { "customer_id": "C-003", "name": "Emily C.", "orders": 42, "ltv": 3400.00, "recency_days": 1 },
+    { "customer_id": "C-004", "name": "David R.", "orders": 29, "ltv": 3100.00, "recency_days": 8 },
+    { "customer_id": "C-005", "name": "Jessica W.", "orders": 35, "ltv": 2900.00, "recency_days": 3 }
+  ]
+}

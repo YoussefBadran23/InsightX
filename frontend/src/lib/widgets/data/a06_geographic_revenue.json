@@ -1,0 +1,955 @@
+{
+  "widget": "a06",
+  "title": "Geographic Revenue",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T03:15:48",
+  "summary": {
+    "total_revenue": 6818687.19,
+    "n_regions": 5,
+    "n_countries": 15,
+    "n_cities": 49,
+    "top_region": {
+      "name": "NA",
+      "revenue": 2388858.86,
+      "pct": 35.03
+    },
+    "top_country": {
+      "name": "Canada",
+      "revenue": 1283253.9,
+      "pct": 18.82
+    },
+    "top_3_share_pct": 82.36,
+    "top_5_share_pct": 100.0,
+    "top_10_share_pct": 100.0,
+    "herfindahl_index_region": 0.2527,
+    "herfindahl_label": "concentrated"
+  },
+  "by_region": [
+    {
+      "region": "NA",
+      "revenue": 2388858.86,
+      "cost": 1730585.62,
+      "orders": 11777,
+      "customers": 2060,
+      "aov": 202.84,
+      "pct": 35.03,
+      "margin_pct": 27.56,
+      "rank": 1
+    },
+    {
+      "region": "EU",
+      "revenue": 1821076.67,
+      "cost": 1324117.17,
+      "orders": 8845,
+      "customers": 1622,
+      "aov": 205.89,
+      "pct": 26.71,
+      "margin_pct": 27.29,
+      "rank": 2
+    },
+    {
+      "region": "APAC",
+      "revenue": 1406219.58,
+      "cost": 1018481.37,
+      "orders": 6856,
+      "customers": 1212,
+      "aov": 205.11,
+      "pct": 20.62,
+      "margin_pct": 27.57,
+      "rank": 3
+    },
+    {
+      "region": "MENA",
+      "revenue": 719280.21,
+      "cost": 520072.0,
+      "orders": 3558,
+      "customers": 655,
+      "aov": 202.16,
+      "pct": 10.55,
+      "margin_pct": 27.7,
+      "rank": 4
+    },
+    {
+      "region": "LATAM",
+      "revenue": 483251.87,
+      "cost": 350516.58,
+      "orders": 2260,
+      "customers": 400,
+      "aov": 213.83,
+      "pct": 7.09,
+      "margin_pct": 27.47,
+      "rank": 5
+    }
+  ],
+  "by_country": [
+    {
+      "country": "Canada",
+      "revenue": 1283253.9,
+      "cost": 934714.84,
+      "orders": 6147,
+      "customers": 1021,
+      "aov": 208.76,
+      "pct": 18.82,
+      "margin_pct": 27.16,
+      "rank": 1
+    },
+    {
+      "country": "United States",
+      "revenue": 1105604.96,
+      "cost": 795870.78,
+      "orders": 5630,
+      "customers": 1039,
+      "aov": 196.38,
+      "pct": 16.21,
+      "margin_pct": 28.01,
+      "rank": 2
+    },
+    {
+      "country": "Germany",
+      "revenue": 483400.3,
+      "cost": 351991.29,
+      "orders": 2326,
+      "customers": 412,
+      "aov": 207.82,
+      "pct": 7.09,
+      "margin_pct": 27.18,
+      "rank": 3
+    },
+    {
+      "country": "France",
+      "revenue": 477934.02,
+      "cost": 349351.03,
+      "orders": 2361,
+      "customers": 421,
+      "aov": 202.43,
+      "pct": 7.01,
+      "margin_pct": 26.9,
+      "rank": 4
+    },
+    {
+      "country": "Spain",
+      "revenue": 434097.76,
+      "cost": 312328.06,
+      "orders": 2124,
+      "customers": 396,
+      "aov": 204.38,
+      "pct": 6.37,
+      "margin_pct": 28.05,
+      "rank": 5
+    },
+    {
+      "country": "United Kingdom",
+      "revenue": 425644.59,
+      "cost": 310446.79,
+      "orders": 2034,
+      "customers": 393,
+      "aov": 209.26,
+      "pct": 6.24,
+      "margin_pct": 27.06,
+      "rank": 6
+    },
+    {
+      "country": "Australia",
+      "revenue": 372405.27,
+      "cost": 270579.52,
+      "orders": 1758,
+      "customers": 306,
+      "aov": 211.83,
+      "pct": 5.46,
+      "margin_pct": 27.34,
+      "rank": 7
+    },
+    {
+      "country": "Singapore",
+      "revenue": 371755.75,
+      "cost": 270749.9,
+      "orders": 1795,
+      "customers": 307,
+      "aov": 207.11,
+      "pct": 5.45,
+      "margin_pct": 27.17,
+      "rank": 8
+    },
+    {
+      "country": "India",
+      "revenue": 331988.72,
+      "cost": 238221.07,
+      "orders": 1669,
+      "customers": 299,
+      "aov": 198.91,
+      "pct": 4.87,
+      "margin_pct": 28.24,
+      "rank": 9
+    },
+    {
+      "country": "Japan",
+      "revenue": 330069.84,
+      "cost": 238930.88,
+      "orders": 1634,
+      "customers": 300,
+      "aov": 202.0,
+      "pct": 4.84,
+      "margin_pct": 27.61,
+      "rank": 10
+    },
+    {
+      "country": "Brazil",
+      "revenue": 283609.51,
+      "cost": 203954.65,
+      "orders": 1370,
+      "customers": 209,
+      "aov": 207.01,
+      "pct": 4.16,
+      "margin_pct": 28.09,
+      "rank": 11
+    },
+    {
+      "country": "Saudi Arabia",
+      "revenue": 267881.13,
+      "cost": 194252.65,
+      "orders": 1362,
+      "customers": 236,
+      "aov": 196.68,
+      "pct": 3.93,
+      "margin_pct": 27.49,
+      "rank": 12
+    },
+    {
+      "country": "United Arab Emirates",
+      "revenue": 248984.86,
+      "cost": 181518.49,
+      "orders": 1236,
+      "customers": 227,
+      "aov": 201.44,
+      "pct": 3.65,
+      "margin_pct": 27.1,
+      "rank": 13
+    },
+    {
+      "country": "Egypt",
+      "revenue": 202414.22,
+      "cost": 144300.86,
+      "orders": 960,
+      "customers": 192,
+      "aov": 210.85,
+      "pct": 2.97,
+      "margin_pct": 28.71,
+      "rank": 14
+    },
+    {
+      "country": "Mexico",
+      "revenue": 199642.36,
+      "cost": 146561.93,
+      "orders": 890,
+      "customers": 191,
+      "aov": 224.32,
+      "pct": 2.93,
+      "margin_pct": 26.59,
+      "rank": 15
+    }
+  ],
+  "by_city": [
+    {
+      "customer_city": "Singapore",
+      "revenue": 371755.75,
+      "cost": 270749.9,
+      "orders": 1795,
+      "customers": 307,
+      "aov": 207.11,
+      "pct": 5.45,
+      "margin_pct": 27.17,
+      "rank": 1
+    },
+    {
+      "customer_city": "Vancouver",
+      "revenue": 329377.57,
+      "cost": 242126.35,
+      "orders": 1578,
+      "customers": 268,
+      "aov": 208.73,
+      "pct": 4.83,
+      "margin_pct": 26.49,
+      "rank": 2
+    },
+    {
+      "customer_city": "Montreal",
+      "revenue": 325077.17,
+      "cost": 236364.47,
+      "orders": 1614,
+      "customers": 252,
+      "aov": 201.41,
+      "pct": 4.77,
+      "margin_pct": 27.29,
+      "rank": 3
+    },
+    {
+      "customer_city": "Calgary",
+      "revenue": 319541.27,
+      "cost": 230583.56,
+      "orders": 1496,
+      "customers": 245,
+      "aov": 213.6,
+      "pct": 4.69,
+      "margin_pct": 27.84,
+      "rank": 4
+    },
+    {
+      "customer_city": "Toronto",
+      "revenue": 309257.89,
+      "cost": 225640.46,
+      "orders": 1459,
+      "customers": 256,
+      "aov": 211.97,
+      "pct": 4.54,
+      "margin_pct": 27.04,
+      "rank": 5
+    },
+    {
+      "customer_city": "Austin",
+      "revenue": 198285.98,
+      "cost": 141077.88,
+      "orders": 969,
+      "customers": 131,
+      "aov": 204.63,
+      "pct": 2.91,
+      "margin_pct": 28.85,
+      "rank": 6
+    },
+    {
+      "customer_city": "Boston",
+      "revenue": 183081.0,
+      "cost": 133788.24,
+      "orders": 902,
+      "customers": 144,
+      "aov": 202.97,
+      "pct": 2.68,
+      "margin_pct": 26.92,
+      "rank": 7
+    },
+    {
+      "customer_city": "Marseille",
+      "revenue": 167759.34,
+      "cost": 122405.3,
+      "orders": 853,
+      "customers": 149,
+      "aov": 196.67,
+      "pct": 2.46,
+      "margin_pct": 27.04,
+      "rank": 8
+    },
+    {
+      "customer_city": "Lyon",
+      "revenue": 163484.32,
+      "cost": 119782.71,
+      "orders": 789,
+      "customers": 144,
+      "aov": 207.2,
+      "pct": 2.4,
+      "margin_pct": 26.73,
+      "rank": 9
+    },
+    {
+      "customer_city": "Sydney",
+      "revenue": 156182.41,
+      "cost": 113046.92,
+      "orders": 716,
+      "customers": 126,
+      "aov": 218.13,
+      "pct": 2.29,
+      "margin_pct": 27.62,
+      "rank": 10
+    },
+    {
+      "customer_city": "Paris",
+      "revenue": 146690.36,
+      "cost": 107163.02,
+      "orders": 719,
+      "customers": 128,
+      "aov": 204.02,
+      "pct": 2.15,
+      "margin_pct": 26.95,
+      "rank": 11
+    },
+    {
+      "customer_city": "Madrid",
+      "revenue": 146335.42,
+      "cost": 105890.34,
+      "orders": 645,
+      "customers": 117,
+      "aov": 226.88,
+      "pct": 2.15,
+      "margin_pct": 27.64,
+      "rank": 12
+    },
+    {
+      "customer_city": "Chicago",
+      "revenue": 144711.09,
+      "cost": 105279.85,
+      "orders": 747,
+      "customers": 131,
+      "aov": 193.72,
+      "pct": 2.12,
+      "margin_pct": 27.25,
+      "rank": 13
+    },
+    {
+      "customer_city": "Valencia",
+      "revenue": 144315.88,
+      "cost": 103350.53,
+      "orders": 733,
+      "customers": 145,
+      "aov": 196.88,
+      "pct": 2.12,
+      "margin_pct": 28.39,
+      "rank": 14
+    },
+    {
+      "customer_city": "Barcelona",
+      "revenue": 143446.46,
+      "cost": 103087.19,
+      "orders": 746,
+      "customers": 134,
+      "aov": 192.29,
+      "pct": 2.1,
+      "margin_pct": 28.14,
+      "rank": 15
+    },
+    {
+      "customer_city": "Osaka",
+      "revenue": 143066.16,
+      "cost": 105324.84,
+      "orders": 641,
+      "customers": 103,
+      "aov": 223.19,
+      "pct": 2.1,
+      "margin_pct": 26.38,
+      "rank": 16
+    },
+    {
+      "customer_city": "Rio de Janeiro",
+      "revenue": 143016.2,
+      "cost": 102984.46,
+      "orders": 692,
+      "customers": 99,
+      "aov": 206.67,
+      "pct": 2.1,
+      "margin_pct": 27.99,
+      "rank": 17
+    },
+    {
+      "customer_city": "São Paulo",
+      "revenue": 140593.31,
+      "cost": 100970.19,
+      "orders": 678,
+      "customers": 110,
+      "aov": 207.36,
+      "pct": 2.06,
+      "margin_pct": 28.18,
+      "rank": 18
+    },
+    {
+      "customer_city": "Hamburg",
+      "revenue": 139839.46,
+      "cost": 101876.54,
+      "orders": 675,
+      "customers": 104,
+      "aov": 207.17,
+      "pct": 2.05,
+      "margin_pct": 27.15,
+      "rank": 19
+    },
+    {
+      "customer_city": "Delhi",
+      "revenue": 138371.97,
+      "cost": 98781.66,
+      "orders": 584,
+      "customers": 108,
+      "aov": 236.94,
+      "pct": 2.03,
+      "margin_pct": 28.61,
+      "rank": 20
+    }
+  ],
+  "region_trend": {
+    "monthly": [
+      {
+        "period": "2024-11",
+        "region": "APAC",
+        "revenue": 4218.61
+      },
+      {
+        "period": "2024-11",
+        "region": "EU",
+        "revenue": 5117.08
+      },
+      {
+        "period": "2024-11",
+        "region": "LATAM",
+        "revenue": 689.61
+      },
+      {
+        "period": "2024-11",
+        "region": "MENA",
+        "revenue": 629.45
+      },
+      {
+        "period": "2024-11",
+        "region": "NA",
+        "revenue": 1210.35
+      },
+      {
+        "period": "2024-12",
+        "region": "APAC",
+        "revenue": 33829.11
+      },
+      {
+        "period": "2024-12",
+        "region": "EU",
+        "revenue": 57747.91
+      },
+      {
+        "period": "2024-12",
+        "region": "LATAM",
+        "revenue": 14780.67
+      },
+      {
+        "period": "2024-12",
+        "region": "MENA",
+        "revenue": 13548.39
+      },
+      {
+        "period": "2024-12",
+        "region": "NA",
+        "revenue": 56112.22
+      },
+      {
+        "period": "2025-01",
+        "region": "APAC",
+        "revenue": 22085.73
+      },
+      {
+        "period": "2025-01",
+        "region": "EU",
+        "revenue": 27957.14
+      },
+      {
+        "period": "2025-01",
+        "region": "LATAM",
+        "revenue": 5256.8
+      },
+      {
+        "period": "2025-01",
+        "region": "MENA",
+        "revenue": 12690.92
+      },
+      {
+        "period": "2025-01",
+        "region": "NA",
+        "revenue": 21553.22
+      },
+      {
+        "period": "2025-02",
+        "region": "APAC",
+        "revenue": 22945.55
+      },
+      {
+        "period": "2025-02",
+        "region": "EU",
+        "revenue": 33139.39
+      },
+      {
+        "period": "2025-02",
+        "region": "LATAM",
+        "revenue": 4704.52
+      },
+      {
+        "period": "2025-02",
+        "region": "MENA",
+        "revenue": 13593.69
+      },
+      {
+        "period": "2025-02",
+        "region": "NA",
+        "revenue": 25642.12
+      },
+      {
+        "period": "2025-03",
+        "region": "APAC",
+        "revenue": 25800.69
+      },
+      {
+        "period": "2025-03",
+        "region": "EU",
+        "revenue": 39691.99
+      },
+      {
+        "period": "2025-03",
+        "region": "LATAM",
+        "revenue": 5902.56
+      },
+      {
+        "period": "2025-03",
+        "region": "MENA",
+        "revenue": 17587.17
+      },
+      {
+        "period": "2025-03",
+        "region": "NA",
+        "revenue": 52379.95
+      },
+      {
+        "period": "2025-04",
+        "region": "APAC",
+        "revenue": 18536.42
+      },
+      {
+        "period": "2025-04",
+        "region": "EU",
+        "revenue": 29512.37
+      },
+      {
+        "period": "2025-04",
+        "region": "LATAM",
+        "revenue": 5981.3
+      },
+      {
+        "period": "2025-04",
+        "region": "MENA",
+        "revenue": 13553.3
+      },
+      {
+        "period": "2025-04",
+        "region": "NA",
+        "revenue": 70468.58
+      },
+      {
+        "period": "2025-05",
+        "region": "APAC",
+        "revenue": 39004.79
+      },
+      {
+        "period": "2025-05",
+        "region": "EU",
+        "revenue": 49021.99
+      },
+      {
+        "period": "2025-05",
+        "region": "LATAM",
+        "revenue": 17635.42
+      },
+      {
+        "period": "2025-05",
+        "region": "MENA",
+        "revenue": 18398.39
+      },
+      {
+        "period": "2025-05",
+        "region": "NA",
+        "revenue": 53832.05
+      },
+      {
+        "period": "2025-06",
+        "region": "APAC",
+        "revenue": 48210.11
+      },
+      {
+        "period": "2025-06",
+        "region": "EU",
+        "revenue": 54302.09
+      },
+      {
+        "period": "2025-06",
+        "region": "LATAM",
+        "revenue": 10478.33
+      },
+      {
+        "period": "2025-06",
+        "region": "MENA",
+        "revenue": 28609.32
+      },
+      {
+        "period": "2025-06",
+        "region": "NA",
+        "revenue": 68758.49
+      },
+      {
+        "period": "2025-07",
+        "region": "APAC",
+        "revenue": 54665.32
+      },
+      {
+        "period": "2025-07",
+        "region": "EU",
+        "revenue": 62833.79
+      },
+      {
+        "period": "2025-07",
+        "region": "LATAM",
+        "revenue": 20649.77
+      },
+      {
+        "period": "2025-07",
+        "region": "MENA",
+        "revenue": 34044.6
+      },
+      {
+        "period": "2025-07",
+        "region": "NA",
+        "revenue": 101784.03
+      },
+      {
+        "period": "2025-08",
+        "region": "APAC",
+        "revenue": 66763.79
+      },
+      {
+        "period": "2025-08",
+        "region": "EU",
+        "revenue": 63974.76
+      },
+      {
+        "period": "2025-08",
+        "region": "LATAM",
+        "revenue": 18686.11
+      },
+      {
+        "period": "2025-08",
+        "region": "MENA",
+        "revenue": 21315.23
+      },
+      {
+        "period": "2025-08",
+        "region": "NA",
+        "revenue": 97881.44
+      },
+      {
+        "period": "2025-09",
+        "region": "APAC",
+        "revenue": 48282.2
+      },
+      {
+        "period": "2025-09",
+        "region": "EU",
+        "revenue": 53497.35
+      },
+      {
+        "period": "2025-09",
+        "region": "LATAM",
+        "revenue": 15976.53
+      },
+      {
+        "period": "2025-09",
+        "region": "MENA",
+        "revenue": 30614.02
+      },
+      {
+        "period": "2025-09",
+        "region": "NA",
+        "revenue": 84085.86
+      },
+      {
+        "period": "2025-10",
+        "region": "APAC",
+        "revenue": 71777.06
+      },
+      {
+        "period": "2025-10",
+        "region": "EU",
+        "revenue": 90680.59
+      },
+      {
+        "period": "2025-10",
+        "region": "LATAM",
+        "revenue": 34316.47
+      },
+      {
+        "period": "2025-10",
+        "region": "MENA",
+        "revenue": 29204.45
+      },
+      {
+        "period": "2025-10",
+        "region": "NA",
+        "revenue": 135482.36
+      },
+      {
+        "period": "2025-11",
+        "region": "APAC",
+        "revenue": 129006.25
+      },
+      {
+        "period": "2025-11",
+        "region": "EU",
+        "revenue": 157695.62
+      },
+      {
+        "period": "2025-11",
+        "region": "LATAM",
+        "revenue": 41551.96
+      },
+      {
+        "period": "2025-11",
+        "region": "MENA",
+        "revenue": 54438.41
+      },
+      {
+        "period": "2025-11",
+        "region": "NA",
+        "revenue": 220100.69
+      },
+      {
+        "period": "2025-12",
+        "region": "APAC",
+        "revenue": 142644.73
+      },
+      {
+        "period": "2025-12",
+        "region": "EU",
+        "revenue": 179549.85
+      },
+      {
+        "period": "2025-12",
+        "region": "LATAM",
+        "revenue": 42377.75
+      },
+      {
+        "period": "2025-12",
+        "region": "MENA",
+        "revenue": 86037.93
+      },
+      {
+        "period": "2025-12",
+        "region": "NA",
+        "revenue": 250062.06
+      },
+      {
+        "period": "2026-01",
+        "region": "APAC",
+        "revenue": 83745.1
+      },
+      {
+        "period": "2026-01",
+        "region": "EU",
+        "revenue": 111604.53
+      },
+      {
+        "period": "2026-01",
+        "region": "LATAM",
+        "revenue": 34491.68
+      },
+      {
+        "period": "2026-01",
+        "region": "MENA",
+        "revenue": 45669.43
+      },
+      {
+        "period": "2026-01",
+        "region": "NA",
+        "revenue": 159714.47
+      },
+      {
+        "period": "2026-02",
+        "region": "APAC",
+        "revenue": 84336.51
+      },
+      {
+        "period": "2026-02",
+        "region": "EU",
+        "revenue": 132308.64
+      },
+      {
+        "period": "2026-02",
+        "region": "LATAM",
+        "revenue": 36926.26
+      },
+      {
+        "period": "2026-02",
+        "region": "MENA",
+        "revenue": 47221.33
+      },
+      {
+        "period": "2026-02",
+        "region": "NA",
+        "revenue": 152217.58
+      },
+      {
+        "period": "2026-03",
+        "region": "APAC",
+        "revenue": 146017.85
+      },
+      {
+        "period": "2026-03",
+        "region": "EU",
+        "revenue": 199293.4
+      },
+      {
+        "period": "2026-03",
+        "region": "LATAM",
+        "revenue": 43158.38
+      },
+      {
+        "period": "2026-03",
+        "region": "MENA",
+        "revenue": 63584.93
+      },
+      {
+        "period": "2026-03",
+        "region": "NA",
+        "revenue": 232651.04
+      },
+      {
+        "period": "2026-04",
+        "region": "APAC",
+        "revenue": 141247.68
+      },
+      {
+        "period": "2026-04",
+        "region": "EU",
+        "revenue": 228257.63
+      },
+      {
+        "period": "2026-04",
+        "region": "LATAM",
+        "revenue": 55581.0
+      },
+      {
+        "period": "2026-04",
+        "region": "MENA",
+        "revenue": 81416.65
+      },
+      {
+        "period": "2026-04",
+        "region": "NA",
+        "revenue": 273057.65
+      },
+      {
+        "period": "2026-05",
+        "region": "APAC",
+        "revenue": 223102.08
+      },
+      {
+        "period": "2026-05",
+        "region": "EU",
+        "revenue": 244890.55
+      },
+      {
+        "period": "2026-05",
+        "region": "LATAM",
+        "revenue": 74106.75
+      },
+      {
+        "period": "2026-05",
+        "region": "MENA",
+        "revenue": 107122.6
+      },
+      {
+        "period": "2026-05",
+        "region": "NA",
+        "revenue": 331864.7
+      }
+    ]
+  },
+  "geo_points": [],
+  "warning": null
+}

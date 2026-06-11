@@ -1,0 +1,19 @@
+{
+  "widget": "p03",
+  "title": "Brand Performance",
+  "summary": { "top_brand": "Apple", "top_brand_contribution_pct": 28.4 },
+  "brand_chart": [
+    { "brand": "Apple", "revenue": 240000, "rank": 1 },
+    { "brand": "Samsung", "revenue": 180000, "rank": 2 },
+    { "brand": "Nike", "revenue": 120000, "rank": 3 },
+    { "brand": "Sony", "revenue": 95000, "rank": 4 },
+    { "brand": "Adidas", "revenue": 85000, "rank": 5 }
+  ],
+  "brand_ledger": [
+    { "brand": "Apple", "units": 1200, "revenue": 240000, "avg_item_value": 200.00 },
+    { "brand": "Samsung", "units": 1050, "revenue": 180000, "avg_item_value": 171.43 },
+    { "brand": "Nike", "units": 1500, "revenue": 120000, "avg_item_value": 80.00 },
+    { "brand": "Sony", "units": 450, "revenue": 95000, "avg_item_value": 211.11 },
+    { "brand": "Adidas", "units": 1250, "revenue": 85000, "avg_item_value": 68.00 }
+  ]
+}

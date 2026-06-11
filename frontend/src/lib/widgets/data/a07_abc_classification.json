@@ -1,0 +1,1134 @@
+{
+  "widget": "a07",
+  "title": "ABC Classification",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T03:23:07",
+  "summary": {
+    "total_revenue": 7108037.97,
+    "n_products": 320,
+    "tier_a": {
+      "products": 68,
+      "products_pct": 21.25,
+      "revenue": 5676063.56,
+      "revenue_pct": 79.85
+    },
+    "tier_b": {
+      "products": 104,
+      "products_pct": 32.5,
+      "revenue": 1075692.24,
+      "revenue_pct": 15.13
+    },
+    "tier_c": {
+      "products": 148,
+      "products_pct": 46.25,
+      "revenue": 356282.17,
+      "revenue_pct": 5.01
+    },
+    "pareto_check": {
+      "top_20pct_revenue_share": 78.7,
+      "follows_pareto": true
+    }
+  },
+  "by_tier": [
+    {
+      "tier": "A",
+      "products": 68,
+      "products_pct": 21.25,
+      "revenue": 5676063.56,
+      "revenue_pct": 79.85,
+      "avg_revenue_per_product": 83471.52
+    },
+    {
+      "tier": "B",
+      "products": 104,
+      "products_pct": 32.5,
+      "revenue": 1075692.24,
+      "revenue_pct": 15.13,
+      "avg_revenue_per_product": 10343.19
+    },
+    {
+      "tier": "C",
+      "products": 148,
+      "products_pct": 46.25,
+      "revenue": 356282.17,
+      "revenue_pct": 5.01,
+      "avg_revenue_per_product": 2407.31
+    }
+  ],
+  "products": [
+    {
+      "product_id": "SKU-10001",
+      "name": "Logitech Pulse Cameras Max",
+      "category": "Electronics",
+      "revenue": 1144324.81,
+      "orders": 996,
+      "quantity": 1432,
+      "rank": 1,
+      "cumulative_pct": 16.1,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10002",
+      "name": "HP Galaxy Buds Cameras 2",
+      "category": "Electronics",
+      "revenue": 445088.27,
+      "orders": 818,
+      "quantity": 1135,
+      "rank": 2,
+      "cumulative_pct": 22.36,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10011",
+      "name": "Sony MX Master Laptops",
+      "category": "Electronics",
+      "revenue": 337767.68,
+      "orders": 324,
+      "quantity": 445,
+      "rank": 3,
+      "cumulative_pct": 27.11,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10021",
+      "name": "Bose MX Master Smartwatches Pro",
+      "category": "Electronics",
+      "revenue": 269165.44,
+      "orders": 233,
+      "quantity": 323,
+      "rank": 4,
+      "cumulative_pct": 30.9,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10060",
+      "name": "Sony AirFlow Smartwatches XL",
+      "category": "Electronics",
+      "revenue": 193564.17,
+      "orders": 135,
+      "quantity": 189,
+      "rank": 5,
+      "cumulative_pct": 33.62,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10010",
+      "name": "JBL Lite Cameras Plus",
+      "category": "Electronics",
+      "revenue": 162764.23,
+      "orders": 372,
+      "quantity": 536,
+      "rank": 6,
+      "cumulative_pct": 35.91,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10070",
+      "name": "JBL Pulse Smartphones XL",
+      "category": "Electronics",
+      "revenue": 140321.88,
+      "orders": 132,
+      "quantity": 179,
+      "rank": 7,
+      "cumulative_pct": 37.89,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10029",
+      "name": "JBL MX Master Laptops Plus",
+      "category": "Electronics",
+      "revenue": 137336.74,
+      "orders": 181,
+      "quantity": 269,
+      "rank": 8,
+      "cumulative_pct": 39.82,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10097",
+      "name": "Bose AirFlow Laptops",
+      "category": "Electronics",
+      "revenue": 128579.94,
+      "orders": 88,
+      "quantity": 131,
+      "rank": 9,
+      "cumulative_pct": 41.63,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10118",
+      "name": "JBL Pulse Cameras v2",
+      "category": "Electronics",
+      "revenue": 122222.39,
+      "orders": 95,
+      "quantity": 138,
+      "rank": 10,
+      "cumulative_pct": 43.35,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10015",
+      "name": "Tervis Essential Bedding",
+      "category": "Home & Kitchen",
+      "revenue": 118724.03,
+      "orders": 306,
+      "quantity": 438,
+      "rank": 11,
+      "cumulative_pct": 45.02,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10112",
+      "name": "Xiaomi AirFlow Smartwatches Max",
+      "category": "Electronics",
+      "revenue": 109450.81,
+      "orders": 106,
+      "quantity": 141,
+      "rank": 12,
+      "cumulative_pct": 46.56,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10023",
+      "name": "Samsung Galaxy Buds Smartphones Plus",
+      "category": "Electronics",
+      "revenue": 101149.22,
+      "orders": 241,
+      "quantity": 363,
+      "rank": 13,
+      "cumulative_pct": 47.98,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10020",
+      "name": "Coleman Core Fitness",
+      "category": "Sports & Outdoors",
+      "revenue": 94532.27,
+      "orders": 228,
+      "quantity": 327,
+      "rank": 14,
+      "cumulative_pct": 49.31,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10000",
+      "name": "L'Oréal Radiance Fragrance XL",
+      "category": "Beauty",
+      "revenue": 91170.17,
+      "orders": 1445,
+      "quantity": 2072,
+      "rank": 15,
+      "cumulative_pct": 50.59,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10166",
+      "name": "Dell PowerCore Chargers Mini",
+      "category": "Electronics",
+      "revenue": 77642.01,
+      "orders": 73,
+      "quantity": 109,
+      "rank": 16,
+      "cumulative_pct": 51.69,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10012",
+      "name": "Nike Slim Fit Bags",
+      "category": "Fashion",
+      "revenue": 76260.22,
+      "orders": 342,
+      "quantity": 480,
+      "rank": 17,
+      "cumulative_pct": 52.76,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10074",
+      "name": "Apple AirFlow Smartwatches v2",
+      "category": "Electronics",
+      "revenue": 75539.43,
+      "orders": 114,
+      "quantity": 160,
+      "rank": 18,
+      "cumulative_pct": 53.82,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10218",
+      "name": "Bose Edge Cameras",
+      "category": "Electronics",
+      "revenue": 75022.16,
+      "orders": 74,
+      "quantity": 101,
+      "rank": 19,
+      "cumulative_pct": 54.88,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10164",
+      "name": "Bose Lite Smartwatches Plus",
+      "category": "Electronics",
+      "revenue": 68167.68,
+      "orders": 62,
+      "quantity": 83,
+      "rank": 20,
+      "cumulative_pct": 55.84,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10204",
+      "name": "JBL Vortex Laptops Mini",
+      "category": "Electronics",
+      "revenue": 66974.12,
+      "orders": 62,
+      "quantity": 87,
+      "rank": 21,
+      "cumulative_pct": 56.78,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10270",
+      "name": "Dell Pulse Headphones Plus",
+      "category": "Electronics",
+      "revenue": 66859.41,
+      "orders": 55,
+      "quantity": 82,
+      "rank": 22,
+      "cumulative_pct": 57.72,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10176",
+      "name": "Samsung WH-1000 Smartwatches XL",
+      "category": "Electronics",
+      "revenue": 63420.56,
+      "orders": 82,
+      "quantity": 112,
+      "rank": 23,
+      "cumulative_pct": 58.61,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10026",
+      "name": "Russell Hobbs Comfort Cookware 2",
+      "category": "Home & Kitchen",
+      "revenue": 62829.6,
+      "orders": 182,
+      "quantity": 254,
+      "rank": 24,
+      "cumulative_pct": 59.49,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10186",
+      "name": "Dell Vortex Laptops XL",
+      "category": "Electronics",
+      "revenue": 62497.12,
+      "orders": 73,
+      "quantity": 106,
+      "rank": 25,
+      "cumulative_pct": 60.37,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10162",
+      "name": "HP Pro Chargers 2",
+      "category": "Electronics",
+      "revenue": 59774.58,
+      "orders": 71,
+      "quantity": 101,
+      "rank": 26,
+      "cumulative_pct": 61.21,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10043",
+      "name": "Russell Hobbs Classic Bedding v2",
+      "category": "Home & Kitchen",
+      "revenue": 52748.84,
+      "orders": 146,
+      "quantity": 202,
+      "rank": 27,
+      "cumulative_pct": 61.96,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10033",
+      "name": "Garmin Active Footwear",
+      "category": "Sports & Outdoors",
+      "revenue": 51685.72,
+      "orders": 180,
+      "quantity": 253,
+      "rank": 28,
+      "cumulative_pct": 62.68,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10031",
+      "name": "Tervis Everyday Lighting XL",
+      "category": "Home & Kitchen",
+      "revenue": 50903.12,
+      "orders": 193,
+      "quantity": 281,
+      "rank": 29,
+      "cumulative_pct": 63.4,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10007",
+      "name": "Mango Slim Fit Watches v2",
+      "category": "Fashion",
+      "revenue": 50410.02,
+      "orders": 484,
+      "quantity": 692,
+      "rank": 30,
+      "cumulative_pct": 64.11,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10065",
+      "name": "Apple Lite Headphones",
+      "category": "Electronics",
+      "revenue": 48242.14,
+      "orders": 132,
+      "quantity": 204,
+      "rank": 31,
+      "cumulative_pct": 64.79,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10294",
+      "name": "Anker Pulse Cameras Mini",
+      "category": "Electronics",
+      "revenue": 47019.98,
+      "orders": 48,
+      "quantity": 67,
+      "rank": 32,
+      "cumulative_pct": 65.45,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10226",
+      "name": "Apple AirFlow Headphones Pro",
+      "category": "Electronics",
+      "revenue": 46529.99,
+      "orders": 67,
+      "quantity": 96,
+      "rank": 33,
+      "cumulative_pct": 66.1,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10132",
+      "name": "Sony WH-1000 Laptops Plus",
+      "category": "Electronics",
+      "revenue": 41986.51,
+      "orders": 63,
+      "quantity": 81,
+      "rank": 34,
+      "cumulative_pct": 66.69,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10076",
+      "name": "Anker MX Master Chargers Mini",
+      "category": "Electronics",
+      "revenue": 37983.06,
+      "orders": 107,
+      "quantity": 159,
+      "rank": 35,
+      "cumulative_pct": 67.23,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10314",
+      "name": "Sony PowerCore Cameras",
+      "category": "Electronics",
+      "revenue": 37763.96,
+      "orders": 31,
+      "quantity": 59,
+      "rank": 36,
+      "cumulative_pct": 67.76,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10006",
+      "name": "Nivea Radiance Hair Care v2",
+      "category": "Beauty",
+      "revenue": 37631.05,
+      "orders": 456,
+      "quantity": 665,
+      "rank": 37,
+      "cumulative_pct": 68.29,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10004",
+      "name": "Zara Heritage Bags Plus",
+      "category": "Fashion",
+      "revenue": 36960.82,
+      "orders": 556,
+      "quantity": 825,
+      "rank": 38,
+      "cumulative_pct": 68.81,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10068",
+      "name": "H&M Air Jackets 2",
+      "category": "Fashion",
+      "revenue": 36380.26,
+      "orders": 131,
+      "quantity": 186,
+      "rank": 39,
+      "cumulative_pct": 69.32,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10036",
+      "name": "Nike Heritage Bags Mini",
+      "category": "Fashion",
+      "revenue": 35701.51,
+      "orders": 185,
+      "quantity": 256,
+      "rank": 40,
+      "cumulative_pct": 69.82,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10268",
+      "name": "Apple Pulse Smartphones 2",
+      "category": "Electronics",
+      "revenue": 34634.05,
+      "orders": 53,
+      "quantity": 76,
+      "rank": 41,
+      "cumulative_pct": 70.31,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10124",
+      "name": "Tervis Compact Storage",
+      "category": "Home & Kitchen",
+      "revenue": 33228.37,
+      "orders": 79,
+      "quantity": 112,
+      "rank": 42,
+      "cumulative_pct": 70.78,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10151",
+      "name": "Nike FlexFit Fitness Pro",
+      "category": "Sports & Outdoors",
+      "revenue": 31040.75,
+      "orders": 76,
+      "quantity": 115,
+      "rank": 43,
+      "cumulative_pct": 71.22,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10009",
+      "name": "Nivea Matte Hair Care Max",
+      "category": "Beauty",
+      "revenue": 30024.34,
+      "orders": 341,
+      "quantity": 481,
+      "rank": 44,
+      "cumulative_pct": 71.64,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10116",
+      "name": "Anker MX Master Smartwatches v2",
+      "category": "Electronics",
+      "revenue": 29313.89,
+      "orders": 79,
+      "quantity": 117,
+      "rank": 45,
+      "cumulative_pct": 72.05,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10062",
+      "name": "Samsung WH-1000 Smartphones Mini",
+      "category": "Electronics",
+      "revenue": 29294.79,
+      "orders": 115,
+      "quantity": 156,
+      "rank": 46,
+      "cumulative_pct": 72.46,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10003",
+      "name": "Logitech AirFlow Laptops",
+      "category": "Electronics",
+      "revenue": 28574.6,
+      "orders": 661,
+      "quantity": 921,
+      "rank": 47,
+      "cumulative_pct": 72.86,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10240",
+      "name": "Samsung Vortex Smartwatches Plus",
+      "category": "Electronics",
+      "revenue": 27721.86,
+      "orders": 48,
+      "quantity": 65,
+      "rank": 48,
+      "cumulative_pct": 73.25,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10048",
+      "name": "Garmin Trail Footwear v2",
+      "category": "Sports & Outdoors",
+      "revenue": 27570.61,
+      "orders": 143,
+      "quantity": 204,
+      "rank": 49,
+      "cumulative_pct": 73.64,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10087",
+      "name": "Dell Pulse Smartphones Mini",
+      "category": "Electronics",
+      "revenue": 27019.01,
+      "orders": 92,
+      "quantity": 134,
+      "rank": 50,
+      "cumulative_pct": 74.02,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10037",
+      "name": "CeraVe Repair Skincare v2",
+      "category": "Beauty",
+      "revenue": 19932.92,
+      "orders": 196,
+      "quantity": 279,
+      "rank": 68,
+      "cumulative_pct": 79.85,
+      "tier": "A"
+    },
+    {
+      "product_id": "SKU-10104",
+      "name": "Ninja Classic Lighting v2",
+      "category": "Home & Kitchen",
+      "revenue": 19719.42,
+      "orders": 99,
+      "quantity": 141,
+      "rank": 69,
+      "cumulative_pct": 80.13,
+      "tier": "B"
+    },
+    {
+      "product_id": "SKU-10223",
+      "name": "Tervis Essential Bedding",
+      "category": "Home & Kitchen",
+      "revenue": 5102.85,
+      "orders": 64,
+      "quantity": 96,
+      "rank": 172,
+      "cumulative_pct": 94.99,
+      "tier": "B"
+    },
+    {
+      "product_id": "SKU-10017",
+      "name": "Decathlon Active Cycling Mini",
+      "category": "Sports & Outdoors",
+      "revenue": 5087.75,
+      "orders": 248,
+      "quantity": 365,
+      "rank": 173,
+      "cumulative_pct": 95.06,
+      "tier": "C"
+    }
+  ],
+  "pareto_curve": [
+    {
+      "product_pct": 0.31,
+      "revenue_pct": 16.099
+    },
+    {
+      "product_pct": 1.25,
+      "revenue_pct": 30.8995
+    },
+    {
+      "product_pct": 2.19,
+      "revenue_pct": 37.8866
+    },
+    {
+      "product_pct": 3.12,
+      "revenue_pct": 43.3472
+    },
+    {
+      "product_pct": 4.06,
+      "revenue_pct": 47.9803
+    },
+    {
+      "product_pct": 5.0,
+      "revenue_pct": 51.6852
+    },
+    {
+      "product_pct": 5.94,
+      "revenue_pct": 54.8763
+    },
+    {
+      "product_pct": 6.88,
+      "revenue_pct": 57.7181
+    },
+    {
+      "product_pct": 7.81,
+      "revenue_pct": 60.3735
+    },
+    {
+      "product_pct": 8.75,
+      "revenue_pct": 62.6837
+    },
+    {
+      "product_pct": 9.69,
+      "revenue_pct": 64.7878
+    },
+    {
+      "product_pct": 10.62,
+      "revenue_pct": 66.6946
+    },
+    {
+      "product_pct": 11.56,
+      "revenue_pct": 68.2896
+    },
+    {
+      "product_pct": 12.5,
+      "revenue_pct": 69.8237
+    },
+    {
+      "product_pct": 13.44,
+      "revenue_pct": 71.2151
+    },
+    {
+      "product_pct": 14.37,
+      "revenue_pct": 72.4621
+    },
+    {
+      "product_pct": 15.31,
+      "revenue_pct": 73.642
+    },
+    {
+      "product_pct": 16.25,
+      "revenue_pct": 74.7316
+    },
+    {
+      "product_pct": 17.19,
+      "revenue_pct": 75.7855
+    },
+    {
+      "product_pct": 18.12,
+      "revenue_pct": 76.8223
+    },
+    {
+      "product_pct": 19.06,
+      "revenue_pct": 77.7836
+    },
+    {
+      "product_pct": 20.0,
+      "revenue_pct": 78.6972
+    },
+    {
+      "product_pct": 20.94,
+      "revenue_pct": 79.5737
+    },
+    {
+      "product_pct": 21.88,
+      "revenue_pct": 80.4076
+    },
+    {
+      "product_pct": 22.81,
+      "revenue_pct": 81.2193
+    },
+    {
+      "product_pct": 23.75,
+      "revenue_pct": 81.9939
+    },
+    {
+      "product_pct": 24.69,
+      "revenue_pct": 82.724
+    },
+    {
+      "product_pct": 25.62,
+      "revenue_pct": 83.4262
+    },
+    {
+      "product_pct": 26.56,
+      "revenue_pct": 84.0941
+    },
+    {
+      "product_pct": 27.5,
+      "revenue_pct": 84.7361
+    },
+    {
+      "product_pct": 28.44,
+      "revenue_pct": 85.356
+    },
+    {
+      "product_pct": 29.38,
+      "revenue_pct": 85.9572
+    },
+    {
+      "product_pct": 30.31,
+      "revenue_pct": 86.5344
+    },
+    {
+      "product_pct": 31.25,
+      "revenue_pct": 87.0751
+    },
+    {
+      "product_pct": 32.19,
+      "revenue_pct": 87.604
+    },
+    {
+      "product_pct": 33.12,
+      "revenue_pct": 88.1126
+    },
+    {
+      "product_pct": 34.06,
+      "revenue_pct": 88.5859
+    },
+    {
+      "product_pct": 35.0,
+      "revenue_pct": 89.0406
+    },
+    {
+      "product_pct": 35.94,
+      "revenue_pct": 89.4721
+    },
+    {
+      "product_pct": 36.88,
+      "revenue_pct": 89.8829
+    },
+    {
+      "product_pct": 37.81,
+      "revenue_pct": 90.2702
+    },
+    {
+      "product_pct": 38.75,
+      "revenue_pct": 90.6423
+    },
+    {
+      "product_pct": 39.69,
+      "revenue_pct": 90.9999
+    },
+    {
+      "product_pct": 40.62,
+      "revenue_pct": 91.3407
+    },
+    {
+      "product_pct": 41.56,
+      "revenue_pct": 91.6656
+    },
+    {
+      "product_pct": 42.5,
+      "revenue_pct": 91.9763
+    },
+    {
+      "product_pct": 43.44,
+      "revenue_pct": 92.2694
+    },
+    {
+      "product_pct": 44.38,
+      "revenue_pct": 92.5482
+    },
+    {
+      "product_pct": 45.31,
+      "revenue_pct": 92.8217
+    },
+    {
+      "product_pct": 46.25,
+      "revenue_pct": 93.0852
+    },
+    {
+      "product_pct": 47.19,
+      "revenue_pct": 93.3435
+    },
+    {
+      "product_pct": 48.12,
+      "revenue_pct": 93.597
+    },
+    {
+      "product_pct": 49.06,
+      "revenue_pct": 93.8419
+    },
+    {
+      "product_pct": 50.0,
+      "revenue_pct": 94.0801
+    },
+    {
+      "product_pct": 50.94,
+      "revenue_pct": 94.3148
+    },
+    {
+      "product_pct": 51.88,
+      "revenue_pct": 94.5449
+    },
+    {
+      "product_pct": 52.81,
+      "revenue_pct": 94.7707
+    },
+    {
+      "product_pct": 53.75,
+      "revenue_pct": 94.9876
+    },
+    {
+      "product_pct": 54.69,
+      "revenue_pct": 95.2012
+    },
+    {
+      "product_pct": 55.62,
+      "revenue_pct": 95.4075
+    },
+    {
+      "product_pct": 56.56,
+      "revenue_pct": 95.6102
+    },
+    {
+      "product_pct": 57.5,
+      "revenue_pct": 95.8042
+    },
+    {
+      "product_pct": 58.44,
+      "revenue_pct": 95.9892
+    },
+    {
+      "product_pct": 59.38,
+      "revenue_pct": 96.1705
+    },
+    {
+      "product_pct": 60.31,
+      "revenue_pct": 96.3386
+    },
+    {
+      "product_pct": 61.25,
+      "revenue_pct": 96.5027
+    },
+    {
+      "product_pct": 62.19,
+      "revenue_pct": 96.6651
+    },
+    {
+      "product_pct": 63.12,
+      "revenue_pct": 96.8228
+    },
+    {
+      "product_pct": 64.06,
+      "revenue_pct": 96.975
+    },
+    {
+      "product_pct": 65.0,
+      "revenue_pct": 97.1243
+    },
+    {
+      "product_pct": 65.94,
+      "revenue_pct": 97.27
+    },
+    {
+      "product_pct": 66.88,
+      "revenue_pct": 97.4114
+    },
+    {
+      "product_pct": 67.81,
+      "revenue_pct": 97.5436
+    },
+    {
+      "product_pct": 68.75,
+      "revenue_pct": 97.6709
+    },
+    {
+      "product_pct": 69.69,
+      "revenue_pct": 97.7945
+    },
+    {
+      "product_pct": 70.62,
+      "revenue_pct": 97.9112
+    },
+    {
+      "product_pct": 71.56,
+      "revenue_pct": 98.0222
+    },
+    {
+      "product_pct": 72.5,
+      "revenue_pct": 98.1319
+    },
+    {
+      "product_pct": 73.44,
+      "revenue_pct": 98.2364
+    },
+    {
+      "product_pct": 74.38,
+      "revenue_pct": 98.3376
+    },
+    {
+      "product_pct": 75.31,
+      "revenue_pct": 98.4351
+    },
+    {
+      "product_pct": 76.25,
+      "revenue_pct": 98.5312
+    },
+    {
+      "product_pct": 77.19,
+      "revenue_pct": 98.6221
+    },
+    {
+      "product_pct": 78.12,
+      "revenue_pct": 98.7108
+    },
+    {
+      "product_pct": 79.06,
+      "revenue_pct": 98.7988
+    },
+    {
+      "product_pct": 80.0,
+      "revenue_pct": 98.8811
+    },
+    {
+      "product_pct": 80.94,
+      "revenue_pct": 98.9606
+    },
+    {
+      "product_pct": 81.88,
+      "revenue_pct": 99.0368
+    },
+    {
+      "product_pct": 82.81,
+      "revenue_pct": 99.1109
+    },
+    {
+      "product_pct": 83.75,
+      "revenue_pct": 99.1832
+    },
+    {
+      "product_pct": 84.69,
+      "revenue_pct": 99.2538
+    },
+    {
+      "product_pct": 85.62,
+      "revenue_pct": 99.3205
+    },
+    {
+      "product_pct": 86.56,
+      "revenue_pct": 99.3836
+    },
+    {
+      "product_pct": 87.5,
+      "revenue_pct": 99.4446
+    },
+    {
+      "product_pct": 88.44,
+      "revenue_pct": 99.5034
+    },
+    {
+      "product_pct": 89.38,
+      "revenue_pct": 99.5593
+    },
+    {
+      "product_pct": 90.31,
+      "revenue_pct": 99.6133
+    },
+    {
+      "product_pct": 91.25,
+      "revenue_pct": 99.6633
+    },
+    {
+      "product_pct": 92.19,
+      "revenue_pct": 99.7114
+    },
+    {
+      "product_pct": 93.12,
+      "revenue_pct": 99.758
+    },
+    {
+      "product_pct": 94.06,
+      "revenue_pct": 99.7994
+    },
+    {
+      "product_pct": 95.0,
+      "revenue_pct": 99.8379
+    },
+    {
+      "product_pct": 95.94,
+      "revenue_pct": 99.8743
+    },
+    {
+      "product_pct": 96.88,
+      "revenue_pct": 99.909
+    },
+    {
+      "product_pct": 97.81,
+      "revenue_pct": 99.9418
+    },
+    {
+      "product_pct": 98.75,
+      "revenue_pct": 99.9694
+    },
+    {
+      "product_pct": 99.69,
+      "revenue_pct": 99.9928
+    },
+    {
+      "product_pct": 100.0,
+      "revenue_pct": 100.0
+    }
+  ],
+  "by_category": [
+    {
+      "category": "Electronics",
+      "tier_a": 36,
+      "tier_b": 24,
+      "tier_c": 23,
+      "total_products": 83
+    },
+    {
+      "category": "Fashion",
+      "tier_a": 9,
+      "tier_b": 21,
+      "tier_c": 32,
+      "total_products": 62
+    },
+    {
+      "category": "Home & Kitchen",
+      "tier_a": 9,
+      "tier_b": 25,
+      "tier_c": 24,
+      "total_products": 58
+    },
+    {
+      "category": "Beauty",
+      "tier_a": 6,
+      "tier_b": 16,
+      "tier_c": 34,
+      "total_products": 56
+    },
+    {
+      "category": "Sports & Outdoors",
+      "tier_a": 8,
+      "tier_b": 10,
+      "tier_c": 19,
+      "total_products": 37
+    },
+    {
+      "category": "Toys & Baby",
+      "tier_a": 0,
+      "tier_b": 8,
+      "tier_c": 16,
+      "total_products": 24
+    }
+  ],
+  "warning": null
+}

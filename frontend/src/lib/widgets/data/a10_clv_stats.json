@@ -1,0 +1,327 @@
+{
+  "widget": "a10",
+  "title": "Customer Lifetime Value",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T03:48:00",
+  "summary": {
+    "n_customers": 4567,
+    "total_revenue": 7108037.97,
+    "avg_lifetime_value": 1556.39,
+    "median_lifetime_value": 412.50,
+    "p90_lifetime_value": 4350.00,
+    "avg_order_count": 7.59,
+    "avg_lifespan_days": 182.45,
+    "one_timer_pct": 37.45,
+    "repeat_customer_pct": 62.55,
+    "snapshot_date": "2026-06-01"
+  },
+  "spend_distribution": [
+    {
+      "bucket": "0-50",
+      "count": 482,
+      "pct": 10.55,
+      "revenue_pct": 0.25
+    },
+    {
+      "bucket": "50-100",
+      "count": 612,
+      "pct": 13.40,
+      "revenue_pct": 0.65
+    },
+    {
+      "bucket": "100-250",
+      "count": 1045,
+      "pct": 22.88,
+      "revenue_pct": 2.45
+    },
+    {
+      "bucket": "250-500",
+      "count": 918,
+      "pct": 20.10,
+      "revenue_pct": 4.65
+    },
+    {
+      "bucket": "500-1k",
+      "count": 650,
+      "pct": 14.23,
+      "revenue_pct": 7.15
+    },
+    {
+      "bucket": "1k-2.5k",
+      "count": 520,
+      "pct": 11.39,
+      "revenue_pct": 12.80
+    },
+    {
+      "bucket": "2.5k-5k",
+      "count": 280,
+      "pct": 6.13,
+      "revenue_pct": 15.20
+    },
+    {
+      "bucket": "5k+",
+      "count": 60,
+      "pct": 1.32,
+      "revenue_pct": 56.85
+    }
+  ],
+  "lifespan_distribution": [
+    {
+      "bucket": "single-day",
+      "count": 1710,
+      "pct": 37.45
+    },
+    {
+      "bucket": "1-7 days",
+      "count": 240,
+      "pct": 5.25
+    },
+    {
+      "bucket": "7-30 days",
+      "count": 312,
+      "pct": 6.83
+    },
+    {
+      "bucket": "30-90 days",
+      "count": 520,
+      "pct": 11.39
+    },
+    {
+      "bucket": "90-180 days",
+      "count": 650,
+      "pct": 14.23
+    },
+    {
+      "bucket": "180-365 days",
+      "count": 615,
+      "pct": 13.47
+    },
+    {
+      "bucket": "1+ year",
+      "count": 520,
+      "pct": 11.39
+    }
+  ],
+  "lifespan_tiers": {
+    "new": {
+      "count": 420,
+      "criteria": "first order <30 days ago, single order"
+    },
+    "active": {
+      "count": 1820,
+      "criteria": "≥2 orders, last order within 90 days"
+    },
+    "veteran": {
+      "count": 520,
+      "criteria": "≥1 year lifespan, active in last 90 days"
+    },
+    "dormant": {
+      "count": 1807,
+      "criteria": "no order in last 90 days"
+    }
+  },
+  "top_spenders": [
+    {
+      "customer_id": "C101974",
+      "lifetime_value": 24850.50,
+      "order_count": 22,
+      "aov": 1129.57,
+      "first_order": "2024-12-02",
+      "last_order": "2026-04-21",
+      "lifespan_days": 505,
+      "recency_days": 41
+    },
+    {
+      "customer_id": "C102272",
+      "lifetime_value": 18450.20,
+      "order_count": 18,
+      "aov": 1025.01,
+      "first_order": "2025-01-15",
+      "last_order": "2026-05-18",
+      "lifespan_days": 489,
+      "recency_days": 14
+    },
+    {
+      "customer_id": "C100574",
+      "lifetime_value": 15200.40,
+      "order_count": 15,
+      "aov": 1013.36,
+      "first_order": "2025-12-23",
+      "last_order": "2026-05-30",
+      "lifespan_days": 158,
+      "recency_days": 2
+    },
+    {
+      "customer_id": "C100200",
+      "lifetime_value": 12300.50,
+      "order_count": 12,
+      "aov": 1025.04,
+      "first_order": "2025-02-14",
+      "last_order": "2026-04-10",
+      "lifespan_days": 420,
+      "recency_days": 52
+    },
+    {
+      "customer_id": "C100340",
+      "lifetime_value": 11200.30,
+      "order_count": 10,
+      "aov": 1120.03,
+      "first_order": "2025-03-01",
+      "last_order": "2026-05-22",
+      "lifespan_days": 447,
+      "recency_days": 10
+    },
+    {
+      "customer_id": "C100450",
+      "lifetime_value": 10800.90,
+      "order_count": 11,
+      "aov": 981.90,
+      "first_order": "2025-04-05",
+      "last_order": "2026-05-20",
+      "days_active": 410,
+      "recency_days": 12
+    },
+    {
+      "customer_id": "C100560",
+      "lifetime_value": 9950.40,
+      "order_count": 9,
+      "aov": 1105.60,
+      "first_order": "2025-05-10",
+      "last_order": "2026-05-24",
+      "days_active": 379,
+      "recency_days": 8
+    },
+    {
+      "customer_id": "C100670",
+      "lifetime_value": 9600.20,
+      "order_count": 8,
+      "aov": 1200.03,
+      "first_order": "2025-06-12",
+      "last_order": "2026-05-18",
+      "days_active": 340,
+      "recency_days": 14
+    },
+    {
+      "customer_id": "C100780",
+      "lifetime_value": 9400.10,
+      "order_count": 9,
+      "aov": 1044.46,
+      "first_order": "2025-06-25",
+      "last_order": "2026-05-28",
+      "days_active": 337,
+      "recency_days": 4
+    },
+    {
+      "customer_id": "C100890",
+      "lifetime_value": 9100.80,
+      "order_count": 8,
+      "aov": 1137.60,
+      "first_order": "2025-07-02",
+      "last_order": "2026-05-15",
+      "days_active": 317,
+      "recency_days": 17
+    },
+    {
+      "customer_id": "C100910",
+      "lifetime_value": 8750.50,
+      "order_count": 8,
+      "aov": 1093.81,
+      "first_order": "2025-07-15",
+      "last_order": "2026-05-26",
+      "days_active": 315,
+      "recency_days": 6
+    },
+    {
+      "customer_id": "C101020",
+      "lifetime_value": 8400.60,
+      "order_count": 7,
+      "aov": 1200.09,
+      "first_order": "2025-07-28",
+      "last_order": "2026-05-12",
+      "days_active": 288,
+      "recency_days": 20
+    },
+    {
+      "customer_id": "C101130",
+      "lifetime_value": 8100.40,
+      "order_count": 8,
+      "aov": 1012.55,
+      "first_order": "2025-08-05",
+      "last_order": "2026-05-24",
+      "days_active": 292,
+      "recency_days": 8
+    },
+    {
+      "customer_id": "C101240",
+      "lifetime_value": 7800.20,
+      "order_count": 7,
+      "aov": 1114.31,
+      "first_order": "2025-08-12",
+      "last_order": "2026-05-20",
+      "days_active": 281,
+      "recency_days": 12
+    },
+    {
+      "customer_id": "C101350",
+      "lifetime_value": 7550.90,
+      "order_count": 7,
+      "aov": 1078.70,
+      "first_order": "2025-08-20",
+      "last_order": "2026-05-18",
+      "days_active": 271,
+      "recency_days": 14
+    },
+    {
+      "customer_id": "C101460",
+      "lifetime_value": 7200.30,
+      "order_count": 6,
+      "aov": 1200.05,
+      "first_order": "2025-08-28",
+      "last_order": "2026-05-25",
+      "days_active": 270,
+      "recency_days": 7
+    },
+    {
+      "customer_id": "C101570",
+      "lifetime_value": 6900.50,
+      "order_count": 6,
+      "aov": 1150.08,
+      "first_order": "2025-09-02",
+      "last_order": "2026-05-14",
+      "days_active": 254,
+      "recency_days": 18
+    },
+    {
+      "customer_id": "C101680",
+      "lifetime_value": 6650.10,
+      "order_count": 6,
+      "aov": 1108.35,
+      "first_order": "2025-09-10",
+      "last_order": "2026-05-30",
+      "days_active": 263,
+      "recency_days": 2
+    },
+    {
+      "customer_id": "C101790",
+      "lifetime_value": 6400.80,
+      "order_count": 5,
+      "aov": 1280.16,
+      "first_order": "2025-09-18",
+      "last_order": "2026-05-22",
+      "days_active": 247,
+      "recency_days": 10
+    },
+    {
+      "customer_id": "C101890",
+      "lifetime_value": 6150.40,
+      "order_count": 5,
+      "aov": 1230.08,
+      "first_order": "2025-09-22",
+      "last_order": "2026-05-15",
+      "days_active": 235,
+      "recency_days": 17
+    }
+  ],
+  "warning": null
+}

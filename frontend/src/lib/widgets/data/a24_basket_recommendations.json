@@ -1,0 +1,24 @@
+{
+  "widget": "a24",
+  "title": "Basket Recommendations",
+  "summary": {
+    "catalog_coverage_pct": 84.0,
+    "highest_match_rule": "Laptops -> Cases",
+    "highest_match_pct": 78.4,
+    "est_upsell_value": 145000.00
+  },
+  "top_rules": [
+    { "antecedent_category": "Laptops", "consequent_category": "Laptop Cases", "probability_pct": 78.4, "avg_bundle_value": 1450.00 },
+    { "antecedent_category": "Smartphones", "consequent_category": "Wireless Earbuds", "probability_pct": 65.2, "avg_bundle_value": 980.00 },
+    { "antecedent_category": "Cameras", "consequent_category": "Memory Cards", "probability_pct": 58.7, "avg_bundle_value": 650.00 },
+    { "antecedent_category": "Fitness Watches", "consequent_category": "Replacement Bands", "probability_pct": 45.1, "avg_bundle_value": 310.00 },
+    { "antecedent_category": "Skincare Set", "consequent_category": "Face Masks", "probability_pct": 42.0, "avg_bundle_value": 180.00 }
+  ],
+  "recommendation_ledger": [
+    { "trigger_sku": "SKU-1001", "trigger_name": "Bose AirFlow Laptop 15", "recommend_sku": "SKU-2005", "recommend_name": "Leather Laptop Sleeve", "confidence": 0.78, "lift": 4.2 },
+    { "trigger_sku": "SKU-1002", "trigger_name": "iPhone 15 Pro Max", "recommend_sku": "SKU-2006", "recommend_name": "AirPods Pro", "confidence": 0.65, "lift": 3.8 },
+    { "trigger_sku": "SKU-1003", "trigger_name": "Sony Alpha A7III", "recommend_sku": "SKU-2007", "recommend_name": "SanDisk 128GB SDXC", "confidence": 0.58, "lift": 5.1 },
+    { "trigger_sku": "SKU-1004", "trigger_name": "Garmin Fenix 7", "recommend_sku": "SKU-2008", "recommend_name": "Silicone Sport Band", "confidence": 0.45, "lift": 2.9 },
+    { "trigger_sku": "SKU-1005", "trigger_name": "L'Oreal Age Perfect Set", "recommend_sku": "SKU-2009", "recommend_name": "Hydrating Sheet Mask", "confidence": 0.42, "lift": 2.1 }
+  ]
+}

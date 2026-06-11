@@ -1,0 +1,116 @@
+services:
+  # ─────────────────────────────────────────────
+  # 1. PostgreSQL
+  # ─────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: insightx_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-insightx_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-insightx_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-insightx_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-insightx_user} -d ${POSTGRES_DB:-insightx_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────────
+  # 2. Redis
+  # ─────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: insightx_redis
+    restart: always
+    volumes:
+      - redis_data:/data
+      - ./infrastructure/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    command: redis-server /usr/local/etc/redis/redis.conf
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────────
+  # 3. FastAPI Backend
+  # ─────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: insightx_backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-insightx_user}:${POSTGRES_PASSWORD:-insightx_pass}@db:5432/${POSTGRES_DB:-insightx_db}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+
+  # ─────────────────────────────────────────────
+  # 4. Celery Worker
+  # ─────────────────────────────────────────────
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: insightx_worker
+    restart: always
+    env_file:
+      - ./worker/.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-insightx_user}:${POSTGRES_PASSWORD:-insightx_pass}@db:5432/${POSTGRES_DB:-insightx_db}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./backend/app:/app/app          # worker imports from app.models
+      - uploads_data:/app/uploads       # shared with backend for CSV processing
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A celery_app worker --loglevel=info --concurrency=4 -Q celery,analytics,ml
+
+  # ─────────────────────────────────────────────
+  # 5. Next.js Frontend (production build)
+  # ─────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Pass the public URL of the backend so Next.js bakes it into the build.
+        # Set BACKEND_URL in your .env or environment before building.
+        # Example: BACKEND_URL=http://your-server-ip:8000
+        NEXT_PUBLIC_API_URL: ${BACKEND_URL:-http://localhost:8000}
+    container_name: insightx_frontend
+    restart: always
+    environment:
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads_data:

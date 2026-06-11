@@ -1,0 +1,22 @@
+{
+  "widget": "c06",
+  "title": "Activity Timeline",
+  "summary": { "peak_day": "Thursday", "peak_hour": "20:00" },
+  "heatmap_chart": [
+    { "day": "Mon", "hour": 8, "order_volume": 45, "intensity_score": 0.3 },
+    { "day": "Mon", "hour": 12, "order_volume": 85, "intensity_score": 0.6 },
+    { "day": "Tue", "hour": 18, "order_volume": 110, "intensity_score": 0.75 },
+    { "day": "Wed", "hour": 19, "order_volume": 125, "intensity_score": 0.85 },
+    { "day": "Thu", "hour": 20, "order_volume": 145, "intensity_score": 0.98 },
+    { "day": "Fri", "hour": 21, "order_volume": 130, "intensity_score": 0.9 },
+    { "day": "Sat", "hour": 14, "order_volume": 95, "intensity_score": 0.65 },
+    { "day": "Sun", "hour": 15, "order_volume": 80, "intensity_score": 0.55 }
+  ],
+  "time_ledger": [
+    { "day_of_week": "Thursday", "hour_of_day": "20:00 - 21:00", "orders": 145, "aov": 85.00 },
+    { "day_of_week": "Friday", "hour_of_day": "21:00 - 22:00", "orders": 130, "aov": 92.50 },
+    { "day_of_week": "Wednesday", "hour_of_day": "19:00 - 20:00", "orders": 125, "aov": 78.00 },
+    { "day_of_week": "Tuesday", "hour_of_day": "18:00 - 19:00", "orders": 110, "aov": 81.00 },
+    { "day_of_week": "Saturday", "hour_of_day": "14:00 - 15:00", "orders": 95, "aov": 75.50 }
+  ]
+}

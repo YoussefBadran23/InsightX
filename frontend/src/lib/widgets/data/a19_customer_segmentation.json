@@ -1,0 +1,93 @@
+{
+  "widget": "a19",
+  "title": "Customer Segmentation",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "summary": {
+    "model": "KMeans",
+    "n_clusters": 5,
+    "n_customers": 6000,
+    "features_used": ["recency_days", "frequency", "monetary", "avg_days_between_orders"],
+    "silhouette_score": 0.42,
+    "snapshot_date": "2026-05-31"
+  },
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "label": "Power Users",
+      "color": "#059669",
+      "size": 820,
+      "pct": 13.7,
+      "total_revenue": 2814000.0,
+      "avg_recency_days": 12,
+      "avg_frequency": 32,
+      "avg_monetary": 3432.0,
+      "avg_days_between_orders": 11,
+      "profile": "Frequent, recent, high-spend"
+    },
+    {
+      "cluster_id": 1,
+      "label": "Loyal Regulars",
+      "color": "#3b82f6",
+      "size": 1240,
+      "pct": 20.7,
+      "total_revenue": 1348000.0,
+      "avg_recency_days": 28,
+      "avg_frequency": 14,
+      "avg_monetary": 1087.0,
+      "avg_days_between_orders": 26,
+      "profile": "Steady buyers, moderate spend"
+    },
+    {
+      "cluster_id": 2,
+      "label": "Occasional Buyers",
+      "color": "#8b5cf6",
+      "size": 2100,
+      "pct": 35.0,
+      "total_revenue": 892000.0,
+      "avg_recency_days": 72,
+      "avg_frequency": 4,
+      "avg_monetary": 425.0,
+      "avg_days_between_orders": 90,
+      "profile": "Infrequent buyers"
+    },
+    {
+      "cluster_id": 3,
+      "label": "One-Time Visitors",
+      "color": "#f59e0b",
+      "size": 1180,
+      "pct": 19.7,
+      "total_revenue": 214000.0,
+      "avg_recency_days": 210,
+      "avg_frequency": 1,
+      "avg_monetary": 182.0,
+      "avg_days_between_orders": null,
+      "profile": "Single purchase only"
+    },
+    {
+      "cluster_id": 4,
+      "label": "Dormant Accounts",
+      "color": "#ef4444",
+      "size": 660,
+      "pct": 11.0,
+      "total_revenue": 98000.0,
+      "avg_recency_days": 420,
+      "avg_frequency": 2,
+      "avg_monetary": 148.0,
+      "avg_days_between_orders": 180,
+      "profile": "Long-inactive customers"
+    }
+  ],
+  "scatter_sample": [
+    { "customer_id": "C104430", "cluster_id": 0, "recency_days": 14, "frequency": 69, "monetary": 20669.27 },
+    { "customer_id": "C104781", "cluster_id": 0, "recency_days": 32, "frequency": 52, "monetary": 14177.11 },
+    { "customer_id": "C102111", "cluster_id": 1, "recency_days": 25, "frequency": 15, "monetary": 1200.00 },
+    { "customer_id": "C103222", "cluster_id": 1, "recency_days": 30, "frequency": 12, "monetary": 950.00 },
+    { "customer_id": "C104333", "cluster_id": 2, "recency_days": 80, "frequency": 4,  "monetary": 400.00 },
+    { "customer_id": "C105444", "cluster_id": 2, "recency_days": 65, "frequency": 5,  "monetary": 500.00 },
+    { "customer_id": "C106555", "cluster_id": 3, "recency_days": 220, "frequency": 1, "monetary": 150.00 },
+    { "customer_id": "C107666", "cluster_id": 3, "recency_days": 190, "frequency": 1, "monetary": 200.00 },
+    { "customer_id": "C108777", "cluster_id": 4, "recency_days": 450, "frequency": 2, "monetary": 120.00 },
+    { "customer_id": "C109888", "cluster_id": 4, "recency_days": 400, "frequency": 2, "monetary": 160.00 }
+  ]
+}

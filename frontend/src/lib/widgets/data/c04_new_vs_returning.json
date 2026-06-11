@@ -1,0 +1,21 @@
+{
+  "widget": "c04",
+  "title": "New vs Returning",
+  "summary": { "returning_rate_pct": 42.5, "returning_revenue": 340000, "new_revenue": 460000 },
+  "retention_chart": [
+    { "month": "2025-06", "new_revenue": 38000, "returning_revenue": 25000 },
+    { "month": "2025-07", "new_revenue": 42000, "returning_revenue": 28000 },
+    { "month": "2025-08", "new_revenue": 41000, "returning_revenue": 31000 },
+    { "month": "2025-09", "new_revenue": 43000, "returning_revenue": 30000 },
+    { "month": "2025-10", "new_revenue": 45000, "returning_revenue": 34000 },
+    { "month": "2025-11", "new_revenue": 52000, "returning_revenue": 42000 },
+    { "month": "2025-12", "new_revenue": 65000, "returning_revenue": 55000 },
+    { "month": "2026-01", "new_revenue": 45000, "returning_revenue": 35000 },
+    { "month": "2026-02", "new_revenue": 48000, "returning_revenue": 41000 }
+  ],
+  "retention_ledger": [
+    { "month": "2025-12", "new_customers": 610, "returning_customers": 420, "new_revenue": 65000, "returning_revenue": 55000 },
+    { "month": "2026-01", "new_customers": 420, "returning_customers": 280, "new_revenue": 45000, "returning_revenue": 35000 },
+    { "month": "2026-02", "new_customers": 450, "returning_customers": 320, "new_revenue": 48000, "returning_revenue": 41000 }
+  ]
+}

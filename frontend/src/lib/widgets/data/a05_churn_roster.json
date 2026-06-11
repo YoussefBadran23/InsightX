@@ -1,0 +1,316 @@
+{
+  "widget": "a05",
+  "view": "Churn Risk Ledger",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "snapshot": "2026-05-31",
+  "cohort": "2024-12",
+  "cohort_label": "Dec 2024",
+  "rule": "cohort = first-order month; recency = days since last order on 2026-05-31; churn-risk >= 90d",
+  "cohort_size": 426,
+  "churned_90d": 194,
+  "churn_pct": 45.5,
+  "shown": 30,
+  "roster": [
+    {
+      "customer_id": "C105700",
+      "name": "Caleb Kowalski",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-01",
+      "recency_days": 546,
+      "orders": 1,
+      "spend": 649.42,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C100883",
+      "name": "Lucas Baker",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-01",
+      "recency_days": 546,
+      "orders": 1,
+      "spend": 105.81,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103650",
+      "name": "Nora Thompson",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-01",
+      "recency_days": 546,
+      "orders": 1,
+      "spend": 97.66,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103786",
+      "name": "Julian Jones",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-01",
+      "recency_days": 546,
+      "orders": 1,
+      "spend": 48.47,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103935",
+      "name": "Emma Mitchell",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-01",
+      "recency_days": 546,
+      "orders": 1,
+      "spend": 23.25,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103506",
+      "name": "Omar Hassan",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-01",
+      "recency_days": 546,
+      "orders": 1,
+      "spend": 11.47,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C104390",
+      "name": "Matthew Young",
+      "first_order": "2024-12-02",
+      "last_order": "2024-12-02",
+      "recency_days": 545,
+      "orders": 1,
+      "spend": 262.98,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103080",
+      "name": "Samuel Adams",
+      "first_order": "2024-12-02",
+      "last_order": "2024-12-02",
+      "recency_days": 545,
+      "orders": 1,
+      "spend": 189.03,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C101486",
+      "name": "Evelyn Santos",
+      "first_order": "2024-12-02",
+      "last_order": "2024-12-02",
+      "recency_days": 545,
+      "orders": 1,
+      "spend": 134.81,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C104002",
+      "name": "Tariq Al-Subaie",
+      "first_order": "2024-12-02",
+      "last_order": "2024-12-02",
+      "recency_days": 545,
+      "orders": 1,
+      "spend": 92.1,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103353",
+      "name": "Chloe Martin",
+      "first_order": "2024-12-03",
+      "last_order": "2024-12-03",
+      "recency_days": 544,
+      "orders": 1,
+      "spend": 434.47,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C102131",
+      "name": "Lily Clark",
+      "first_order": "2024-12-01",
+      "last_order": "2024-12-03",
+      "recency_days": 544,
+      "orders": 2,
+      "spend": 386.95,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C105653",
+      "name": "Isabella Nelson",
+      "first_order": "2024-12-03",
+      "last_order": "2024-12-03",
+      "recency_days": 544,
+      "orders": 1,
+      "spend": 85.73,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C102234",
+      "name": "Joseph Green",
+      "first_order": "2024-12-04",
+      "last_order": "2024-12-04",
+      "recency_days": 543,
+      "orders": 1,
+      "spend": 507.64,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C100088",
+      "name": "Carter Müller",
+      "first_order": "2024-12-04",
+      "last_order": "2024-12-04",
+      "recency_days": 543,
+      "orders": 1,
+      "spend": 222.07,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C104580",
+      "name": "Nora Allen",
+      "first_order": "2024-12-05",
+      "last_order": "2024-12-05",
+      "recency_days": 542,
+      "orders": 1,
+      "spend": 2298.52,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C105456",
+      "name": "Leo Kim",
+      "first_order": "2024-12-05",
+      "last_order": "2024-12-05",
+      "recency_days": 542,
+      "orders": 1,
+      "spend": 574.63,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C104463",
+      "name": "Mona Khalil",
+      "first_order": "2024-12-05",
+      "last_order": "2024-12-05",
+      "recency_days": 542,
+      "orders": 1,
+      "spend": 286.23,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C102009",
+      "name": "Aaron Wright",
+      "first_order": "2024-12-06",
+      "last_order": "2024-12-06",
+      "recency_days": 541,
+      "orders": 1,
+      "spend": 788.47,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C102291",
+      "name": "Adrian Gonzalez",
+      "first_order": "2024-12-06",
+      "last_order": "2024-12-06",
+      "recency_days": 541,
+      "orders": 1,
+      "spend": 483.05,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C101539",
+      "name": "Yousef Abdelrahman",
+      "first_order": "2024-12-06",
+      "last_order": "2024-12-06",
+      "recency_days": 541,
+      "orders": 1,
+      "spend": 201.08,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C101391",
+      "name": "Andre Martin",
+      "first_order": "2024-12-06",
+      "last_order": "2024-12-06",
+      "recency_days": 541,
+      "orders": 1,
+      "spend": 153.15,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C102953",
+      "name": "Asma Al-Nahyan",
+      "first_order": "2024-12-07",
+      "last_order": "2024-12-07",
+      "recency_days": 540,
+      "orders": 1,
+      "spend": 111.83,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C101681",
+      "name": "John Torres",
+      "first_order": "2024-12-07",
+      "last_order": "2024-12-07",
+      "recency_days": 540,
+      "orders": 1,
+      "spend": 101.13,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C100357",
+      "name": "Zoe Carter",
+      "first_order": "2024-12-08",
+      "last_order": "2024-12-08",
+      "recency_days": 539,
+      "orders": 1,
+      "spend": 1116.11,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C104116",
+      "name": "Evelyn Hernandez",
+      "first_order": "2024-12-09",
+      "last_order": "2024-12-09",
+      "recency_days": 538,
+      "orders": 1,
+      "spend": 573.4,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C104681",
+      "name": "Gabriel Mitchell",
+      "first_order": "2024-12-10",
+      "last_order": "2024-12-10",
+      "recency_days": 537,
+      "orders": 1,
+      "spend": 145.41,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C102175",
+      "name": "Lily Sanchez",
+      "first_order": "2024-12-10",
+      "last_order": "2024-12-10",
+      "recency_days": 537,
+      "orders": 1,
+      "spend": 79.5,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C103194",
+      "name": "Evelyn Silva",
+      "first_order": "2024-12-12",
+      "last_order": "2024-12-12",
+      "recency_days": 535,
+      "orders": 1,
+      "spend": 570.48,
+      "risk": "high"
+    },
+    {
+      "customer_id": "C100957",
+      "name": "Yasmin Al-Balushi",
+      "first_order": "2024-12-12",
+      "last_order": "2024-12-12",
+      "recency_days": 535,
+      "orders": 1,
+      "spend": 317.76,
+      "risk": "high"
+    }
+  ]
+}

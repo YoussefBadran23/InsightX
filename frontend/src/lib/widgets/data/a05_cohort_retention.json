@@ -1,0 +1,2087 @@
+{
+  "widget": "a05",
+  "title": "Cohort Retention",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-05T02:29:50",
+  "summary": {
+    "n_cohorts": 19,
+    "n_customers": 6000,
+    "first_cohort": "2024-11",
+    "last_cohort": "2026-05",
+    "max_month_offset": 18,
+    "avg_retention_m1": 20.45,
+    "avg_retention_m3": 18.7,
+    "avg_retention_m6": 21.65,
+    "avg_retention_m12": 23.92
+  },
+  "cohort_matrix": [
+    {
+      "cohort": "2024-11",
+      "label": "Nov 2024",
+      "size": 30,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 30,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 10,
+          "rate": 33.33
+        },
+        {
+          "month_offset": 2,
+          "active": 5,
+          "rate": 16.67
+        },
+        {
+          "month_offset": 3,
+          "active": 3,
+          "rate": 10.0
+        },
+        {
+          "month_offset": 4,
+          "active": 10,
+          "rate": 33.33
+        },
+        {
+          "month_offset": 5,
+          "active": 9,
+          "rate": 30.0
+        },
+        {
+          "month_offset": 6,
+          "active": 10,
+          "rate": 33.33
+        },
+        {
+          "month_offset": 7,
+          "active": 7,
+          "rate": 23.33
+        },
+        {
+          "month_offset": 8,
+          "active": 6,
+          "rate": 20.0
+        },
+        {
+          "month_offset": 9,
+          "active": 8,
+          "rate": 26.67
+        },
+        {
+          "month_offset": 10,
+          "active": 8,
+          "rate": 26.67
+        },
+        {
+          "month_offset": 11,
+          "active": 9,
+          "rate": 30.0
+        },
+        {
+          "month_offset": 12,
+          "active": 11,
+          "rate": 36.67
+        },
+        {
+          "month_offset": 13,
+          "active": 10,
+          "rate": 33.33
+        },
+        {
+          "month_offset": 14,
+          "active": 6,
+          "rate": 20.0
+        },
+        {
+          "month_offset": 15,
+          "active": 6,
+          "rate": 20.0
+        },
+        {
+          "month_offset": 16,
+          "active": 6,
+          "rate": 20.0
+        },
+        {
+          "month_offset": 17,
+          "active": 12,
+          "rate": 40.0
+        },
+        {
+          "month_offset": 18,
+          "active": 8,
+          "rate": 26.67
+        }
+      ]
+    },
+    {
+      "cohort": "2024-12",
+      "label": "Dec 2024",
+      "size": 426,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 426,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 99,
+          "rate": 23.24
+        },
+        {
+          "month_offset": 2,
+          "active": 83,
+          "rate": 19.48
+        },
+        {
+          "month_offset": 3,
+          "active": 96,
+          "rate": 22.54
+        },
+        {
+          "month_offset": 4,
+          "active": 85,
+          "rate": 19.95
+        },
+        {
+          "month_offset": 5,
+          "active": 102,
+          "rate": 23.94
+        },
+        {
+          "month_offset": 6,
+          "active": 98,
+          "rate": 23.0
+        },
+        {
+          "month_offset": 7,
+          "active": 113,
+          "rate": 26.53
+        },
+        {
+          "month_offset": 8,
+          "active": 115,
+          "rate": 27.0
+        },
+        {
+          "month_offset": 9,
+          "active": 89,
+          "rate": 20.89
+        },
+        {
+          "month_offset": 10,
+          "active": 126,
+          "rate": 29.58
+        },
+        {
+          "month_offset": 11,
+          "active": 167,
+          "rate": 39.2
+        },
+        {
+          "month_offset": 12,
+          "active": 171,
+          "rate": 40.14
+        },
+        {
+          "month_offset": 13,
+          "active": 116,
+          "rate": 27.23
+        },
+        {
+          "month_offset": 14,
+          "active": 107,
+          "rate": 25.12
+        },
+        {
+          "month_offset": 15,
+          "active": 123,
+          "rate": 28.87
+        },
+        {
+          "month_offset": 16,
+          "active": 126,
+          "rate": 29.58
+        },
+        {
+          "month_offset": 17,
+          "active": 129,
+          "rate": 30.28
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-01",
+      "label": "Jan 2025",
+      "size": 167,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 167,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 33,
+          "rate": 19.76
+        },
+        {
+          "month_offset": 2,
+          "active": 26,
+          "rate": 15.57
+        },
+        {
+          "month_offset": 3,
+          "active": 26,
+          "rate": 15.57
+        },
+        {
+          "month_offset": 4,
+          "active": 38,
+          "rate": 22.75
+        },
+        {
+          "month_offset": 5,
+          "active": 36,
+          "rate": 21.56
+        },
+        {
+          "month_offset": 6,
+          "active": 33,
+          "rate": 19.76
+        },
+        {
+          "month_offset": 7,
+          "active": 33,
+          "rate": 19.76
+        },
+        {
+          "month_offset": 8,
+          "active": 43,
+          "rate": 25.75
+        },
+        {
+          "month_offset": 9,
+          "active": 43,
+          "rate": 25.75
+        },
+        {
+          "month_offset": 10,
+          "active": 43,
+          "rate": 25.75
+        },
+        {
+          "month_offset": 11,
+          "active": 54,
+          "rate": 32.34
+        },
+        {
+          "month_offset": 12,
+          "active": 36,
+          "rate": 21.56
+        },
+        {
+          "month_offset": 13,
+          "active": 23,
+          "rate": 13.77
+        },
+        {
+          "month_offset": 14,
+          "active": 51,
+          "rate": 30.54
+        },
+        {
+          "month_offset": 15,
+          "active": 41,
+          "rate": 24.55
+        },
+        {
+          "month_offset": 16,
+          "active": 42,
+          "rate": 25.15
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-02",
+      "label": "Feb 2025",
+      "size": 170,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 170,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 26,
+          "rate": 15.29
+        },
+        {
+          "month_offset": 2,
+          "active": 28,
+          "rate": 16.47
+        },
+        {
+          "month_offset": 3,
+          "active": 21,
+          "rate": 12.35
+        },
+        {
+          "month_offset": 4,
+          "active": 34,
+          "rate": 20.0
+        },
+        {
+          "month_offset": 5,
+          "active": 24,
+          "rate": 14.12
+        },
+        {
+          "month_offset": 6,
+          "active": 32,
+          "rate": 18.82
+        },
+        {
+          "month_offset": 7,
+          "active": 36,
+          "rate": 21.18
+        },
+        {
+          "month_offset": 8,
+          "active": 27,
+          "rate": 15.88
+        },
+        {
+          "month_offset": 9,
+          "active": 36,
+          "rate": 21.18
+        },
+        {
+          "month_offset": 10,
+          "active": 52,
+          "rate": 30.59
+        },
+        {
+          "month_offset": 11,
+          "active": 31,
+          "rate": 18.24
+        },
+        {
+          "month_offset": 12,
+          "active": 27,
+          "rate": 15.88
+        },
+        {
+          "month_offset": 13,
+          "active": 33,
+          "rate": 19.41
+        },
+        {
+          "month_offset": 14,
+          "active": 31,
+          "rate": 18.24
+        },
+        {
+          "month_offset": 15,
+          "active": 38,
+          "rate": 22.35
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-03",
+      "label": "Mar 2025",
+      "size": 227,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 227,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 43,
+          "rate": 18.94
+        },
+        {
+          "month_offset": 2,
+          "active": 44,
+          "rate": 19.38
+        },
+        {
+          "month_offset": 3,
+          "active": 33,
+          "rate": 14.54
+        },
+        {
+          "month_offset": 4,
+          "active": 42,
+          "rate": 18.5
+        },
+        {
+          "month_offset": 5,
+          "active": 47,
+          "rate": 20.7
+        },
+        {
+          "month_offset": 6,
+          "active": 41,
+          "rate": 18.06
+        },
+        {
+          "month_offset": 7,
+          "active": 42,
+          "rate": 18.5
+        },
+        {
+          "month_offset": 8,
+          "active": 63,
+          "rate": 27.75
+        },
+        {
+          "month_offset": 9,
+          "active": 73,
+          "rate": 32.16
+        },
+        {
+          "month_offset": 10,
+          "active": 39,
+          "rate": 17.18
+        },
+        {
+          "month_offset": 11,
+          "active": 44,
+          "rate": 19.38
+        },
+        {
+          "month_offset": 12,
+          "active": 44,
+          "rate": 19.38
+        },
+        {
+          "month_offset": 13,
+          "active": 50,
+          "rate": 22.03
+        },
+        {
+          "month_offset": 14,
+          "active": 49,
+          "rate": 21.59
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-04",
+      "label": "Apr 2025",
+      "size": 179,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 179,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 34,
+          "rate": 18.99
+        },
+        {
+          "month_offset": 2,
+          "active": 24,
+          "rate": 13.41
+        },
+        {
+          "month_offset": 3,
+          "active": 44,
+          "rate": 24.58
+        },
+        {
+          "month_offset": 4,
+          "active": 32,
+          "rate": 17.88
+        },
+        {
+          "month_offset": 5,
+          "active": 29,
+          "rate": 16.2
+        },
+        {
+          "month_offset": 6,
+          "active": 42,
+          "rate": 23.46
+        },
+        {
+          "month_offset": 7,
+          "active": 52,
+          "rate": 29.05
+        },
+        {
+          "month_offset": 8,
+          "active": 52,
+          "rate": 29.05
+        },
+        {
+          "month_offset": 9,
+          "active": 40,
+          "rate": 22.35
+        },
+        {
+          "month_offset": 10,
+          "active": 30,
+          "rate": 16.76
+        },
+        {
+          "month_offset": 11,
+          "active": 45,
+          "rate": 25.14
+        },
+        {
+          "month_offset": 12,
+          "active": 32,
+          "rate": 17.88
+        },
+        {
+          "month_offset": 13,
+          "active": 32,
+          "rate": 17.88
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-05",
+      "label": "May 2025",
+      "size": 251,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 251,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 30,
+          "rate": 11.95
+        },
+        {
+          "month_offset": 2,
+          "active": 38,
+          "rate": 15.14
+        },
+        {
+          "month_offset": 3,
+          "active": 32,
+          "rate": 12.75
+        },
+        {
+          "month_offset": 4,
+          "active": 48,
+          "rate": 19.12
+        },
+        {
+          "month_offset": 5,
+          "active": 56,
+          "rate": 22.31
+        },
+        {
+          "month_offset": 6,
+          "active": 57,
+          "rate": 22.71
+        },
+        {
+          "month_offset": 7,
+          "active": 70,
+          "rate": 27.89
+        },
+        {
+          "month_offset": 8,
+          "active": 37,
+          "rate": 14.74
+        },
+        {
+          "month_offset": 9,
+          "active": 35,
+          "rate": 13.94
+        },
+        {
+          "month_offset": 10,
+          "active": 40,
+          "rate": 15.94
+        },
+        {
+          "month_offset": 11,
+          "active": 52,
+          "rate": 20.72
+        },
+        {
+          "month_offset": 12,
+          "active": 40,
+          "rate": 15.94
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-06",
+      "label": "Jun 2025",
+      "size": 211,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 211,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 29,
+          "rate": 13.74
+        },
+        {
+          "month_offset": 2,
+          "active": 44,
+          "rate": 20.85
+        },
+        {
+          "month_offset": 3,
+          "active": 30,
+          "rate": 14.22
+        },
+        {
+          "month_offset": 4,
+          "active": 38,
+          "rate": 18.01
+        },
+        {
+          "month_offset": 5,
+          "active": 54,
+          "rate": 25.59
+        },
+        {
+          "month_offset": 6,
+          "active": 55,
+          "rate": 26.07
+        },
+        {
+          "month_offset": 7,
+          "active": 36,
+          "rate": 17.06
+        },
+        {
+          "month_offset": 8,
+          "active": 38,
+          "rate": 18.01
+        },
+        {
+          "month_offset": 9,
+          "active": 39,
+          "rate": 18.48
+        },
+        {
+          "month_offset": 10,
+          "active": 41,
+          "rate": 19.43
+        },
+        {
+          "month_offset": 11,
+          "active": 44,
+          "rate": 20.85
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-07",
+      "label": "Jul 2025",
+      "size": 301,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 301,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 35,
+          "rate": 11.63
+        },
+        {
+          "month_offset": 2,
+          "active": 59,
+          "rate": 19.6
+        },
+        {
+          "month_offset": 3,
+          "active": 54,
+          "rate": 17.94
+        },
+        {
+          "month_offset": 4,
+          "active": 80,
+          "rate": 26.58
+        },
+        {
+          "month_offset": 5,
+          "active": 73,
+          "rate": 24.25
+        },
+        {
+          "month_offset": 6,
+          "active": 56,
+          "rate": 18.6
+        },
+        {
+          "month_offset": 7,
+          "active": 54,
+          "rate": 17.94
+        },
+        {
+          "month_offset": 8,
+          "active": 56,
+          "rate": 18.6
+        },
+        {
+          "month_offset": 9,
+          "active": 60,
+          "rate": 19.93
+        },
+        {
+          "month_offset": 10,
+          "active": 64,
+          "rate": 21.26
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-08",
+      "label": "Aug 2025",
+      "size": 295,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 295,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 41,
+          "rate": 13.9
+        },
+        {
+          "month_offset": 2,
+          "active": 58,
+          "rate": 19.66
+        },
+        {
+          "month_offset": 3,
+          "active": 80,
+          "rate": 27.12
+        },
+        {
+          "month_offset": 4,
+          "active": 70,
+          "rate": 23.73
+        },
+        {
+          "month_offset": 5,
+          "active": 48,
+          "rate": 16.27
+        },
+        {
+          "month_offset": 6,
+          "active": 49,
+          "rate": 16.61
+        },
+        {
+          "month_offset": 7,
+          "active": 56,
+          "rate": 18.98
+        },
+        {
+          "month_offset": 8,
+          "active": 46,
+          "rate": 15.59
+        },
+        {
+          "month_offset": 9,
+          "active": 70,
+          "rate": 23.73
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-09",
+      "label": "Sep 2025",
+      "size": 282,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 282,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 48,
+          "rate": 17.02
+        },
+        {
+          "month_offset": 2,
+          "active": 76,
+          "rate": 26.95
+        },
+        {
+          "month_offset": 3,
+          "active": 73,
+          "rate": 25.89
+        },
+        {
+          "month_offset": 4,
+          "active": 43,
+          "rate": 15.25
+        },
+        {
+          "month_offset": 5,
+          "active": 51,
+          "rate": 18.09
+        },
+        {
+          "month_offset": 6,
+          "active": 55,
+          "rate": 19.5
+        },
+        {
+          "month_offset": 7,
+          "active": 52,
+          "rate": 18.44
+        },
+        {
+          "month_offset": 8,
+          "active": 60,
+          "rate": 21.28
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-10",
+      "label": "Oct 2025",
+      "size": 303,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 303,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 80,
+          "rate": 26.4
+        },
+        {
+          "month_offset": 2,
+          "active": 95,
+          "rate": 31.35
+        },
+        {
+          "month_offset": 3,
+          "active": 63,
+          "rate": 20.79
+        },
+        {
+          "month_offset": 4,
+          "active": 51,
+          "rate": 16.83
+        },
+        {
+          "month_offset": 5,
+          "active": 53,
+          "rate": 17.49
+        },
+        {
+          "month_offset": 6,
+          "active": 69,
+          "rate": 22.77
+        },
+        {
+          "month_offset": 7,
+          "active": 61,
+          "rate": 20.13
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-11",
+      "label": "Nov 2025",
+      "size": 485,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 485,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 114,
+          "rate": 23.51
+        },
+        {
+          "month_offset": 2,
+          "active": 78,
+          "rate": 16.08
+        },
+        {
+          "month_offset": 3,
+          "active": 81,
+          "rate": 16.7
+        },
+        {
+          "month_offset": 4,
+          "active": 75,
+          "rate": 15.46
+        },
+        {
+          "month_offset": 5,
+          "active": 86,
+          "rate": 17.73
+        },
+        {
+          "month_offset": 6,
+          "active": 91,
+          "rate": 18.76
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2025-12",
+      "label": "Dec 2025",
+      "size": 521,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 521,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 88,
+          "rate": 16.89
+        },
+        {
+          "month_offset": 2,
+          "active": 92,
+          "rate": 17.66
+        },
+        {
+          "month_offset": 3,
+          "active": 98,
+          "rate": 18.81
+        },
+        {
+          "month_offset": 4,
+          "active": 91,
+          "rate": 17.47
+        },
+        {
+          "month_offset": 5,
+          "active": 103,
+          "rate": 19.77
+        },
+        {
+          "month_offset": 6,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2026-01",
+      "label": "Jan 2026",
+      "size": 313,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 313,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 60,
+          "rate": 19.17
+        },
+        {
+          "month_offset": 2,
+          "active": 63,
+          "rate": 20.13
+        },
+        {
+          "month_offset": 3,
+          "active": 67,
+          "rate": 21.41
+        },
+        {
+          "month_offset": 4,
+          "active": 62,
+          "rate": 19.81
+        },
+        {
+          "month_offset": 5,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 6,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2026-02",
+      "label": "Feb 2026",
+      "size": 320,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 320,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 79,
+          "rate": 24.69
+        },
+        {
+          "month_offset": 2,
+          "active": 74,
+          "rate": 23.12
+        },
+        {
+          "month_offset": 3,
+          "active": 77,
+          "rate": 24.06
+        },
+        {
+          "month_offset": 4,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 5,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 6,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2026-03",
+      "label": "Mar 2026",
+      "size": 440,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 440,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 126,
+          "rate": 28.64
+        },
+        {
+          "month_offset": 2,
+          "active": 128,
+          "rate": 29.09
+        },
+        {
+          "month_offset": 3,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 4,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 5,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 6,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2026-04",
+      "label": "Apr 2026",
+      "size": 549,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 549,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 170,
+          "rate": 30.97
+        },
+        {
+          "month_offset": 2,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 3,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 4,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 5,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 6,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    },
+    {
+      "cohort": "2026-05",
+      "label": "May 2026",
+      "size": 530,
+      "retention": [
+        {
+          "month_offset": 0,
+          "active": 530,
+          "rate": 100.0
+        },
+        {
+          "month_offset": 1,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 2,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 3,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 4,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 5,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 6,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 7,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 8,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 9,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 10,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 11,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 12,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 13,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 14,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 15,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 16,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 17,
+          "active": 0,
+          "rate": null
+        },
+        {
+          "month_offset": 18,
+          "active": 0,
+          "rate": null
+        }
+      ]
+    }
+  ],
+  "avg_retention_curve": [
+    {
+      "month_offset": 0,
+      "label": "M0",
+      "cohorts_observed": 19,
+      "rate": 100.0
+    },
+    {
+      "month_offset": 1,
+      "label": "M1",
+      "cohorts_observed": 18,
+      "rate": 20.45
+    },
+    {
+      "month_offset": 2,
+      "label": "M2",
+      "cohorts_observed": 17,
+      "rate": 20.04
+    },
+    {
+      "month_offset": 3,
+      "label": "M3",
+      "cohorts_observed": 16,
+      "rate": 18.7
+    },
+    {
+      "month_offset": 4,
+      "label": "M4",
+      "cohorts_observed": 15,
+      "rate": 20.31
+    },
+    {
+      "month_offset": 5,
+      "label": "M5",
+      "cohorts_observed": 14,
+      "rate": 20.57
+    },
+    {
+      "month_offset": 6,
+      "label": "M6",
+      "cohorts_observed": 13,
+      "rate": 21.65
+    },
+    {
+      "month_offset": 7,
+      "label": "M7",
+      "cohorts_observed": 12,
+      "rate": 21.57
+    },
+    {
+      "month_offset": 8,
+      "label": "M8",
+      "cohorts_observed": 11,
+      "rate": 21.24
+    },
+    {
+      "month_offset": 9,
+      "label": "M9",
+      "cohorts_observed": 10,
+      "rate": 22.51
+    },
+    {
+      "month_offset": 10,
+      "label": "M10",
+      "cohorts_observed": 9,
+      "rate": 22.57
+    },
+    {
+      "month_offset": 11,
+      "label": "M11",
+      "cohorts_observed": 8,
+      "rate": 25.73
+    },
+    {
+      "month_offset": 12,
+      "label": "M12",
+      "cohorts_observed": 7,
+      "rate": 23.92
+    },
+    {
+      "month_offset": 13,
+      "label": "M13",
+      "cohorts_observed": 6,
+      "rate": 22.28
+    },
+    {
+      "month_offset": 14,
+      "label": "M14",
+      "cohorts_observed": 5,
+      "rate": 23.1
+    },
+    {
+      "month_offset": 15,
+      "label": "M15",
+      "cohorts_observed": 4,
+      "rate": 23.94
+    },
+    {
+      "month_offset": 16,
+      "label": "M16",
+      "cohorts_observed": 3,
+      "rate": 24.91
+    },
+    {
+      "month_offset": 17,
+      "label": "M17",
+      "cohorts_observed": 2,
+      "rate": 35.14
+    },
+    {
+      "month_offset": 18,
+      "label": "M18",
+      "cohorts_observed": 1,
+      "rate": 26.67
+    }
+  ],
+  "best_cohort_m3": {
+    "cohort": "2025-08",
+    "label": "Aug 2025",
+    "size": 295,
+    "rate": 27.12
+  },
+  "worst_cohort_m3": {
+    "cohort": "2024-11",
+    "label": "Nov 2024",
+    "size": 30,
+    "rate": 10.0
+  },
+  "warning": null
+}

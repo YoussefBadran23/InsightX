@@ -1,0 +1,124 @@
+{
+  "widget": "a18",
+  "title": "Sentiment Analysis",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "method": "behavioral_proxy",
+  "method_note": "Sentiment derived from return rates, repeat purchase rates, and discount dependency. No review text available.",
+  "summary": {
+    "overall_sentiment_score": 72.4,
+    "overall_label": "positive",
+    "n_categories": 8,
+    "n_products_analyzed": 320,
+    "snapshot_date": "2026-05-31",
+    "best_category": { "name": "Beauty", "score": 84.2 },
+    "worst_category": { "name": "Electronics", "score": 58.1 }
+  },
+  "by_category": [
+    {
+      "category": "Beauty",
+      "sentiment_score": 84.2,
+      "label": "very_positive",
+      "return_rate_pct": 2.1,
+      "repeat_rate_pct": 68.4,
+      "discount_dependency_pct": 12.0,
+      "orders": 4821,
+      "n_products": 45,
+      "mom_delta": 1.8
+    },
+    {
+      "category": "Fashion",
+      "sentiment_score": 76.5,
+      "label": "positive",
+      "return_rate_pct": 5.4,
+      "repeat_rate_pct": 52.1,
+      "discount_dependency_pct": 18.5,
+      "orders": 6120,
+      "n_products": 85,
+      "mom_delta": 0.5
+    },
+    {
+      "category": "Home",
+      "sentiment_score": 68.4,
+      "label": "positive",
+      "return_rate_pct": 4.8,
+      "repeat_rate_pct": 40.5,
+      "discount_dependency_pct": 22.1,
+      "orders": 3410,
+      "n_products": 60,
+      "mom_delta": -1.2
+    },
+    {
+      "category": "Sports",
+      "sentiment_score": 62.1,
+      "label": "positive",
+      "return_rate_pct": 8.2,
+      "repeat_rate_pct": 35.8,
+      "discount_dependency_pct": 28.4,
+      "orders": 2850,
+      "n_products": 50,
+      "mom_delta": -0.8
+    },
+    {
+      "category": "Electronics",
+      "sentiment_score": 58.1,
+      "label": "neutral",
+      "return_rate_pct": 12.3,
+      "repeat_rate_pct": 41.2,
+      "discount_dependency_pct": 34.0,
+      "orders": 8943,
+      "n_products": 112,
+      "mom_delta": -2.4
+    }
+  ],
+  "top_products": [
+    {
+      "product_id": "SKU-10000",
+      "name": "L'Oréal Radiance Fragrance XL",
+      "category": "Beauty",
+      "sentiment_score": 91.2,
+      "label": "very_positive",
+      "return_rate_pct": 0.8,
+      "repeat_buyers_pct": 74.3,
+      "orders": 891
+    },
+    {
+      "product_id": "SKU-10025",
+      "name": "Bioderma Radiance Makeup Pro",
+      "category": "Beauty",
+      "sentiment_score": 88.5,
+      "label": "very_positive",
+      "return_rate_pct": 1.2,
+      "repeat_buyers_pct": 69.1,
+      "orders": 650
+    }
+  ],
+  "bottom_products": [
+    {
+      "product_id": "SKU-10070",
+      "name": "JBL Pulse Smartphones XL",
+      "category": "Electronics",
+      "sentiment_score": 31.4,
+      "label": "negative",
+      "return_rate_pct": 28.4,
+      "repeat_buyers_pct": 18.2,
+      "orders": 215
+    },
+    {
+      "product_id": "SKU-10060",
+      "name": "Sony AirFlow Smartwatches XL",
+      "category": "Electronics",
+      "sentiment_score": 38.2,
+      "label": "negative",
+      "return_rate_pct": 22.1,
+      "repeat_buyers_pct": 24.5,
+      "orders": 310
+    }
+  ],
+  "monthly_trend": [
+    { "month": "2025-01", "score": 68.2 },
+    { "month": "2025-06", "score": 71.4 },
+    { "month": "2025-12", "score": 74.8 },
+    { "month": "2026-05", "score": 72.4 }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "widget": "a01",
+  "title": "Core Net Revenue Tracking",
+  "rule": "Returned == No AND Order Status != cancelled; sum(Net Amount) by month",
+  "currency": "USD",
+  "total": 6040431.99,
+  "source": "sales_global.csv",
+  "generatedAt": "2026-06-03T04:51:03",
+  "series": [
+    {
+      "month": "2024-11",
+      "label": "Nov 2024",
+      "revenue": 9502.44
+    },
+    {
+      "month": "2024-12",
+      "label": "Dec 2024",
+      "revenue": 153167.91
+    },
+    {
+      "month": "2025-01",
+      "label": "Jan 2025",
+      "revenue": 76287.86
+    },
+    {
+      "month": "2025-02",
+      "label": "Feb 2025",
+      "revenue": 95396.26
+    },
+    {
+      "month": "2025-03",
+      "label": "Mar 2025",
+      "revenue": 124444.64
+    },
+    {
+      "month": "2025-04",
+      "label": "Apr 2025",
+      "revenue": 118603.72
+    },
+    {
+      "month": "2025-05",
+      "label": "May 2025",
+      "revenue": 163299.63
+    },
+    {
+      "month": "2025-06",
+      "label": "Jun 2025",
+      "revenue": 183702.05
+    },
+    {
+      "month": "2025-07",
+      "label": "Jul 2025",
+      "revenue": 253196.53
+    },
+    {
+      "month": "2025-08",
+      "label": "Aug 2025",
+      "revenue": 244833.53
+    },
+    {
+      "month": "2025-09",
+      "label": "Sep 2025",
+      "revenue": 196434.38
+    },
+    {
+      "month": "2025-10",
+      "label": "Oct 2025",
+      "revenue": 328156.11
+    },
+    {
+      "month": "2025-11",
+      "label": "Nov 2025",
+      "revenue": 520765.87
+    },
+    {
+      "month": "2025-12",
+      "label": "Dec 2025",
+      "revenue": 611798.71
+    },
+    {
+      "month": "2026-01",
+      "label": "Jan 2026",
+      "revenue": 403014.15
+    },
+    {
+      "month": "2026-02",
+      "label": "Feb 2026",
+      "revenue": 407723.35
+    },
+    {
+      "month": "2026-03",
+      "label": "Mar 2026",
+      "revenue": 587107.33
+    },
+    {
+      "month": "2026-04",
+      "label": "Apr 2026",
+      "revenue": 685206.08
+    },
+    {
+      "month": "2026-05",
+      "label": "May 2026",
+      "revenue": 877791.44
+    }
+  ]
+}

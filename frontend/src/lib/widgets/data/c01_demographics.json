@@ -1,0 +1,19 @@
+{
+  "widget": "c01",
+  "title": "Demographics",
+  "summary": { "top_cohort": { "name": "Female 25-34", "pct": 33.6 }, "avg_age": 31 },
+  "demographics_chart": [
+    { "age_group": "18-24", "male": 1200, "female": 1800, "unknown": 150 },
+    { "age_group": "25-34", "male": 3500, "female": 4200, "unknown": 200 },
+    { "age_group": "35-44", "male": 1100, "female": 1500, "unknown": 50 },
+    { "age_group": "45-54", "male": 500, "female": 750, "unknown": 25 },
+    { "age_group": "55+", "male": 300, "female": 400, "unknown": 10 }
+  ],
+  "audience_roster": [
+    { "customer_id": "C-101", "age": 28, "gender": "Female", "total_spend": 1450.00 },
+    { "customer_id": "C-102", "age": 31, "gender": "Male", "total_spend": 1200.00 },
+    { "customer_id": "C-103", "age": 24, "gender": "Female", "total_spend": 850.00 },
+    { "customer_id": "C-104", "age": 42, "gender": "Male", "total_spend": 2100.00 },
+    { "customer_id": "C-105", "age": 27, "gender": "Female", "total_spend": 980.00 }
+  ]
+}

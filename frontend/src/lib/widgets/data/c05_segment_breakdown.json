@@ -1,0 +1,18 @@
+{
+  "widget": "c05",
+  "title": "Segment Breakdown",
+  "summary": { "largest_segment": "Bargain Hunters", "largest_segment_pct": 45.2 },
+  "segment_chart": [
+    { "segment": "Bargain Hunters", "customers": 4500, "pct": 45.2 },
+    { "segment": "Premium Buyers", "customers": 1200, "pct": 12.0 },
+    { "segment": "Loyalists", "customers": 1150, "pct": 11.5 },
+    { "segment": "One-and-Done", "customers": 3100, "pct": 31.3 }
+  ],
+  "segment_roster": [
+    { "customer_id": "C-901", "segment": "Premium Buyers", "ltv": 2100.00 },
+    { "customer_id": "C-902", "segment": "Loyalists", "ltv": 1500.00 },
+    { "customer_id": "C-903", "segment": "Bargain Hunters", "ltv": 450.00 },
+    { "customer_id": "C-904", "segment": "Premium Buyers", "ltv": 2800.00 },
+    { "customer_id": "C-905", "segment": "One-and-Done", "ltv": 120.00 }
+  ]
+}

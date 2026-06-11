@@ -1,0 +1,256 @@
+{
+  "summary": {
+    "n_months": 19,
+    "first_month": "2024-11",
+    "last_month": "2026-05",
+    "total_revenue": 7108037.97,
+    "first_month_revenue": 11865.1,
+    "last_month_revenue": 1042781.35,
+    "total_growth_pct": 8688.64,
+    "cmgr_pct": 28.232,
+    "trend_label": "growing",
+    "best_mom_period": {
+      "period": "2024-12",
+      "growth_pct": 1419.8
+    },
+    "worst_mom_period": {
+      "period": "2025-01",
+      "growth_pct": -48.37
+    },
+    "yoy_available": true
+  },
+  "monthly": [
+    {
+      "period": "2024-11",
+      "revenue": 11865.1,
+      "orders": 53,
+      "aov": 223.87,
+      "rolling_3mo_revenue": 11865.1,
+      "mom_pct": null,
+      "yoy_pct": null
+    },
+    {
+      "period": "2024-12",
+      "revenue": 180325.75,
+      "orders": 908,
+      "aov": 198.6,
+      "rolling_3mo_revenue": 96095.42,
+      "mom_pct": 1419.8,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-01",
+      "revenue": 93105.05,
+      "orders": 470,
+      "aov": 198.1,
+      "rolling_3mo_revenue": 95098.63,
+      "mom_pct": -48.37,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-02",
+      "revenue": 105382.67,
+      "orders": 542,
+      "aov": 194.43,
+      "rolling_3mo_revenue": 126271.16,
+      "mom_pct": 13.19,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-03",
+      "revenue": 148782.91,
+      "orders": 735,
+      "aov": 202.43,
+      "rolling_3mo_revenue": 115756.88,
+      "mom_pct": 41.18,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-04",
+      "revenue": 142411.34,
+      "orders": 733,
+      "aov": 194.29,
+      "rolling_3mo_revenue": 132192.31,
+      "mom_pct": -4.28,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-05",
+      "revenue": 186275.37,
+      "orders": 927,
+      "aov": 200.94,
+      "rolling_3mo_revenue": 159156.54,
+      "mom_pct": 30.8,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-06",
+      "revenue": 217057.29,
+      "orders": 964,
+      "aov": 225.16,
+      "rolling_3mo_revenue": 181914.67,
+      "mom_pct": 16.52,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-07",
+      "revenue": 284864.18,
+      "orders": 1255,
+      "aov": 226.98,
+      "rolling_3mo_revenue": 229398.95,
+      "mom_pct": 31.24,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-08",
+      "revenue": 280708.7,
+      "orders": 1290,
+      "aov": 217.6,
+      "rolling_3mo_revenue": 260876.72,
+      "mom_pct": -1.46,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-09",
+      "revenue": 241741.96,
+      "orders": 1308,
+      "aov": 184.82,
+      "rolling_3mo_revenue": 269104.95,
+      "mom_pct": -13.88,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-10",
+      "revenue": 373793.24,
+      "orders": 1681,
+      "aov": 222.36,
+      "rolling_3mo_revenue": 298747.97,
+      "mom_pct": 54.62,
+      "yoy_pct": null
+    },
+    {
+      "period": "2025-11",
+      "revenue": 626380.14,
+      "orders": 3068,
+      "aov": 204.17,
+      "rolling_3mo_revenue": 413971.78,
+      "mom_pct": 67.57,
+      "yoy_pct": 5179.18
+    },
+    {
+      "period": "2025-12",
+      "revenue": 733891.85,
+      "orders": 3550,
+      "aov": 206.73,
+      "rolling_3mo_revenue": 578021.74,
+      "mom_pct": 17.16,
+      "yoy_pct": 306.98
+    },
+    {
+      "period": "2026-01",
+      "revenue": 454937.46,
+      "orders": 2166,
+      "aov": 210.04,
+      "rolling_3mo_revenue": 605069.82,
+      "mom_pct": -38.01,
+      "yoy_pct": 388.63
+    },
+    {
+      "period": "2026-02",
+      "revenue": 475313.43,
+      "orders": 2377,
+      "aov": 199.96,
+      "rolling_3mo_revenue": 554714.25,
+      "mom_pct": 4.48,
+      "yoy_pct": 351.04
+    },
+    {
+      "period": "2026-03",
+      "revenue": 699817.74,
+      "orders": 3304,
+      "aov": 211.81,
+      "rolling_3mo_revenue": 543356.21,
+      "mom_pct": 47.23,
+      "yoy_pct": 370.36
+    },
+    {
+      "period": "2026-04",
+      "revenue": 808602.44,
+      "orders": 4113,
+      "aov": 196.6,
+      "rolling_3mo_revenue": 661244.54,
+      "mom_pct": 15.54,
+      "yoy_pct": 467.79
+    },
+    {
+      "period": "2026-05",
+      "revenue": 1042781.35,
+      "orders": 5233,
+      "aov": 199.27,
+      "rolling_3mo_revenue": 850400.51,
+      "mom_pct": 28.96,
+      "yoy_pct": 459.81
+    }
+  ],
+  "quarterly": [
+    {
+      "period": "2024Q4",
+      "revenue": 192190.85,
+      "orders": 961,
+      "aov": 199.99,
+      "qoq_pct": null
+    },
+    {
+      "period": "2025Q1",
+      "revenue": 347270.63,
+      "orders": 1747,
+      "aov": 198.78,
+      "qoq_pct": 80.69
+    },
+    {
+      "period": "2025Q2",
+      "revenue": 545744.0,
+      "orders": 2624,
+      "aov": 207.98,
+      "qoq_pct": 57.15
+    },
+    {
+      "period": "2025Q3",
+      "revenue": 807314.84,
+      "orders": 3853,
+      "aov": 209.53,
+      "qoq_pct": 47.93
+    },
+    {
+      "period": "2025Q4",
+      "revenue": 1734065.23,
+      "orders": 8299,
+      "aov": 208.95,
+      "qoq_pct": 114.79
+    },
+    {
+      "period": "2026Q1",
+      "revenue": 1630068.63,
+      "orders": 7847,
+      "aov": 207.73,
+      "qoq_pct": -6.0
+    },
+    {
+      "period": "2026Q2",
+      "revenue": 1851383.79,
+      "orders": 9346,
+      "aov": 198.09,
+      "qoq_pct": 13.58
+    }
+  ],
+  "yoy_summary": {
+    "current_year_revenue": 6239889.78,
+    "prior_year_revenue": 868148.19,
+    "yoy_pct": 618.76
+  },
+  "warning": null,
+  "currency": "USD",
+  "widget": "a13",
+  "title": "Growth Rates",
+  "source": "sales_global.csv"
+}

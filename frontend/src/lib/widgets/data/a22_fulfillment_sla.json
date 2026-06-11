@@ -1,0 +1,30 @@
+{
+  "widget": "a22",
+  "title": "Fulfillment SLA",
+  "summary": {
+    "on_time_pct": 89.2,
+    "avg_delivery_days": 3.4,
+    "active_breaches": 142,
+    "sla_target_days": 5
+  },
+  "daily_performance": [
+    { "date": "2026-05-20", "total": 120, "on_time": 110, "late": 8, "breached": 2 },
+    { "date": "2026-05-21", "total": 125, "on_time": 115, "late": 9, "breached": 1 },
+    { "date": "2026-05-22", "total": 130, "on_time": 118, "late": 10, "breached": 2 },
+    { "date": "2026-05-23", "total": 140, "on_time": 125, "late": 12, "breached": 3 },
+    { "date": "2026-05-24", "total": 110, "on_time": 100, "late": 8, "breached": 2 },
+    { "date": "2026-05-25", "total": 115, "on_time": 105, "late": 8, "breached": 2 },
+    { "date": "2026-05-26", "total": 120, "on_time": 112, "late": 7, "breached": 1 },
+    { "date": "2026-05-27", "total": 135, "on_time": 120, "late": 12, "breached": 3 },
+    { "date": "2026-05-28", "total": 140, "on_time": 115, "late": 20, "breached": 5 },
+    { "date": "2026-05-29", "total": 150, "on_time": 110, "late": 30, "breached": 10 },
+    { "date": "2026-05-30", "total": 160, "on_time": 120, "late": 25, "breached": 15 }
+  ],
+  "breached_orders": [
+    { "order_id": "ORD-208991", "customer": "John Doe", "region": "MENA", "order_date": "2026-05-20", "days_late": 4, "value": 450.00 },
+    { "order_id": "ORD-208992", "customer": "Sarah Smith", "region": "NA", "order_date": "2026-05-20", "days_late": 4, "value": 120.50 },
+    { "order_id": "ORD-208995", "customer": "Ahmed Ali", "region": "MENA", "order_date": "2026-05-21", "days_late": 3, "value": 850.00 },
+    { "order_id": "ORD-209001", "customer": "Emily Chen", "region": "APAC", "order_date": "2026-05-22", "days_late": 2, "value": 240.00 },
+    { "order_id": "ORD-209015", "customer": "Marcus Johnson", "region": "EU", "order_date": "2026-05-23", "days_late": 1, "value": 630.00 }
+  ]
+}

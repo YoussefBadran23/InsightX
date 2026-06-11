@@ -1,0 +1,68 @@
+{
+  "widget": "a20",
+  "title": "Churn Prediction",
+  "currency": "USD",
+  "source": "sales_global.csv",
+  "summary": {
+    "model_engine": "RandomForest",
+    "churn_definition": "No purchase in next 90 days from snapshot",
+    "snapshot_date": "2026-05-31",
+    "n_customers_scored": 6000,
+    "n_high_risk": 892,
+    "n_medium_risk": 1456,
+    "n_low_risk": 3652,
+    "high_risk_pct": 14.9,
+    "revenue_at_risk": 481240.50,
+    "model_auc": 0.87,
+    "model_precision": 0.81,
+    "model_recall": 0.76,
+    "holdout_window_days": 90
+  },
+  "feature_importance": [
+    { "feature": "recency_days",            "importance": 0.42, "label": "Days Since Last Order" },
+    { "feature": "frequency",               "importance": 0.28, "label": "Order Count" },
+    { "feature": "monetary",                "importance": 0.18, "label": "Total Spend" },
+    { "feature": "avg_days_between_orders", "importance": 0.08, "label": "Avg Order Gap" },
+    { "feature": "distinct_categories",     "importance": 0.04, "label": "Category Breadth" }
+  ],
+  "by_segment": [
+    { "segment": "Cannot Lose Them", "n": 296,  "high_risk": 243, "high_risk_pct": 82.1, "revenue_at_risk": 208400.0 },
+    { "segment": "At Risk",          "n": 1094, "high_risk": 512, "high_risk_pct": 46.8, "revenue_at_risk": 194200.0 },
+    { "segment": "Hibernating",      "n": 453,  "high_risk": 380, "high_risk_pct": 83.9, "revenue_at_risk": 18200.0  },
+    { "segment": "Champions",        "n": 1189, "high_risk": 45,  "high_risk_pct": 3.8,  "revenue_at_risk": 12400.0  }
+  ],
+  "risk_distribution": [
+    { "label": "High Risk",   "value": 892,  "color": "#ef4444", "pct": 14.9 },
+    { "label": "Medium Risk", "value": 1456, "color": "#f59e0b", "pct": 24.3 },
+    { "label": "Low Risk",    "value": 3652, "color": "#10b981", "pct": 60.9 }
+  ],
+  "high_risk_roster": [
+    {
+      "customer_id": "C105700",
+      "churn_probability": 0.97,
+      "recency_days": 546,
+      "frequency": 1,
+      "monetary": 649.42,
+      "segment": "Hibernating",
+      "risk_label": "high"
+    },
+    {
+      "customer_id": "C100883",
+      "churn_probability": 0.94,
+      "recency_days": 546,
+      "frequency": 1,
+      "monetary": 105.81,
+      "segment": "Hibernating",
+      "risk_label": "high"
+    },
+    {
+      "customer_id": "C103080",
+      "churn_probability": 0.88,
+      "recency_days": 120,
+      "frequency": 3,
+      "monetary": 840.50,
+      "segment": "Cannot Lose Them",
+      "risk_label": "high"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "widget": "p01",
+  "title": "Product Ranking",
+  "summary": { "top_product": "iPhone 15 Pro", "worst_product": "Wired Earbuds" },
+  "ranking_chart": [
+    { "product": "iPhone 15 Pro", "revenue": 85000, "type": "top", "rank": 1 },
+    { "product": "MacBook Air M2", "revenue": 72000, "type": "top", "rank": 2 },
+    { "product": "Sony WH-1000XM5", "revenue": 58000, "type": "top", "rank": 3 },
+    { "product": "Generic Phone Stand", "revenue": 210, "type": "bottom", "rank": 448 },
+    { "product": "MicroUSB Cable", "revenue": 180, "type": "bottom", "rank": 449 },
+    { "product": "Wired Earbuds", "revenue": 150, "type": "bottom", "rank": 450 }
+  ],
+  "catalog_ledger": [
+    { "sku": "SKU-11", "name": "iPhone 15 Pro", "revenue": 85000, "units": 85, "rank": 1 },
+    { "sku": "SKU-12", "name": "MacBook Air M2", "revenue": 72000, "units": 60, "rank": 2 },
+    { "sku": "SKU-13", "name": "Sony WH-1000XM5", "revenue": 58000, "units": 165, "rank": 3 },
+    { "sku": "SKU-89", "name": "Generic Phone Stand", "revenue": 210, "units": 15, "rank": 448 },
+    { "sku": "SKU-90", "name": "MicroUSB Cable", "revenue": 180, "units": 20, "rank": 449 },
+    { "sku": "SKU-91", "name": "Wired Earbuds", "revenue": 150, "units": 10, "rank": 450 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "widget": "p04",
+  "title": "Product Sales Trend",
+  "summary": { "fastest_growing": "AirPods Pro", "mom_growth_pct": 22.0 },
+  "trend_chart": [
+    { "month": "2025-06", "AirPods_Pro": 200, "Galaxy_Buds": 180, "Sony_XM5": 120 },
+    { "month": "2025-07", "AirPods_Pro": 220, "Galaxy_Buds": 190, "Sony_XM5": 130 },
+    { "month": "2025-08", "AirPods_Pro": 210, "Galaxy_Buds": 200, "Sony_XM5": 125 },
+    { "month": "2025-09", "AirPods_Pro": 240, "Galaxy_Buds": 210, "Sony_XM5": 140 },
+    { "month": "2025-10", "AirPods_Pro": 260, "Galaxy_Buds": 215, "Sony_XM5": 145 },
+    { "month": "2025-11", "AirPods_Pro": 310, "Galaxy_Buds": 250, "Sony_XM5": 180 },
+    { "month": "2025-12", "AirPods_Pro": 450, "Galaxy_Buds": 350, "Sony_XM5": 250 },
+    { "month": "2026-01", "AirPods_Pro": 360, "Galaxy_Buds": 280, "Sony_XM5": 190 },
+    { "month": "2026-02", "AirPods_Pro": 450, "Galaxy_Buds": 290, "Sony_XM5": 200 }
+  ],
+  "velocity_ledger": [
+    { "sku": "SKU-22", "name": "AirPods Pro", "last_month_units": 360, "this_month_units": 450, "mom_growth_pct": 25.0 },
+    { "sku": "SKU-23", "name": "Galaxy Buds", "last_month_units": 280, "this_month_units": 290, "mom_growth_pct": 3.6 },
+    { "sku": "SKU-24", "name": "Sony XM5", "last_month_units": 190, "this_month_units": 200, "mom_growth_pct": 5.3 }
+  ]
+}
