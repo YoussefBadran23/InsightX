@@ -80,6 +80,7 @@ function ResetPasswordForm() {
             <span className="text-gray-900 text-sm font-medium">New Password</span>
             <div className="relative w-full">
               <input 
+                name="password"
                 type={showPassword ? "text" : "password"}
                 required
                 value={password}
@@ -100,6 +101,7 @@ function ResetPasswordForm() {
           <label className="flex flex-col gap-2">
             <span className="text-gray-900 text-sm font-medium">Confirm New Password</span>
             <input 
+              name="confirm_password"
               type="password"
               required
               value={confirmPassword}

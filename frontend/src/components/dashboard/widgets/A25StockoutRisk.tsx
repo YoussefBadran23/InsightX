@@ -22,6 +22,8 @@ import { useUiStore } from '@/stores/uiStore';
 import { num, asNum } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 const TIER_COLORS: Record<string, string> = {
@@ -173,7 +175,7 @@ export function A25StockoutRisk() {
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 10, fontWeight: 'bold', fill: '#94a3b8' }}
-              width={100}
+              width={yAxisWidth((vm.chart ?? []).map((r: any) => r?.name))}
             />
             <Tooltip
               cursor={{ fill: 'currentColor', opacity: 0.04 }}
@@ -240,11 +242,11 @@ export function A25StockoutRisk() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
 
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <PackageOpen className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -263,10 +265,10 @@ export function A25StockoutRisk() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* Hero Metrics Row in Drawer */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm dark:border-white/5 dark:bg-surface-card">
                     <div className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
                       <AlertTriangle className="h-4 w-4 text-red-500" />
@@ -292,30 +294,30 @@ export function A25StockoutRisk() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.drawerTitle}
                   </h3>
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-sm border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-xs font-bold text-slate-400 dark:text-slate-500 uppercase sticky top-0 z-10">
                         <tr>
-                          <th className="px-4 py-3 text-start font-bold">{L.tableSku}</th>
-                          <th className="px-4 py-3 text-center font-bold">{L.tableDays}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.tableStock}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.tableVelocity}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.tableReorder}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.tableSku}</th>
+                          <th className="px-2.5 py-1.5 text-center font-bold">{L.tableDays}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.tableStock}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.tableVelocity}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.tableReorder}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                        {vm.ledger.map((item, idx) => {
+                        {topSlice(vm.ledger).map((item, idx) => {
                           const d = item.days_to_stockout;
                           const daysRisk = d === null || d <= 7 ? 'red' : d <= 30 ? 'amber' : 'emerald';
                           return (
                             <tr key={item.product_id + idx} className="hover:bg-blue-50/10 dark:hover:bg-white/5 font-medium transition-colors">
-                              <td className="px-4 py-3">
+                              <td className="px-2.5 py-1.5">
                                 <div className="flex flex-col">
                                   <span className="text-gray-950 dark:text-white font-bold">{item.name}</span>
                                   <span className="text-xs text-slate-500">{item.product_id}</span>
                                 </div>
                               </td>
-                              <td className="px-4 py-3 text-center">
+                              <td className="px-2.5 py-1.5 text-center">
                                 <span className={`inline-flex items-center justify-center px-2 py-1 rounded-full text-xs font-bold ${
                                   daysRisk === 'red' ? 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400' :
                                   daysRisk === 'amber' ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400' :
@@ -324,19 +326,20 @@ export function A25StockoutRisk() {
                                   {d !== null ? `${num(d, 1)} ${L.days}` : L.outOfStock}
                                 </span>
                               </td>
-                              <td className="px-4 py-3 text-end tabular-nums text-slate-900 dark:text-slate-200 font-bold">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-900 dark:text-slate-200 font-bold">
                                 {num(item.stock_qty)}
                               </td>
-                              <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                 {num(item.velocity_per_day, 2)}
                               </td>
-                              <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                 {num(item.reorder_level)}
                               </td>
                             </tr>
                           );
                         })}
                       </tbody>
+                      <TopNote total={vm.ledger.length} />
                     </table>
                   </div>
                 </div>

@@ -83,14 +83,11 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             co[c][a] += 1
 
     # Build per-anchor recommendation lists (sorted by lift = confidence / P(other)).
-    top_anchors = [pid for pid, _ in item_counts.most_common(TOP_PRODUCTS)]
-    recommendations = []
-    for anchor in top_anchors:
-        if anchor not in co:
-            continue
+    def _recos_for(anchor: str, cap: int | None) -> list[dict[str, Any]]:
         recos = []
         anchor_freq = item_counts[anchor]
-        for other, cnt in co[anchor].most_common(RECOS_PER_PRODUCT * 3):
+        candidates = co[anchor].most_common() if cap is None else co[anchor].most_common(cap * 3)
+        for other, cnt in candidates:
             if cnt < MIN_PAIR_COUNT:
                 continue
             confidence = cnt / anchor_freq
@@ -104,12 +101,32 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
                 "lift":           round(lift, 3),
             })
         recos.sort(key=lambda r: (r["lift"], r["confidence"]), reverse=True)
+        return recos if cap is None else recos[:cap]
+
+    top_anchors = [pid for pid, _ in item_counts.most_common(TOP_PRODUCTS)]
+    recommendations = []
+    for anchor in top_anchors:
+        if anchor not in co:
+            continue
         recommendations.append({
             "anchor_product_id": anchor,
             "anchor_name":       name_map.get(anchor),
-            "anchor_frequency":  int(anchor_freq),
-            "recommendations":   recos[:RECOS_PER_PRODUCT],
+            "anchor_frequency":  int(item_counts[anchor]),
+            "recommendations":   _recos_for(anchor, RECOS_PER_PRODUCT),
         })
+
+    # Uncapped: a flat rule matrix over EVERY anchor product and all its recos.
+    export_rules: list[dict[str, Any]] = []
+    for anchor, _freq in item_counts.most_common():
+        if anchor not in co:
+            continue
+        for rec in _recos_for(anchor, None):
+            export_rules.append({
+                "anchor_product_id": anchor,
+                "anchor_name":       name_map.get(anchor),
+                "anchor_frequency":  int(item_counts[anchor]),
+                **{f"rec_{k}": v for k, v in rec.items()},
+            })
 
     return {
         "summary": {
@@ -120,6 +137,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "recommendations_built_for": len(recommendations),
         },
         "recommendations": recommendations,
+        "export": {"rules": export_rules},
         "warning": None,
     }
 

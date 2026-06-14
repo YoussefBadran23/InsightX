@@ -8,6 +8,8 @@ import { ShieldAlert, X, ArrowUpRight, Target, LifeBuoy, Download, ShieldCheck }
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 
 interface RiskBucket {
   bucket: string;
@@ -136,7 +138,7 @@ export function A20ChurnPrediction() {
     }
 
     if (!csvContent) return;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['﻿' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
@@ -240,7 +242,7 @@ export function A20ChurnPrediction() {
                 tickLine={false}
                 axisLine={false}
                 tick={{ fontSize: 9, fill: '#94a3b8' }}
-                width={80}
+                width={yAxisWidth((featureImportance.slice(0, 4) ?? []).map((r: any) => r?.feature))}
               />
               <Tooltip
                 cursor={{ fill: 'currentColor', opacity: 0.04 }}
@@ -280,11 +282,11 @@ export function A20ChurnPrediction() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
               
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <ShieldAlert className="h-5 w-5 text-red-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -309,34 +311,34 @@ export function A20ChurnPrediction() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
                 {/* Roster Table */}
                 <div className="flex flex-col gap-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.rosterTitle}
                   </h3>
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5 max-h-[380px] overflow-y-auto relative bg-white dark:bg-surface-card">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5 overflow-hidden relative bg-white dark:bg-surface-card">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase sticky top-0 z-10 shadow-sm">
                         <tr>
-                          <th className="px-3 py-2.5 text-start">{L.customerId}</th>
-                          <th className="px-3 py-2.5 text-center">{L.probability}</th>
-                          <th className="px-3 py-2.5 text-end">{L.recency}</th>
-                          <th className="px-3 py-2.5 text-end">{L.spend}</th>
-                          <th className="px-3 py-2.5 text-end">{L.lifespan}</th>
+                          <th className="px-2.5 py-1.5 text-start">{L.customerId}</th>
+                          <th className="px-2.5 py-1.5 text-center">{L.probability}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.recency}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.spend}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.lifespan}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                        {roster.map((r, i) => (
+                        {topSlice(roster).map((r, i) => (
                           <tr key={r.customer_id + i} className="hover:bg-red-50/20 dark:hover:bg-white/5 font-medium transition-colors">
-                            <td className="px-3 py-2.5">
+                            <td className="px-2.5 py-1.5">
                               <span className="block text-gray-950 dark:text-white font-bold">{r.name ?? r.customer_id}</span>
                               {r.name && r.name !== r.customer_id && (
                                 <span className="block text-[10px] text-slate-400 dark:text-slate-500">{r.customer_id}</span>
                               )}
                             </td>
-                            <td className="px-3 py-2.5 text-center">
+                            <td className="px-2.5 py-1.5 text-center">
                               <span className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                                 r.churn_probability >= 0.8 ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
                                 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400'
@@ -344,18 +346,19 @@ export function A20ChurnPrediction() {
                                 {(r.churn_probability * 100).toFixed(1)}%
                               </span>
                             </td>
-                            <td className="px-3 py-2.5 text-end text-slate-600 dark:text-slate-400 tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end text-slate-600 dark:text-slate-400 tabular-nums">
                               {r.recency_days}
                             </td>
-                            <td className="px-3 py-2.5 text-end font-bold text-slate-900 dark:text-slate-200 tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end font-bold text-slate-900 dark:text-slate-200 tabular-nums">
                               {formatMoney(r.monetary)}
                             </td>
-                            <td className="px-3 py-2.5 text-end text-slate-600 dark:text-slate-400 tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end text-slate-600 dark:text-slate-400 tabular-nums">
                               {r.lifespan_days}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={roster.length} />
                     </table>
                   </div>
                 </div>

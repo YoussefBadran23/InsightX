@@ -91,7 +91,7 @@ def stage3_preprocess(self, job_id_str: str) -> str:
         numeric_cols = [
             "net_amount", "cost_amount", "discount_amount", "quantity",
             "unit_price", "delivery_days", "age", "loyalty_points",
-            "stock_qty", "reorder_level"
+            "stock_qty", "reorder_level", "latitude", "longitude"
         ]
         for col in numeric_cols:
             if col in df.columns:

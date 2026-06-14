@@ -193,7 +193,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         })
 
     pair_rules.sort(key=lambda r: (r["lift"], r["support"]), reverse=True)
-    pair_rules = pair_rules[:TOP_N_PAIRS]
+    all_pair_rules = pair_rules            # full rule set — exported uncapped
+    pair_rules = pair_rules[:TOP_N_PAIRS]  # display cap (unchanged)
 
     # ── Optional triples (only if pairs are dense) ──────────────────────────
     # Triples explode quickly so we only attempt them when there's signal.
@@ -230,5 +231,18 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "top_products": top_products,
         "top_pairs": pair_rules,
         "top_triples": triples_out,
+        # Uncapped: every product's frequency/support + every qualifying pair rule.
+        "export": {
+            "products": [
+                {
+                    "product_id": pid,
+                    "name": name_map.get(pid),
+                    "frequency": int(cnt),
+                    "support": round(cnt / n_orders, 4),
+                }
+                for pid, cnt in item_counts.most_common()
+            ],
+            "pairs": all_pair_rules,
+        },
         "warning": None,
     }

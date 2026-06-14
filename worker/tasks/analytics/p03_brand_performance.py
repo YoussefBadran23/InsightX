@@ -98,6 +98,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         },
         "by_brand":      by_brand,
         "monthly_trend": monthly_trend,
+        "export": {
+            "brand_summary": by_brand,
+            "monthly_trend": monthly_trend or [],
+        },
         "warning": None,
     }
 

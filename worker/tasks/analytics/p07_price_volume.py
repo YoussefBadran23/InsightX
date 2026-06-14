@@ -59,9 +59,15 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     valid = prod[(prod["avg_unit_price"] > 0) & (prod["total_units"] > 0)]
     elasticity = None
     if len(valid) >= 10:
-        logp = np.log(valid["avg_unit_price"].astype(float))
-        logq = np.log(valid["total_units"].astype(float))
-        if logp.std() > 0 and logq.std() > 0:
+        # NaN/inf can still slip through from upstream numeric coercion, so run
+        # the log transform under errstate (no RuntimeWarning) and drop any
+        # non-finite pairs before corrcoef rather than feeding it NaN.
+        with np.errstate(invalid="ignore", divide="ignore"):
+            logp = np.log(valid["avg_unit_price"].astype(float).to_numpy())
+            logq = np.log(valid["total_units"].astype(float).to_numpy())
+        finite = np.isfinite(logp) & np.isfinite(logq)
+        logp, logq = logp[finite], logq[finite]
+        if len(logp) >= 10 and logp.std() > 0 and logq.std() > 0:
             elasticity = float(np.corrcoef(logp, logq)[0, 1])
 
     # Sort by total revenue descending (or by units if revenue absent).
@@ -70,8 +76,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     else:
         prod = prod.sort_values("total_units", ascending=False)
 
-    products = []
-    for r in prod.head(200).to_dict("records"):
+    def _p07_row(r: dict) -> dict[str, Any]:
         pid = str(r["product_id"])
         rec: dict[str, Any] = {
             "product_id":     pid,
@@ -83,7 +88,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         }
         if "total_revenue" in r:
             rec["total_revenue"] = round(float(r["total_revenue"]), 2)
-        products.append(rec)
+        return rec
+
+    products = [_p07_row(r) for r in prod.head(200).to_dict("records")]
+    export_products = [_p07_row(r) for r in prod.to_dict("records")]
 
     return {
         "summary": {
@@ -94,6 +102,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "median_unit_price":    round(float(prod["avg_unit_price"].median()), 2),
         },
         "products": products,
+        "export": {"products": export_products},
         "warning":  None,
     }
 

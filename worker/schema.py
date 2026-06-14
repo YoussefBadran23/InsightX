@@ -116,6 +116,14 @@ COLUMNS: List[ColumnDefinition] = [
         "iso_code", "cc",
         "رمز الدولة", "رمز_الدولة", "كود الدولة",
     ]),
+    ColumnDefinition("latitude", "Latitude", "customer_meta", [
+        "lat", "geo_lat", "customer_lat",
+        "خط العرض", "خط_العرض",
+    ]),
+    ColumnDefinition("longitude", "Longitude", "customer_meta", [
+        "lng", "long", "geo_lng", "customer_lng",
+        "خط الطول", "خط_الطول",
+    ]),
     ColumnDefinition("gender", "Gender", "customer_meta", [
         "sex", "customer_gender",
         "الجنس",
@@ -258,7 +266,7 @@ _register(AnalyticsModule(
     key="A06_geographic_revenue", name="Geographic Revenue", name_ar="الإيرادات الجغرافية",
     description="Revenue aggregated by region and country",
     required_cols=frozenset({"total_amount", "region"}),
-    optional_cols=frozenset({"country", "country_code", "customer_city", "order_date", "customer_id", "net_amount"}),
+    optional_cols=frozenset({"country", "country_code", "customer_city", "order_date", "customer_id", "net_amount", "latitude", "longitude"}),
     series="A"
 ))
 _register(AnalyticsModule(

@@ -82,6 +82,12 @@ export const useUiStore = create<UiState>()(
       name: 'insightx-ui',
       // Only persist these fields to localStorage
       partialize: (state) => ({ theme: state.theme, language: state.language }),
+      // Defer hydration to Providers' mount effect: the server renders with
+      // the defaults ('light'/'en'), so the client's hydration render must
+      // use them too or React reports a text mismatch (e.g. Arabic labels).
+      // The visible theme is unaffected — the anti-FOUC script in layout.tsx
+      // sets the <html> class from localStorage before first paint.
+      skipHydration: true,
     }
   )
 );

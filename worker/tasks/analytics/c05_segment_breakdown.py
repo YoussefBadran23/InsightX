@@ -77,6 +77,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "top_segment":  segments[0] if segments else None,
         },
         "segments": segments,
+        "export": {
+            "segments": segments,
+            "customers": cust[["customer_id", "customer_segment"]].to_dict("records"),
+        },
         "warning": None,
     }
 

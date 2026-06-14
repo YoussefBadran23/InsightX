@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuthStore } from '@/stores/authStore';
 import { useUiStore, applyTheme, applyLanguage } from '@/stores/uiStore';
+import { markHydrated } from '@/lib/hydration';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const router   = useRouter();
@@ -21,10 +22,25 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const { theme, language } = useUiStore();
   const { token, isAuthenticated, fetchMe } = useAuthStore();
 
+  // ── 0. Finish hydration: pull the persisted UI state (uiStore uses
+  //   skipHydration so the hydration render matches the server's defaults),
+  //   then unlatch hydration-gated formatters like formatMoney. Declared
+  //   before the sync effect below so it runs first on mount — rehydrate()
+  //   is synchronous for localStorage. ─────────────────────────────────────
+  useEffect(() => {
+    useUiStore.persist.rehydrate();
+    markHydrated();
+  }, []);
+
   // ── 1. Sync theme & language to DOM on mount and when they change ──────────
   useEffect(() => {
-    applyTheme(theme);
-    applyLanguage(language);
+    // Read from the store, not the render closure: on mount this runs right
+    // after the rehydrate effect above, and the closure values would still
+    // be the pre-hydration defaults ('light'/'en') — applying those would
+    // flash dark-theme users to light.
+    const ui = useUiStore.getState();
+    applyTheme(ui.theme);
+    applyLanguage(ui.language);
   }, [theme, language]);
 
   // ── 2. Validate persisted token on mount ──────────────────────────────────

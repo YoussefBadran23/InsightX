@@ -136,6 +136,18 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "orders_per_customer_distribution": distribution,
         "inter_purchase_stats":            inter_stats,
         "top_customer_timelines":          timelines,
+        # Uncapped: every customer's activity summary (orders + spend).
+        "export": {
+            "customers": [
+                {
+                    "customer_id": str(r["customer_id"]),
+                    "name": name_map.get(str(r["customer_id"]), str(r["customer_id"])),
+                    "n_orders": int(r["n_orders"]),
+                    "total_spend": round(float(r["total_spend"]), 2),
+                }
+                for r in g.sort_values("total_spend", ascending=False).to_dict("records")
+            ],
+        },
         "warning": None,
     }
 

@@ -25,6 +25,7 @@ class Customer(UUIDMixin, TimestampMixin, SoftDeleteMixin, Base):
     __tablename__ = "customers"
     __table_args__ = (
         UniqueConstraint("user_id", "external_id", name="uq_customer_user_extid"),
+        UniqueConstraint("user_id", "email", name="uq_customer_user_email"),
     )
 
     # Scopes the customer to a specific tenant

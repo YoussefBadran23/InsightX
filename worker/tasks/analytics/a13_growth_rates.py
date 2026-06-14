@@ -228,5 +228,9 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "monthly": monthly_records,
         "quarterly": quarterly_records,
         "yoy_summary": yoy_summary,
+        "export": {
+            "monthly_growth": monthly_records,
+            "quarterly_growth": quarterly_records,
+        },
         "warning": None,
     }

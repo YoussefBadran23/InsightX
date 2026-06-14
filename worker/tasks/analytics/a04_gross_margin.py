@@ -164,6 +164,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     # ── Per-product views ───────────────────────────────────────────────────
     top_margin_products: list[dict[str, Any]] = []
     loss_makers: list[dict[str, Any]] = []
+    all_products_margin: list[dict[str, Any]] = []
     if has_col(df, "product_id"):
         name_map: dict[str, str] = {}
         if has_col(df, "product_name"):
@@ -182,6 +183,23 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         )
         prod["margin"] = prod["revenue"] - prod["cost"]
         prod["margin_pct"] = (prod["margin"] / prod["revenue"].replace(0, pd.NA) * 100).round(2)
+
+        def _prod_row(r: dict) -> dict[str, Any]:
+            return {
+                "product_id": str(r["product_id"]),
+                "name": name_map.get(str(r["product_id"])),
+                "revenue": round(float(r["revenue"]), 2),
+                "cost": round(float(r["cost"]), 2),
+                "margin": round(float(r["margin"]), 2),
+                "margin_pct": float(r["margin_pct"]) if pd.notna(r["margin_pct"]) else 0.0,
+                "orders": int(r["orders"]),
+            }
+
+        # Full per-product margin table for export (sorted by margin desc).
+        all_products_margin = [
+            _prod_row(r)
+            for r in prod.sort_values("margin", ascending=False).to_dict("records")
+        ]
 
         top = prod.nlargest(20, "margin")
         bottom = prod[prod["margin"] < 0].nsmallest(20, "margin")
@@ -222,11 +240,11 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         v = rec.get(col)
         return "" if v is None or (isinstance(v, float) and pd.isna(v)) else str(v)
 
-    ledger_rows: list[dict[str, Any]] = []
-    for r in loss_lines.nsmallest(LEDGER_N, "_margin").to_dict("records"):
+    all_ledger_rows: list[dict[str, Any]] = []
+    for r in loss_lines.sort_values("_margin").to_dict("records"):
         sku = _s(r, "product_id")
         odt = r.get("order_date")
-        ledger_rows.append({
+        all_ledger_rows.append({
             "sku": sku,
             "name": _s(r, "product_name") or sku,
             "category": _s(r, "category"),
@@ -237,6 +255,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "order_id": _s(r, "order_id"),
             "date": pd.Timestamp(odt).isoformat() if odt is not None and pd.notna(odt) else "",
         })
+    ledger_rows = all_ledger_rows[:LEDGER_N]  # display cap; export carries everything
 
     loss_makers_ledger = {
         "n_loss_making": n_loss_lines,
@@ -266,5 +285,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "top_margin_products": top_margin_products,
         "loss_makers": loss_makers,
         "loss_makers_ledger": loss_makers_ledger,
+        # Uncapped: per-product margin table + every loss-making order line.
+        "export": {
+            "products": all_products_margin,
+            "loss_lines": all_ledger_rows,
+        },
         "warning": None,
     }

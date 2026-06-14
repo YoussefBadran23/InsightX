@@ -72,6 +72,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
 
     # ── Subcategory rollup ──────────────────────────────────────────────────
     by_subcategory = None
+    export_subcategories: list = []
     if has_col(df, "subcategory"):
         sub = df.dropna(subset=["subcategory"]).copy()
         sub["subcategory"] = sub["subcategory"].astype(str)
@@ -79,6 +80,15 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             revenue=(amount_col, "sum"),
             orders=(amount_col, "count"),
         ).reset_index().sort_values("revenue", ascending=False)
+        export_subcategories = [
+            {
+                "category":    str(r["category"]),
+                "subcategory": str(r["subcategory"]),
+                "revenue":     round(float(r["revenue"]), 2),
+                "orders":      int(r["orders"]),
+            }
+            for r in sub_g.to_dict("records")
+        ]
         by_subcategory = [
             {
                 "category":    str(r["category"]),
@@ -120,6 +130,11 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_category":    by_category,
         "by_subcategory": by_subcategory,
         "monthly_trend":  monthly_trend,
+        # Uncapped: every category + every subcategory.
+        "export": {
+            "categories": by_category,
+            "subcategories": export_subcategories,
+        },
         "warning": None,
     }
 

@@ -160,6 +160,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_stage":          by_stage,
         "top_by_revenue":    products[:TOP_N],
         "examples_per_stage": examples_per_stage,
+        # Uncapped: every product's lifecycle stage + velocity metrics.
+        "export": {"products": products},
         "warning": None,
     }
 

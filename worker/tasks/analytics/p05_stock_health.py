@@ -112,6 +112,9 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_status":   [{"status": s, "count": c} for s, c in status_counts.items()],
         "critical":    [p for p in products if p["status"] in ("out_of_stock", "low")][:50],
         "overstocked": [p for p in products if p["status"] == "overstock"][:25],
+        "export": {
+            "inventory_status": products,
+        },
         "warning": None,
     }
 

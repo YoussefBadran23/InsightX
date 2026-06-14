@@ -102,6 +102,7 @@ export default function SignupPage() {
                       <Building2 className="w-5 h-5" />
                     </div>
                     <input 
+                      name="full_name"
                       type="text"
                       required
                       value={fullName}
@@ -116,6 +117,7 @@ export default function SignupPage() {
                 <div className="flex flex-col gap-2">
                   <label className="text-gray-900 dark:text-slate-200 text-sm font-medium leading-normal">{t('workEmail', language)}</label>
                   <input 
+                    name="email"
                     type="email"
                     required
                     value={email}
@@ -131,6 +133,7 @@ export default function SignupPage() {
                   <label className="text-gray-900 dark:text-slate-200 text-sm font-medium leading-normal">{t('password', language)}</label>
                   <div className="relative flex w-full items-center">
                     <input 
+                      name="password"
                       type={showPassword ? "text" : "password"}
                       required
                       value={password}
@@ -154,6 +157,7 @@ export default function SignupPage() {
                   <label className="text-gray-900 dark:text-slate-200 text-sm font-medium leading-normal">{t('confirmPassword', language)}</label>
                   <div className="relative flex w-full items-center">
                     <input 
+                      name="confirm_password"
                       type={showPassword ? "text" : "password"}
                       required
                       value={confirmPassword}

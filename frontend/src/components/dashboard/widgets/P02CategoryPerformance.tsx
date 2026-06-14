@@ -17,6 +17,8 @@ import { Layers, X, ArrowUpRight, TrendingUp, Award } from 'lucide-react';
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { money, num, pct, asNum, DASH } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerCsvButton } from './DrawerCsvButton';
@@ -220,11 +222,11 @@ export function P02CategoryPerformance() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
 
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Layers className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -243,43 +245,44 @@ export function P02CategoryPerformance() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 <div className="flex flex-col gap-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.ledgerTable}
                   </h3>
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                         <tr>
-                          <th className="px-4 py-3 text-start font-bold">{L.category}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.revenue}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.units}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.pctOfTotal}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.category}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.revenue}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.units}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.pctOfTotal}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                        {vm.categoryLedger.map((c, i) => (
+                        {topSlice(vm.categoryLedger).map((c, i) => (
                           <tr key={c.category} className="hover:bg-blue-50/10 dark:hover:bg-white/5 font-medium transition-colors">
-                            <td className="px-4 py-3 text-gray-950 dark:text-white font-bold flex items-center gap-2">
+                            <td className="px-2.5 py-1.5 text-gray-950 dark:text-white font-bold flex items-center gap-2">
                               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-[10px] text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
                                 {i + 1}
                               </span>
                               {c.category}
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-900 dark:text-slate-200">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-900 dark:text-slate-200">
                               {money(c.revenue)}
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                               {num(c.units)}
                             </td>
-                            <td className="px-4 py-3 text-end font-bold text-blue-600 dark:text-blue-400 tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end font-bold text-blue-600 dark:text-blue-400 tabular-nums">
                               {pct(c.pct_of_total)}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={vm.categoryLedger.length} />
                     </table>
                   </div>
                 </div>

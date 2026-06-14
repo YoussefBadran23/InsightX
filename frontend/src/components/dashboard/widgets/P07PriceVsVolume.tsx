@@ -17,6 +17,8 @@ import { Tag, X, ArrowUpRight, Target, DollarSign, Activity } from 'lucide-react
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { money, num, asNum, DASH } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerCsvButton } from './DrawerCsvButton';
@@ -237,7 +239,7 @@ const P07PriceVsVolume = () => {
               onClick={() => setIsDrawerOpen(false)}
             />
             <div
-              className={`relative flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#0f1117] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}
+              className={`relative flex h-full w-full max-w-3xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#0f1117] ml-auto animate-slide-in-right`}
             >
               {/* Drawer Header */}
               <div className="flex items-center justify-between border-b border-gray-100 dark:border-white/5 px-6 py-5">
@@ -261,37 +263,38 @@ const P07PriceVsVolume = () => {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6">
-                <div className="flex flex-col gap-4">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+                <div className="flex flex-col gap-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                     {L.ledgerTableTitle}
                   </h3>
 
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5 shadow-sm">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5 shadow-sm">
                     <table className="w-full text-left text-sm border-collapse">
                       <thead className="bg-slate-50 dark:bg-[#1c222e] sticky top-0">
                         <tr>
-                          <th className="px-4 py-3 text-start font-semibold text-slate-500 dark:text-slate-400">{L.priceBand}</th>
-                          <th className="px-4 py-3 text-end font-semibold text-slate-500 dark:text-slate-400">{L.totalUnits}</th>
-                          <th className="px-4 py-3 text-end font-semibold text-slate-500 dark:text-slate-400">{L.totalRevenue}</th>
+                          <th className="px-2.5 py-1.5 text-start font-semibold text-slate-500 dark:text-slate-400">{L.priceBand}</th>
+                          <th className="px-2.5 py-1.5 text-end font-semibold text-slate-500 dark:text-slate-400">{L.totalUnits}</th>
+                          <th className="px-2.5 py-1.5 text-end font-semibold text-slate-500 dark:text-slate-400">{L.totalRevenue}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5 bg-white dark:bg-[#0f1117]">
-                        {vm.bands.map((item, idx) => (
+                        {topSlice(vm.bands).map((item, idx) => (
                           <tr key={idx} className="hover:bg-blue-50/10 dark:hover:bg-white/5 transition-colors">
-                            <td className="px-4 py-3 font-medium text-gray-900 dark:text-white flex items-center gap-2">
+                            <td className="px-2.5 py-1.5 font-medium text-gray-900 dark:text-white flex items-center gap-2">
                               <Activity className="w-3.5 h-3.5 text-slate-400" />
                               {item.price_band}
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-300">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-300">
                               {num(item.total_units)}
                             </td>
-                            <td className="px-4 py-3 text-end font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                            <td className="px-2.5 py-1.5 text-end font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
                               {money(item.total_revenue)}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={vm.bands.length} />
                     </table>
                   </div>
                 </div>

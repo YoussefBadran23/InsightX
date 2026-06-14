@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { UploadCloud, File, X, CheckCircle, AlertCircle, Play, Loader2 } from 'lucide-react';
-import { uploadApi } from '@/lib/api';
+import { useState, useRef, useEffect } from 'react';
+import { UploadCloud, File, X, CheckCircle, AlertCircle, Play, Loader2, Download } from 'lucide-react';
+import { uploadApi, jobsApi, analyticsApi } from '@/lib/api';
 import { useJobStore } from '@/stores/jobStore';
 import { useUiStore } from '@/stores/uiStore';
 import { t } from '@/lib/i18n';
@@ -12,6 +12,7 @@ type Stage = 'idle' | 'sniffing' | 'confirming' | 'done';
 
 export default function UploadPage() {
   const language = useUiStore((s) => s.language);
+  const ar = language === 'ar';
   const [file, setFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [stage, setStage] = useState<Stage>('idle');
@@ -21,6 +22,35 @@ export default function UploadPage() {
 
   const { startPolling } = useJobStore();
   const router = useRouter();
+
+  // ── Full-dataset export: latest completed job (every processed row) ───────
+  const [lastJobId, setLastJobId] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+  useEffect(() => {
+    jobsApi.list(1, 5).then((res) => {
+      const jobs = res.data?.jobs ?? res.data?.items ?? [];
+      const done = jobs.find((j: any) => j.status === 'completed');
+      if (done) setLastJobId(String(done.id));
+    }).catch(() => {});
+  }, []);
+
+  const handleDatasetDownload = async () => {
+    if (!lastJobId) return;
+    setDownloading(true);
+    try {
+      const res = await analyticsApi.datasetXlsxExport(lastJobId);
+      const url = URL.createObjectURL(res.data as Blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `insightx_dataset_${lastJobId}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -173,6 +203,30 @@ export default function UploadPage() {
             </button>
           </div>
         </div>
+
+        {/* Full-dataset export — every processed row of the latest upload */}
+        {lastJobId && (
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-surface-border dark:bg-surface-card">
+            <div className="min-w-0">
+              <h3 className="text-sm font-bold text-gray-900 dark:text-white">
+                {ar ? 'تنزيل مجموعة البيانات الكاملة' : 'Download full dataset'}
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                {ar
+                  ? 'كل الصفوف المعالجة من آخر رفع — بدون أي حدود'
+                  : 'Every processed row from your latest upload — no caps'}
+              </p>
+            </div>
+            <button
+              onClick={handleDatasetDownload}
+              disabled={downloading}
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow-sm transition-colors hover:bg-gray-50 disabled:opacity-60 dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10"
+            >
+              {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+              Excel
+            </button>
+          </div>
+        )}
 
         {/* Feature highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">

@@ -26,6 +26,8 @@ import { Users, X, ArrowUpRight, TrendingUp, DollarSign, Award, Clock, AlertTria
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 export function A10CustomerLifetimeValue() {
   const storeData = useAnalyticsStore((s) => s.modules['a10']) || {};
@@ -202,7 +204,7 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
               tick={{ fontSize: 8, fill: '#cbd5e1' }}
               axisLine={false}
               tickLine={false}
-              width={25}
+              width={44}
             />
             {/* Right Axis: Revenue Contribution Share */}
             <YAxis
@@ -211,7 +213,7 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
               tick={{ fontSize: 8, fill: '#3b82f6' }}
               axisLine={false}
               tickLine={false}
-              width={25}
+              width={44}
             />
             <Tooltip
               content={<WhaleTooltip />}
@@ -262,11 +264,11 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Award className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -285,7 +287,7 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
                 {/* 1. Lifespan Tiers Summary Cards */}
                 {tiers && (
@@ -293,7 +295,7 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                       {L.activeTiers}
                     </h3>
-                    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                       {/* New */}
                       <div className="rounded-lg border border-gray-100 p-4 dark:border-white/5 bg-gray-50/20 dark:bg-slate-900/10">
                         <span className="text-[10px] font-bold uppercase text-blue-500 tracking-wider">{L.tierNew}</span>
@@ -334,7 +336,7 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
                 )}
 
                 {/* Info banner on Whale concentration & One-Timer rate */}
-                <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-950/20 dark:bg-blue-950/5 text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center justify-between gap-4">
+                <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-950/20 dark:bg-blue-950/5 text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-5 w-5 text-blue-500 shrink-0" />
                     <div>
@@ -354,24 +356,24 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
                     {L.topSpendersTable}
                   </h3>
                   
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="sticky top-0 bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                         <tr>
-                          <th className="px-3 py-2 text-start font-bold">#</th>
-                          <th className="px-3 py-2 text-start font-bold">{L.colCustomer}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colLtv}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colOrders}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colAOV}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colLifespan}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colRecency}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">#</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.colCustomer}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colLtv}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colOrders}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colAOV}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colLifespan}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colRecency}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5 font-medium">
-                        {topSpenders.map((c, index) => (
+                        {topSpenders.slice(0, 5).map((c, index) => (
                           <tr key={c.customer_id} className="hover:bg-blue-50/10 dark:hover:bg-white/5">
-                            <td className="px-3 py-2.5 text-slate-400 tabular-nums">{index + 1}</td>
-                            <td className="px-3 py-2.5">
+                            <td className="px-2.5 py-1.5 text-slate-400 tabular-nums">{index + 1}</td>
+                            <td className="px-2.5 py-1.5">
                               <div className="font-bold text-gray-900 dark:text-white">
                                 {c.name && c.name !== c.customer_id ? c.name : c.customer_id}
                               </div>
@@ -379,19 +381,19 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
                                 <div className="text-[10px] text-slate-400 font-mono mt-0.5">{c.customer_id}</div>
                               )}
                             </td>
-                            <td className="px-3 py-2.5 text-end font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
                               {formatMoney(c.lifetime_value)}
                             </td>
-                            <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                               {c.order_count}
                             </td>
-                            <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                               {formatMoney(c.aov)}
                             </td>
-                            <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                               {c.days_active || c.lifespan_days ? `${c.days_active || c.lifespan_days} ${L.daysLabel}` : '1 ' + L.daysLabel}
                             </td>
-                            <td className="px-3 py-2.5 text-end tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums">
                               {c.recency_days !== undefined ? (
                                 <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
                                   c.recency_days <= 90 
@@ -405,6 +407,7 @@ function WhaleTooltip({ active, payload }: { active?: boolean; payload?: any[] }
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={topSpenders.length} limit={5} />
                     </table>
                   </div>
                 </div>

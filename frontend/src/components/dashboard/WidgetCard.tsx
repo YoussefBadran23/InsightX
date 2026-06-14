@@ -1,48 +1,26 @@
 'use client';
 // ─────────────────────────────────────────────────────────────────────────────
-// WidgetCard — the card chrome around a widget body. Matches the per-analysis
-// skeleton: [Name] ⋮  /  Question  /  Chart  /  AI Insights (3 bullets).
+// WidgetCard — the card chrome around a widget body:
+//   [icon · Name · Question] ⋮  /  Chart  /  drill trigger.
 //
-//   • Header ⋮ menu → "Export CSV" of this analysis's results (wired per widget).
-//   • AI Insights: three chart-specific bullets, generated from the CSV by Gemini
-//     (scripts/build_insights.py → insights_by_widget.json), typed win |
-//     opportunity | watch, bilingual (EN/AR), with key figures emphasised.
-// The ⋮ menu and AI-Insights block only appear for widgets wired today (A01);
-// every other card is unchanged until rollout. The module key (A01…) is dev-only
-// metadata and is intentionally NOT shown on the card. Edit mode keeps the
-// in-place resize / move / remove controls.
+//   • Header ⋮ menu → "Export Excel" of this analysis's results (wired per widget).
+//   • AI Insights are NOT rendered on the card — every widget shows its 3 Gemini
+//     bullets inside its own drill-down drawer (see DrawerInsights). Keeping them
+//     drawer-only avoids the duplicate "outside + inside" rendering.
+// The module key (A01…) is dev-only metadata and is intentionally NOT shown on
+// the card. Edit mode keeps the in-place resize / move / remove controls.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useEffect, useRef, useState } from 'react';
 import {
   GripVertical, Maximize2, ChevronUp, ChevronDown, X, MoreVertical, Download,
-  Sparkles, TrendingUp, Lightbulb, AlertTriangle, type LucideIcon,
 } from 'lucide-react';
 import { useUiStore } from '@/stores/uiStore';
 import { t } from '@/lib/i18n';
-import { loc, type Localized, type WidgetDef, type WidgetSpan } from '@/lib/widgets/catalog';
+import { loc, type WidgetDef, type WidgetSpan } from '@/lib/widgets/catalog';
 import { useDashboardStore } from '@/stores/dashboardStore';
 import { WidgetRenderer, isWidgetReal } from './WidgetRenderer';
 import { useAnalyticsStore } from '@/stores/useAnalyticsStore';
-import { buildWidgetCsv, downloadCsv } from '@/lib/widgets/exportCsv';
-
-interface Bullet { type: string; en: string; ar: string }
-
-// Visual treatment per insight type — a quick read for an SMB owner:
-// what's working (keep doing), an opportunity (act on), a watch (monitor).
-const INSIGHT_STYLE: Record<string, { icon: LucideIcon; accent: string; text: string; label: Localized }> = {
-  win:         { icon: TrendingUp,    accent: 'border-emerald-400 bg-emerald-50 dark:bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', label: { en: "What's working", ar: 'ما الذي ينجح' } },
-  opportunity: { icon: Lightbulb,     accent: 'border-primary bg-primary/5',                              text: 'text-primary',                          label: { en: 'Opportunity',    ar: 'فرصة' } },
-  watch:       { icon: AlertTriangle, accent: 'border-amber-400 bg-amber-50 dark:bg-amber-500/10',        text: 'text-amber-600 dark:text-amber-400',    label: { en: 'Watch',          ar: 'للمتابعة' } },
-};
-
-// Bold the figures that matter (money, percentages) so the takeaway pops.
-const NUM = /(\$\s?\d[\d,]*(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?%)/g;
-const isNum = (s: string) => /^(\$\s?\d[\d,]*(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?%)$/.test(s);
-function emphasise(text: string) {
-  return text.split(NUM).map((part, i) => (isNum(part)
-    ? <strong key={i} className="font-semibold text-gray-900 dark:text-white">{part}</strong>
-    : <span key={i}>{part}</span>));
-}
+import { buildWidgetCsv, downloadWidgetXlsx } from '@/lib/widgets/exportCsv';
 
 interface WidgetCardProps {
   widget: WidgetDef;
@@ -101,9 +79,6 @@ export function WidgetCard({
   const real = isWidgetReal(widget.id);
 
   const realData = useAnalyticsStore((s) => s.modules[widget.moduleKey]);
-  // A01, A02, A03 and A04 handle their own AI insights inside their respective drilldowns — suppress
-  // the generic card-level bullet block for them.
-  const bullets = ['a01', 'a02', 'a03', 'a04', 'a05'].includes(widget.id) ? null : (realData?.insights ?? null);
   const exportable = buildWidgetCsv(widget.id, realData);
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -117,8 +92,7 @@ export function WidgetCard({
     return () => document.removeEventListener('mousedown', onDocClick);
   }, [menuOpen]);
 
-  const aiLabel = language === 'ar' ? 'رؤى الذكاء الاصطناعي' : 'AI Insights';
-  const exportLabel = language === 'ar' ? 'تصدير CSV' : 'Export CSV';
+  const exportLabel = language === 'ar' ? 'تصدير Excel' : 'Export Excel';
 
   return (
     <article
@@ -192,7 +166,11 @@ export function WidgetCard({
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={() => { downloadCsv(exportable.filename, exportable.csv); setMenuOpen(false); }}
+                  onClick={async () => {
+                    setMenuOpen(false);
+                    // Download the full, multi-sheet .xlsx workbook (backend-generated).
+                    await downloadWidgetXlsx(widget.id);
+                  }}
                   className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-gray-50 hover:text-gray-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                 >
                   <Download className="h-4 w-4" /> {exportLabel}
@@ -204,7 +182,7 @@ export function WidgetCard({
       </div>
 
       {/* ── Chart body ── */}
-      <div className={`relative mt-4 ${bullets ? 'h-[200px]' : 'min-h-[150px] flex-1'} ${editing ? 'pointer-events-none select-none opacity-90' : ''}`}>
+      <div className={`relative mt-4 min-h-[180px] flex-1 ${editing ? 'pointer-events-none select-none opacity-90' : ''}`}>
         <WidgetRenderer widget={widget} />
 
         {!real && (
@@ -217,33 +195,6 @@ export function WidgetCard({
         )}
       </div>
 
-      {/* ── AI Insights — 3 chart-specific bullets (Gemini, from the CSV) ── */}
-      {bullets && (
-        <div className="mt-4 border-t border-gray-100 pt-3 dark:border-white/5">
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
-            <Sparkles className="h-3.5 w-3.5 text-primary" /> {aiLabel}
-          </div>
-          <ul className="flex flex-col gap-2">
-            {bullets.map((b: Bullet, i: number) => {
-              const s = INSIGHT_STYLE[b.type] ?? INSIGHT_STYLE.win;
-              const Ic = s.icon;
-              return (
-                <li key={i} className={`flex gap-2.5 rounded-lg border-s-2 px-3 py-2 ${s.accent}`}>
-                  <Ic className={`mt-0.5 h-4 w-4 shrink-0 ${s.text}`} />
-                  <div className="min-w-0">
-                    <span className={`block text-[10px] font-semibold uppercase tracking-wide ${s.text}`}>
-                      {loc(s.label, language)}
-                    </span>
-                    <p className="mt-0.5 text-sm leading-snug text-slate-600 dark:text-slate-300">
-                      {emphasise(language === 'ar' ? b.ar : b.en)}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
     </article>
   );
 }

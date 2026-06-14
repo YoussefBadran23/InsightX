@@ -61,28 +61,15 @@ export default function ProductsPage() {
 
   const handleExport = async () => {
     try {
-      let allProducts: Product[] = [];
-      let currentPage = 1;
-      let totalPages = 1;
-
-      // Fetch ALL products page by page since backend limits page_size to 100
-      do {
-        const res = await productsApi.list({
-          page: currentPage,
-          page_size: 100,
-          search: search || undefined,
-          abc_tier: abcFilter,
-          sort_by: 'total_revenue',
-          sort_dir: 'desc',
-        });
-        
-        const env = res.data as { total: number; pages: number; items: Product[] };
-        if (env.items) {
-          allProducts = [...allProducts, ...env.items];
-        }
-        totalPages = env.pages || 1;
-        currentPage++;
-      } while (currentPage <= totalPages);
+      // Fetch ALL products using the unpaginated /all endpoint
+      const res = await productsApi.all({
+        search: search || undefined,
+        abc_tier: abcFilter,
+        sort_by: 'total_revenue',
+        sort_dir: 'desc',
+      });
+      
+      let allProducts: Product[] = res.data;
 
       if (!allProducts.length) return;
 
@@ -109,7 +96,7 @@ export default function ProductsPage() {
         ].join(','))
       ].join('\n');
 
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       const url = URL.createObjectURL(blob);
       link.setAttribute('href', url);

@@ -133,6 +133,25 @@ export const analyticsApi = {
 
   summary: (jobId?: string) =>
     api.get('/analytics/summary', { params: jobId ? { job_id: jobId } : {} }),
+
+  /** Full (uncapped) result arrays for a module — backend /analytics/{type}/export. */
+  fullExport: (type: string, jobId?: string) =>
+    api.get(`/analytics/${type}/export`, { params: jobId ? { job_id: jobId } : {} }),
+
+  /** Download a module's full results as a formatted multi-sheet .xlsx blob. */
+  xlsxExport: (type: string, jobId?: string) =>
+    api.get(`/analytics/${type}/export.xlsx`, {
+      params: jobId ? { job_id: jobId } : {},
+      responseType: 'blob',
+    }),
+
+  /** Stream the complete processed dataset (every row) as a CSV blob. */
+  datasetExport: (jobId: string) =>
+    api.get(`/jobs/${jobId}/export/dataset`, { responseType: 'blob' }),
+
+  /** Download the complete processed dataset as a formatted .xlsx blob. */
+  datasetXlsxExport: (jobId: string) =>
+    api.get(`/jobs/${jobId}/export/dataset.xlsx`, { responseType: 'blob' }),
 };
 
 export const kpiApi = {
@@ -154,6 +173,15 @@ export const customersApi = {
   summary: () => api.get('/customers/summary'),
 
   get: (customerId: string) => api.get(`/customers/${customerId}`),
+
+  /** Download the filtered customer list as a formatted .xlsx blob. */
+  exportXlsx: (params: {
+    search?: string;
+    segment?: string;
+    region?: string;
+    sort_by?: string;
+    sort_dir?: string;
+  }) => api.get('/customers/export.xlsx', { params, responseType: 'blob' }),
 };
 
 export const productsApi = {
@@ -167,6 +195,15 @@ export const productsApi = {
     sort_by?: string;
     sort_dir?: string;
   }) => api.get('/products', { params }),
+
+  all: (params: {
+    search?: string;
+    category?: string;
+    abc_tier?: string;
+    low_stock_only?: boolean;
+    sort_by?: string;
+    sort_dir?: string;
+  }) => api.get('/products/all', { params }),
 
   summary: () => api.get('/products/summary'),
 

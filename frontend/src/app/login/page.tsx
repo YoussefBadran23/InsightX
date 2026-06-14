@@ -72,6 +72,7 @@ export default function LoginPage() {
             <label className="flex flex-col gap-2">
               <span className="text-gray-900 dark:text-slate-200 text-sm font-medium leading-normal">{t('emailAddress', language)}</span>
               <input 
+                name="email"
                 type="email"
                 required
                 value={email}
@@ -92,6 +93,7 @@ export default function LoginPage() {
               </div>
               <div className="relative w-full">
                 <input 
+                  name="password"
                   type={showPassword ? "text" : "password"}
                   required
                   value={password}

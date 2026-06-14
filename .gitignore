@@ -82,5 +82,13 @@ frontend/.env.local
 graphify-out/
 analytics_docstrings.json
 datasets/
+dataset/
+demo/
 worker/out/
+
+# === Test / E2E artifacts (local only) ===
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
 

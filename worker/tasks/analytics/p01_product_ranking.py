@@ -81,6 +81,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             rec["units"] = int(r["units"])
         return rec
 
+    export_products = [_to_rec(r) for r in prod.to_dict("records")]
     top    = [_to_rec(r) for r in prod.head(TOP_N).to_dict("records")]
     bottom = [_to_rec(r) for r in prod[prod["revenue"] > 0].nsmallest(BOTTOM_N, "revenue").to_dict("records")]
 
@@ -92,6 +93,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         },
         "top_products":    top,
         "bottom_products": bottom,
+        # Uncapped: the full ranked catalog.
+        "export": {"products": export_products},
         "warning": None,
     }
 

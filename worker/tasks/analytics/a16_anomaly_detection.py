@@ -219,8 +219,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         })
 
     # ── Top-N anomaly records ───────────────────────────────────────────────
-    anomalies_out: list[dict[str, Any]] = []
-    for r in anomalies_df.head(TOP_N_ANOMALIES).to_dict("records"):
+    def _anomaly_row(r: dict) -> dict[str, Any]:
         exp = float(r["expected"])
         if exp == 0:
             dev = 100.0 if r["revenue"] > 0 else 0.0
@@ -231,7 +230,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             flagged_by.append("zscore")
         if r["_iqr_outlier"]:
             flagged_by.append("iqr")
-        anomalies_out.append({
+        return {
             "date": r["date"].strftime("%Y-%m-%d"),
             "revenue": round(float(r["revenue"]), 2),
             "orders": int(r["orders"]),
@@ -240,7 +239,11 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "z_score": round(float(r["z_score"]), 3),
             "type": str(r["_type"]),
             "flagged_by": flagged_by,
-        })
+        }
+
+    anomalies_out = [_anomaly_row(r) for r in anomalies_df.head(TOP_N_ANOMALIES).to_dict("records")]
+    # Uncapped: every flagged anomaly day.
+    all_anomalies_out = [_anomaly_row(r) for r in anomalies_df.to_dict("records")]
 
     # ── Monthly anomaly counts ──────────────────────────────────────────────
     daily["_period"] = daily["date"].dt.to_period("M").astype(str)
@@ -279,6 +282,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         },
         "daily": daily_records,
         "anomalies": anomalies_out,
+        "export": {"anomalies": all_anomalies_out},
         "monthly_summary": [
             {"month": r["period"], "spikes": r["n_high"], "dips": r["n_low"]}
             for r in monthly_records

@@ -245,5 +245,22 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "all_tiers": all_tiers,
         "pareto_curve": pareto_curve,
         "by_category": by_category,
+        # Uncapped: every product with rank/tier/cumulative pct.
+        "export": {
+            "products": [
+                {
+                    "product_id": str(r["product_id"]),
+                    "name": name_map.get(str(r["product_id"])),
+                    "category": cat_map.get(str(r["product_id"])),
+                    "revenue": round(float(r["revenue"]), 2),
+                    "orders": int(r["orders"]),
+                    "quantity": int(r["quantity"]) if pd.notna(r["quantity"]) else 0,
+                    "rank": int(r["rank"]),
+                    "cumulative_pct": float(r["cumulative_pct"]),
+                    "tier": str(r["tier"]),
+                }
+                for r in prod.to_dict("records")
+            ],
+        },
         "warning": None,
     }

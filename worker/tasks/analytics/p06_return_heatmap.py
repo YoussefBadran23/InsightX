@@ -57,15 +57,19 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     prod["return_rate_pct"] = (prod["returns"] / prod["orders"] * 100).round(2)
     prod_hot = prod[prod["orders"] >= 5].nlargest(25, "return_rate_pct")
 
-    hot_products = [
-        {
+    def _p06_row(r: dict) -> dict:
+        return {
             "product_id":      str(r["product_id"]),
             "name":            name_map.get(str(r["product_id"])),
             "orders":          int(r["orders"]),
             "returns":         int(r["returns"]),
             "return_rate_pct": float(r["return_rate_pct"]),
         }
-        for r in prod_hot.to_dict("records")
+
+    hot_products = [_p06_row(r) for r in prod_hot.to_dict("records")]
+    export_products = [
+        _p06_row(r)
+        for r in prod.sort_values("return_rate_pct", ascending=False).to_dict("records")
     ]
 
     # ── Heatmap matrix (only if both category + order_date are present) ────
@@ -104,6 +108,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "has_heatmap":            heatmap is not None,
         },
         "hot_products": hot_products,
+        "export": {"products": export_products},
         "heatmap":      heatmap,
         "warning": None if heatmap is not None else
                    "no heatmap — needs category + order_date columns",

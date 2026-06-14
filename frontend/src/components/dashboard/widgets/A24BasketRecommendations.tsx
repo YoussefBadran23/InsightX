@@ -21,6 +21,8 @@ import { useUiStore } from '@/stores/uiStore';
 import { num, pct, asNum } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 interface TopRule {
@@ -70,13 +72,16 @@ function normalize(raw: any): A24VM | null {
   if (!best) return null;
 
   // One chart row per anchor: its strongest recommendation.
+  // ruleName joins TWO product names — far wider than the Y axis can be, so
+  // it must be ellipsized for the ticks; the tooltip shows the full pair.
+  const truncRule = (s: string, max = 18) => (s.length > max ? s.slice(0, max - 1) + '…' : s);
   const topRules: TopRule[] = recos
     .filter((a) => (a.recommendations ?? []).length > 0)
     .slice(0, 6)
     .map((a) => {
       const r = a.recommendations[0];
       return {
-        ruleName: `${anchorLabel(a)} → ${recLabel(r)}`,
+        ruleName: truncRule(`${anchorLabel(a)} → ${recLabel(r)}`),
         antecedent: anchorLabel(a),
         consequent: recLabel(r),
         probability_pct: Math.round((asNum(r.confidence) ?? 0) * 1000) / 10,
@@ -194,7 +199,7 @@ export function A24BasketRecommendations() {
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 10, fontWeight: 'bold', fill: '#94a3b8' }}
-              width={140}
+              width={yAxisWidth((vm.topRules ?? []).map((r: any) => r?.ruleName))}
             />
             <Tooltip
               cursor={{ fill: 'currentColor', opacity: 0.04 }}
@@ -260,11 +265,11 @@ export function A24BasketRecommendations() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
 
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Network className="h-5 w-5 text-purple-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -283,10 +288,10 @@ export function A24BasketRecommendations() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* Metrics Summary Row inside Drawer */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 dark:border-white/5 dark:bg-white/5">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{L.highestMatch}</p>
                     <p className="text-sm font-black text-gray-900 dark:text-white break-words">{vm.highestMatchRule}</p>
@@ -310,42 +315,43 @@ export function A24BasketRecommendations() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.matrixTable}
                   </h3>
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                         <tr>
-                          <th className="px-4 py-3 text-start font-bold">{L.triggerProduct}</th>
-                          <th className="px-4 py-3 text-start font-bold">{L.recommendedProduct}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.confidence}</th>
-                          <th className="px-4 py-3 text-end font-bold">{L.lift}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.triggerProduct}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.recommendedProduct}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.confidence}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.lift}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5 bg-white dark:bg-transparent">
-                        {vm.ledger.map((item, i) => (
+                        {topSlice(vm.ledger).map((item, i) => (
                           <tr key={i} className="hover:bg-purple-50/30 dark:hover:bg-white/5 font-medium transition-colors">
-                            <td className="px-4 py-3 text-gray-950 dark:text-white">
+                            <td className="px-2.5 py-1.5 text-gray-950 dark:text-white">
                               <div className="flex flex-col">
                                 <span className="font-bold">{item.trigger_name}</span>
                                 <span className="text-[10px] text-slate-400">{item.trigger_sku}</span>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-gray-950 dark:text-white">
+                            <td className="px-2.5 py-1.5 text-gray-950 dark:text-white">
                               <div className="flex flex-col">
                                 <span className="font-semibold">{item.recommend_name}</span>
                                 <span className="text-[10px] text-slate-400">{item.recommend_sku}</span>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-end">
+                            <td className="px-2.5 py-1.5 text-end">
                               <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
                                 {item.confidence !== null ? `${(item.confidence * 100).toFixed(0)}%` : '—'}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-end font-bold text-blue-600 dark:text-blue-400 tabular-nums">
+                            <td className="px-2.5 py-1.5 text-end font-bold text-blue-600 dark:text-blue-400 tabular-nums">
                               {item.lift !== null ? `${item.lift.toFixed(1)}x` : '—'}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={vm.ledger.length} />
                     </table>
                   </div>
                 </div>

@@ -136,6 +136,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "orders_with_disc": int((df["discount_amount"] > 0).sum()),
         }
 
+    export_df = df.copy()
+    if has_col(export_df, "order_date"):
+        export_df["order_date"] = export_df["order_date"].dt.strftime("%Y-%m-%d %H:%M:%S")
+
     return {
         "summary": {
             "total": round(total, 2),
@@ -162,4 +166,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "top_days":    [{"date": str(r["date"]), "revenue": round(r["revenue"], 2)}
                         for r in daily.nlargest(10, "revenue").to_dict("records")],
         "discount_summary": discount_summary,
+        "export": {
+            "full_dataset": export_df.to_dict("records")
+        }
     }

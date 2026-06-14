@@ -60,7 +60,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    # Run migrations BEFORE serving so the API never answers requests against a
+    # schema-less DB during the startup window. alembic is idempotent.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4"
 
   # ─────────────────────────────────────────────
   # 4. Celery Worker
@@ -79,6 +81,9 @@ services:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       PYTHONUNBUFFERED: "1"
+      # Required — without it stage4 marks all 39 analytics modules "skipped"
+      # (placeholder mode). Set inline so a fresh .env copy can't omit it.
+      RUN_ANALYTICS_MODULES: "1"
     volumes:
       - ./backend/app:/app/app          # worker imports from app.models
       - uploads_data:/app/uploads       # shared with backend for CSV processing
@@ -88,6 +93,35 @@ services:
       redis:
         condition: service_healthy
     command: celery -A celery_app worker --loglevel=info --concurrency=4 -Q celery,analytics,ml
+
+  # ─────────────────────────────────────────────
+  # 4b. Celery Insights Worker — drains only the 'insights' queue (threads
+  #     pool, I/O-bound Gemini calls) so LLM latency never blocks the analytics
+  #     modules or stage6 finalize on the main worker.
+  # ─────────────────────────────────────────────
+  worker_insights:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: insightx_worker_insights
+    restart: always
+    env_file:
+      - ./worker/.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-insightx_user}:${POSTGRES_PASSWORD:-insightx_pass}@db:5432/${POSTGRES_DB:-insightx_db}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./backend/app:/app/app
+      - uploads_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A celery_app worker --loglevel=info --pool=threads --concurrency=4 -Q insights
 
   # ─────────────────────────────────────────────
   # 5. Next.js Frontend (production build)

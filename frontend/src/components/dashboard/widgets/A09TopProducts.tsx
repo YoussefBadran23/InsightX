@@ -24,6 +24,8 @@ import { Package, X, ArrowUpRight, TrendingUp, DollarSign, Percent, BarChart3, H
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 export function A09TopProducts() {
   const storeData = useAnalyticsStore((s) => s.modules['a09']) || {};
@@ -261,7 +263,7 @@ function ProductTooltip({
               axisLine={false}
               tick={{ fontSize: 9, fontWeight: 'semibold', fill: '#94a3b8' }}
               tickFormatter={(v) => (v && v.length > 25 ? `${v.slice(0, 23)}...` : v)}
-              width={130}
+              width={yAxisWidth((activeConfig.data ?? []).map((r: any) => r?.name))}
             />
             <Tooltip
               content={<ProductTooltip currency={currency} metric={activeTab} />}
@@ -302,11 +304,11 @@ function ProductTooltip({
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Package className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -325,10 +327,10 @@ function ProductTooltip({
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
                 {/* Table Type Tabs */}
-                <div className="flex border-b border-gray-100 dark:border-white/5 mb-4 gap-4">
+                <div className="flex border-b border-gray-100 dark:border-white/5 mb-4 gap-3">
                   <button
                     onClick={() => setDrawerTab('top')}
                     className={`flex items-center gap-1.5 pb-2.5 text-sm font-bold border-b-2 transition-all ${
@@ -355,59 +357,60 @@ function ProductTooltip({
 
                 {/* Main Table view */}
                 {drawerTab === 'top' ? (
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                         <tr>
-                          <th className="px-3 py-2 text-start font-bold">{L.colRank}</th>
-                          <th className="px-3 py-2 text-start font-bold">{L.colProduct}</th>
-                          <th className="px-3 py-2 text-start font-bold">{L.colCategory}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colRevenue}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colOrders}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colCustomers}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colAOV}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colMargin}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colDaysActive}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.colVelocity}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.colRank}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.colProduct}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.colCategory}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colRevenue}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colOrders}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colCustomers}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colAOV}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colMargin}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colDaysActive}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.colVelocity}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5 font-medium">
-                        {topByRevenue.map((p, index) => {
+                        {topSlice(topByRevenue).map((p, index) => {
                           const velocity = p.quantity && p.days_active && p.days_active > 0
                             ? (p.quantity / p.days_active).toFixed(2)
                             : 'N/A';
 
                           return (
                             <tr key={p.product_id} className="hover:bg-blue-50/10 dark:hover:bg-white/5">
-                              <td className="px-3 py-2.5 text-slate-400 tabular-nums">{index + 1}</td>
-                              <td className="px-3 py-2.5 text-gray-900 dark:text-white font-semibold">
+                              <td className="px-2.5 py-1.5 text-slate-400 tabular-nums">{index + 1}</td>
+                              <td className="px-2.5 py-1.5 text-gray-900 dark:text-white font-semibold">
                                 <div className="truncate max-w-[200px]" title={p.name}>{p.name}</div>
                                 <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">{p.product_id}</div>
                               </td>
-                              <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">{p.category}</td>
-                              <td className="px-3 py-2.5 text-end font-semibold text-gray-900 dark:text-white tabular-nums">
+                              <td className="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">{p.category}</td>
+                              <td className="px-2.5 py-1.5 text-end font-semibold text-gray-900 dark:text-white tabular-nums">
                                 {formatMoney(p.revenue)}
                               </td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.orders.toLocaleString()}</td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.unique_customers.toLocaleString()}</td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{formatMoney(p.aov)}</td>
-                              <td className="px-3 py-2.5 text-end font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.orders.toLocaleString()}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.unique_customers.toLocaleString()}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{formatMoney(p.aov)}</td>
+                              <td className="px-2.5 py-1.5 text-end font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
                                 {p.margin_pct ? `${p.margin_pct}%` : 'N/A'}
                               </td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                 {p.days_active ? `${p.days_active} ${L.daysLabel}` : 'N/A'}
                               </td>
-                              <td className="px-3 py-2.5 text-end font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
+                              <td className="px-2.5 py-1.5 text-end font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
                                 {velocity !== 'N/A' ? `${velocity} ${L.unitDay}` : 'N/A'}
                               </td>
                             </tr>
                           );
                         })}
                       </tbody>
+                      <TopNote total={topByRevenue.length} />
                     </table>
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-3">
                     {/* Intro warnings */}
                     <div className="rounded-lg border border-red-100 bg-red-50/50 p-4 dark:border-red-950/20 dark:bg-red-950/5 text-xs text-red-700 dark:text-red-400">
                       <h4 className="font-bold flex items-center gap-1.5 mb-1 text-sm">
@@ -418,49 +421,50 @@ function ProductTooltip({
                     </div>
 
                     {/* Roster candidate table */}
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                           <tr>
-                            <th className="px-3 py-2 text-start font-bold">{L.colRank}</th>
-                            <th className="px-3 py-2 text-start font-bold">{L.colProduct}</th>
-                            <th className="px-3 py-2 text-start font-bold">{L.colCategory}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.colRevenue}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.colOrders}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.colMargin}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.colDaysActive}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.colVelocity}</th>
+                            <th className="px-2.5 py-1.5 text-start font-bold">{L.colRank}</th>
+                            <th className="px-2.5 py-1.5 text-start font-bold">{L.colProduct}</th>
+                            <th className="px-2.5 py-1.5 text-start font-bold">{L.colCategory}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.colRevenue}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.colOrders}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.colMargin}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.colDaysActive}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.colVelocity}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5 font-medium">
-                          {bottomByRevenue.map((p, index) => {
+                          {topSlice(bottomByRevenue).map((p, index) => {
                             const velocity = p.quantity && p.days_active && p.days_active > 0
                               ? (p.quantity / p.days_active).toFixed(4)
                               : 'N/A';
 
                             return (
                               <tr key={p.product_id} className="hover:bg-red-50/10 dark:hover:bg-red-500/5">
-                                <td className="px-3 py-2.5 text-slate-400 tabular-nums">{index + 1}</td>
-                                <td className="px-3 py-2.5 text-gray-900 dark:text-white font-semibold">
+                                <td className="px-2.5 py-1.5 text-slate-400 tabular-nums">{index + 1}</td>
+                                <td className="px-2.5 py-1.5 text-gray-900 dark:text-white font-semibold">
                                   <div className="truncate max-w-[200px]" title={p.name}>{p.name}</div>
                                   <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">{p.product_id}</div>
                                 </td>
-                                <td className="px-3 py-2.5 text-slate-600 dark:text-slate-300">{p.category}</td>
-                                <td className="px-3 py-2.5 text-end font-bold text-red-600 dark:text-red-400 tabular-nums">
+                                <td className="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">{p.category}</td>
+                                <td className="px-2.5 py-1.5 text-end font-bold text-red-600 dark:text-red-400 tabular-nums">
                                   {formatMoney(p.revenue)}
                                 </td>
-                                <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.orders.toLocaleString()}</td>
-                                <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.margin_pct ? `${p.margin_pct}%` : 'N/A'}</td>
-                                <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                                <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.orders.toLocaleString()}</td>
+                                <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{p.margin_pct ? `${p.margin_pct}%` : 'N/A'}</td>
+                                <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                   {p.days_active ? `${p.days_active} ${L.daysLabel}` : 'N/A'}
                                 </td>
-                                <td className="px-3 py-2.5 text-end font-semibold text-slate-500 tabular-nums">
+                                <td className="px-2.5 py-1.5 text-end font-semibold text-slate-500 tabular-nums">
                                   {velocity !== 'N/A' ? `${velocity} ${L.unitDay}` : 'N/A'}
                                 </td>
                               </tr>
                             );
                           })}
                         </tbody>
+                      <TopNote total={bottomByRevenue.length} />
                       </table>
                     </div>
                   </div>

@@ -22,6 +22,8 @@ import { useUiStore } from '@/stores/uiStore';
 import { money, num, pct, asNum } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 interface DistributionItem {
@@ -171,7 +173,7 @@ export function C06ActivityTimeline() {
       {/* ── Orders-per-Customer Distribution ── */}
       <div className="relative min-h-[160px] flex-1 w-full my-1 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-slate-800/10 p-2">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={vm.distribution} margin={{ top: 10, right: 10, bottom: 0, left: -20 }}>
+          <BarChart data={vm.distribution} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#94a3b8" strokeOpacity={0.15} />
             <XAxis
               dataKey="bucket"
@@ -179,6 +181,9 @@ export function C06ActivityTimeline() {
               axisLine={false}
               tickLine={false}
               interval={0}
+              angle={-45}
+              textAnchor="end"
+              height={42}
             />
             <YAxis
               tick={{ fontSize: 10, fill: '#94a3b8' }}
@@ -230,10 +235,10 @@ export function C06ActivityTimeline() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-3xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -252,14 +257,14 @@ export function C06ActivityTimeline() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* Inter-purchase stats */}
                 <div className="flex flex-col gap-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.statsTitle}
                   </h3>
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-3 gap-3">
                     {[
                       { label: L.meanDays, value: vm.meanDays },
                       { label: L.medianDays, value: vm.medianDays },
@@ -280,21 +285,21 @@ export function C06ActivityTimeline() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.timelineTable}
                   </h3>
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                         <tr>
-                          <th className="px-4 py-3 text-start">{L.customer}</th>
-                          <th className="px-4 py-3 text-end">{L.orders}</th>
-                          <th className="px-4 py-3 text-end">{L.totalSpend}</th>
-                          <th className="px-4 py-3 text-end">{L.firstOrder}</th>
-                          <th className="px-4 py-3 text-end">{L.lastOrder}</th>
+                          <th className="px-2.5 py-1.5 text-start">{L.customer}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.orders}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.totalSpend}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.firstOrder}</th>
+                          <th className="px-2.5 py-1.5 text-end">{L.lastOrder}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                        {vm.timelines.map((row) => (
+                        {topSlice(vm.timelines).map((row) => (
                           <tr key={row.customer_id} className="hover:bg-blue-50/10 dark:hover:bg-white/5 font-medium transition-colors">
-                            <td className="px-4 py-3 flex items-center gap-2">
+                            <td className="px-2.5 py-1.5 flex items-center gap-2">
                               <Calendar className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                               <span>
                                 <span className="block text-gray-900 dark:text-white font-bold">{row.name}</span>
@@ -303,21 +308,22 @@ export function C06ActivityTimeline() {
                                 )}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-900 dark:text-slate-200 font-semibold">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-900 dark:text-slate-200 font-semibold">
                               {num(row.n_orders)}
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-blue-600 dark:text-blue-400 font-bold">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-blue-600 dark:text-blue-400 font-bold">
                               {money(row.total_spend)}
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-300">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-300">
                               {row.first_date ?? '—'}
                             </td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-300">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-300">
                               {row.last_date ?? '—'}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={vm.timelines.length} />
                     </table>
                   </div>
                 </div>

@@ -197,6 +197,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
 
     # ── Per-category drilldown ──────────────────────────────────────────────
     by_category = None
+    export_categories: list = []
+    export_products: list = []
     if has_col(df, "category"):
         sub = df.dropna(subset=["category"]).copy()
         if not sub.empty:
@@ -210,6 +212,16 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             )
             cat_agg["discount_pct"] = (cat_agg["discount"] / cat_agg["gross"] * 100).round(2)
             cat_agg = cat_agg.sort_values("discount", ascending=False)
+            export_categories = [
+                {
+                    "category": str(r["category"]),
+                    "orders": int(r["orders"]),
+                    "gross": round(float(r["gross"]), 2),
+                    "discount": round(float(r["discount"]), 2),
+                    "discount_pct": float(r["discount_pct"]) if pd.notna(r["discount_pct"]) else 0.0,
+                }
+                for r in cat_agg.to_dict("records")
+            ]
             by_category = [
                 {
                     "category": str(r["category"]),
@@ -243,7 +255,20 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
                    .reset_index()
             )
             prod_agg["avg_disc_pct"] = (prod_agg["discount"] / prod_agg["gross"] * 100).round(2)
-            prod_agg = prod_agg.sort_values("discount", ascending=False).head(15)
+            prod_agg = prod_agg.sort_values("discount", ascending=False)
+
+            def _disc_row(r: dict) -> dict:
+                return {
+                    "product_id": str(r["product_id"]),
+                    "name": name_map.get(str(r["product_id"])),
+                    "orders": int(r["orders"]),
+                    "gross": round(float(r["gross"]), 2),
+                    "discount": round(float(r["discount"]), 2),
+                    "avg_discount_pct": float(r["avg_disc_pct"]) if pd.notna(r["avg_disc_pct"]) else 0.0,
+                }
+
+            export_products = [_disc_row(r) for r in prod_agg.to_dict("records")]
+            prod_agg = prod_agg.head(15)
             top_discounted_products = [
                 {
                     "product_id": str(r["product_id"]),
@@ -287,6 +312,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "comparison": comparison,
         "distribution": distribution,
         "by_category": by_category,
+        "export": {
+            "categories": export_categories,
+            "products": export_products,
+        },
         "top_discounted_products": top_discounted_products,
         "monthly_trend": monthly_trend,
         "warning": None,

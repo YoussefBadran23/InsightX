@@ -83,6 +83,23 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "weekly":        points,
         })
 
+    # Uncapped: every product's totals (the charted weekly series stays top-N —
+    # full per-week detail for all products belongs to the dataset export).
+    all_products = (
+        df.groupby("product_id")
+          .agg(revenue=(amount_col, "sum"), orders=(amount_col, "count"))
+          .reset_index().sort_values("revenue", ascending=False)
+    )
+    export_products = [
+        {
+            "product_id": str(r["product_id"]),
+            "name": name_map.get(str(r["product_id"])),
+            "revenue": round(float(r["revenue"]), 2),
+            "orders": int(r["orders"]),
+        }
+        for r in all_products.to_dict("records")
+    ]
+
     return {
         "summary": {
             "n_products_charted": len(series),
@@ -90,6 +107,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "weeks_max":          MAX_WEEKS,
         },
         "series": series,
+        "export": {"products": export_products},
         "warning": None,
     }
 

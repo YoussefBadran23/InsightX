@@ -164,6 +164,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
 
     # ── City (top 20) ───────────────────────────────────────────────────────
     by_city: list[dict[str, Any]] = []
+    by_city_full: list[dict[str, Any]] = []
     n_cities = 0
     if has_col(df, "customer_city"):
         sub = df.dropna(subset=["customer_city"]).copy()
@@ -231,5 +232,9 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_city": by_city,
         "region_trend": region_trend,
         "geo_points": geo_points,
+        # Uncapped: every city (display keeps top 20).
+        "export": {
+            "cities": by_city_full,
+        },
         "warning": None,
     }

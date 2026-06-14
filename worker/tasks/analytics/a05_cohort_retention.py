@@ -255,6 +255,13 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "shown": len(shown_roster)
     }
 
+    flattened_matrix = []
+    for row in matrix_out:
+        base = {"cohort": row["cohort"], "size": row["size"]}
+        for m in row["retention"]:
+            base[f"Month_{m['month_offset']}"] = m["rate"]
+        flattened_matrix.append(base)
+
     return {
         "summary": {
             "n_cohorts": int(len(cohort_sizes)),
@@ -272,5 +279,9 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "best_cohort_m3": best,
         "worst_cohort_m3": worst,
         "churn_roster": churn_roster,
+        "export": {
+            "matrix": flattened_matrix,
+            "churn_roster": roster_list,
+        },
         "warning": None,
     }

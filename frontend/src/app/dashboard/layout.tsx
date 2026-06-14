@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Home, Package, Users, BarChart3, TrendingUp, PieChart, Settings,
-  Bell, LogOut, User, Sun, Moon, Globe, ChevronDown, Check,
+  Bell, LogOut, User, Sun, Moon, Globe, ChevronDown, Check, Menu,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { useUiStore } from '@/stores/uiStore';
+import { useHydrated } from '@/lib/hydration';
 import { t, type Locale } from '@/lib/i18n';
 import { useState, useRef, useEffect } from 'react';
 import { jobsApi } from '@/lib/api';
@@ -24,10 +25,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const { user, isAuthenticated, token, logout, fetchMe } = useAuthStore();
   const { theme, language, toggleTheme, setLanguage } = useUiStore();
 
+  // The server renders this layout with user=null (authStore defaults), so the
+  // hydration render must too — otherwise the sidebar brand/profile strings
+  // mismatch ("InsightX" vs the real company name). Effects below keep using
+  // the real `user`; only the rendered strings are gated.
+  const hydrated = useHydrated();
+  const displayUser = hydrated ? user : null;
+
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  // Mobile: sidebar is an overlay toggled from the header hamburger.
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  useEffect(() => { setSidebarOpen(false); }, [pathname]);
   const profileRef       = useRef<HTMLDivElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
   const langRef          = useRef<HTMLDivElement>(null);
@@ -109,21 +120,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans">
-      {/* Side Navigation */}
-      <aside className="flex w-64 flex-col justify-between border-e border-gray-200 dark:border-surface-border bg-white dark:bg-background-dark p-4">
+      {/* Mobile backdrop for the overlay sidebar */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Side Navigation — static on lg+, slide-in overlay below lg */}
+      <aside
+        className={`fixed inset-y-0 start-0 z-50 flex w-64 flex-col justify-between border-e border-gray-200 dark:border-surface-border bg-white dark:bg-background-dark p-4 transition-transform duration-200 lg:static lg:z-auto lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
         <div className="flex flex-col gap-8">
           {/* Logo */}
           <div className="flex items-center gap-3 px-2 mt-2">
-            {user?.company_logo_url ? (
+            {displayUser?.company_logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={user.company_logo_url} alt="Company Logo" className="w-8 h-8 object-contain rounded-md bg-white p-0.5 shrink-0" />
+              <img src={displayUser.company_logo_url} alt="Company Logo" className="w-8 h-8 object-contain rounded-md bg-white p-0.5 shrink-0" />
             ) : (
               <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-white font-bold shrink-0">
-                {user?.company_name?.[0]?.toUpperCase() || 'I'}
+                {displayUser?.company_name?.[0]?.toUpperCase() || 'I'}
               </div>
             )}
             <h1 className="text-gray-900 dark:text-white text-lg font-bold leading-normal tracking-tight truncate">
-              {user?.company_name || 'InsightX'}
+              {displayUser?.company_name || 'InsightX'}
             </h1>
           </div>
 
@@ -174,14 +197,23 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {/* Main Content Area */}
       <main className="flex flex-1 flex-col h-full relative overflow-y-auto custom-scrollbar">
         {/* Header */}
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 dark:border-surface-border bg-white/95 dark:bg-background-dark/95 backdrop-blur px-8 py-4">
-          <div className="flex items-center gap-4">
-            <h2 className="text-gray-900 dark:text-white text-xl font-bold">{t('nav_dashboard', language)}</h2>
+        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 dark:border-surface-border bg-white/95 dark:bg-background-dark/95 backdrop-blur px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center gap-3">
+            {/* Hamburger — opens the sidebar overlay on small screens */}
+            <button
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open navigation"
+              className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <h2 className="text-gray-900 dark:text-white text-lg sm:text-xl font-bold">{t('nav_dashboard', language)}</h2>
           </div>
 
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
             <button onClick={() => setShowOnboarding(true)} className="btn btn-primary btn-sm flex items-center gap-2">
-              <span className="text-lg leading-none">+</span> {t('nav_newAnalysis', language)}
+              <span className="text-lg leading-none">+</span>
+              <span className="hidden sm:inline">{t('nav_newAnalysis', language)}</span>
             </button>
 
             {/* Language picker — same UX as PublicHeader so users have one mental model */}
@@ -265,11 +297,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 aria-label={t('nav_profile', language)}
               >
                 <div className="rounded-full h-10 w-10 border-2 border-gray-200 dark:border-surface-border bg-primary/20 flex items-center justify-center text-primary font-bold hover:border-primary/50 transition-colors overflow-hidden shrink-0 bg-white">
-                  {user?.company_logo_url ? (
+                  {displayUser?.company_logo_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={user.company_logo_url} alt="Profile" className="w-full h-full object-contain p-0.5" />
+                    <img src={displayUser.company_logo_url} alt="Profile" className="w-full h-full object-contain p-0.5" />
                   ) : (
-                    user?.full_name?.[0]?.toUpperCase() || 'U'
+                    displayUser?.full_name?.[0]?.toUpperCase() || 'U'
                   )}
                 </div>
               </button>
@@ -277,8 +309,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               {isProfileOpen && (
                 <div className="absolute end-0 mt-2 w-56 bg-white dark:bg-surface-card border border-gray-200 dark:border-surface-border rounded-xl shadow-lg z-50 overflow-hidden">
                   <div className="p-4 border-b border-gray-100 dark:border-surface-border">
-                    <p className="font-medium text-gray-900 dark:text-white truncate">{user?.full_name || 'User'}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{user?.email || ''}</p>
+                    <p className="font-medium text-gray-900 dark:text-white truncate">{displayUser?.full_name || 'User'}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{displayUser?.email || ''}</p>
                   </div>
                   <div className="py-1">
                     <Link

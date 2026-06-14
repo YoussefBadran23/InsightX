@@ -443,6 +443,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "weekly": weekly_records,
             "yearly": yearly_records,
         },
+        "export": {
+            "history": history_records,
+            "forecast": forecast_records,
+        },
         "warning": None,
     }
 

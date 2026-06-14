@@ -68,6 +68,23 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     by_region  = _by("region")
     by_country = _by("country")
 
+    # Carry the region onto each city row so the frontend "Regional Ledger"
+    # can show it instead of a "—" placeholder. A city maps to one region in
+    # practice; if a city spans several, take its most common region.
+    if by_city and avail["customer_city"] and avail["region"]:
+        cr = df.dropna(subset=["customer_city", "region"]).copy()
+        cr["customer_city"] = cr["customer_city"].astype(str)
+        cr["region"] = cr["region"].astype(str)
+        city_region: dict[str, str] = {}
+        if not cr.empty:
+            city_region = (
+                cr.groupby("customer_city")["region"]
+                  .agg(lambda s: s.mode().iat[0] if not s.mode().empty else s.iat[0])
+                  .to_dict()
+            )
+        for rec in by_city:
+            rec["region"] = city_region.get(rec["customer_city"])
+
     # Top entity summaries
     top_region  = (by_region or [None])[0]
     top_country = (by_country or [None])[0]
@@ -86,6 +103,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_region":  by_region,
         "by_country": by_country,
         "by_city":    by_city[:50] if by_city else None,
+        # Uncapped: every city.
+        "export": {"cities": by_city or []},
         "warning": None,
     }
 

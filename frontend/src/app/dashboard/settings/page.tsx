@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import {
   LogOut, Settings as SettingsIcon, Sun, Moon, Globe, DollarSign,
   Building2, Upload, Save, Check, X, AlertCircle, Loader2,
+  KeyRound, Eye, EyeOff,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import { useUiStore } from '@/stores/uiStore';
@@ -302,6 +303,9 @@ export default function SettingsPage() {
           </div>
         </section>
 
+        {/* Security — change password */}
+        <SecuritySection language={language} />
+
         {/* Account actions */}
         <section className="bg-white dark:bg-surface-card rounded-xl shadow-sm border border-gray-200 dark:border-surface-border overflow-hidden">
           <div className="p-6 border-b border-gray-200 dark:border-surface-border">
@@ -322,5 +326,174 @@ export default function SettingsPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+// ── Security card — change password (backend: POST /auth/change-password) ────
+function SecuritySection({ language }: { language: Locale }) {
+  const ar = language === 'ar';
+  const user = useAuthStore((s) => s.user);
+  const [current, setCurrent] = useState('');
+  const [next, setNext] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  // ── Forgot password — fire the reset-email flow without leaving the page ──
+  const [forgotBusy, setForgotBusy] = useState(false);
+  const [forgotSent, setForgotSent] = useState(false);
+  const [forgotErr, setForgotErr] = useState<string | null>(null);
+
+  const L = ar
+    ? {
+        title: 'الأمان', current: 'كلمة المرور الحالية', next: 'كلمة المرور الجديدة',
+        confirm: 'تأكيد كلمة المرور الجديدة', submit: 'تغيير كلمة المرور', busy: 'جارٍ التغيير…',
+        done: 'تم تغيير كلمة المرور بنجاح', forgot: 'نسيت كلمة المرور؟',
+        tooShort: 'كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل',
+        mismatch: 'كلمتا المرور غير متطابقتين',
+        wrongCurrent: 'كلمة المرور الحالية غير صحيحة',
+        forgotSending: 'جارٍ الإرسال…',
+        forgotSent: 'لقد أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.',
+        forgotError: 'تعذّر إرسال رابط إعادة التعيين. حاول مرة أخرى.',
+      }
+    : {
+        title: 'Security', current: 'Current password', next: 'New password',
+        confirm: 'Confirm new password', submit: 'Change password', busy: 'Changing…',
+        done: 'Password changed successfully', forgot: 'Forgot your password?',
+        tooShort: 'New password must be at least 8 characters',
+        mismatch: 'New passwords do not match',
+        wrongCurrent: 'Current password is incorrect',
+        forgotSending: 'Sending…',
+        forgotSent: 'We have sent a password reset link to your email.',
+        forgotError: 'Could not send reset link. Please try again.',
+      };
+
+  const handleForgot = async () => {
+    if (!user?.email || forgotBusy) return;
+    setForgotBusy(true);
+    setForgotErr(null);
+    setForgotSent(false);
+    try {
+      await authApi.forgotPassword(user.email);
+      // The endpoint always returns 200 (anti-enumeration); surface success.
+      setForgotSent(true);
+    } catch {
+      setForgotErr(L.forgotError);
+    } finally {
+      setForgotBusy(false);
+    }
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErr(null);
+    setDone(false);
+    if (next.length < 8) { setErr(L.tooShort); return; }
+    if (next !== confirm) { setErr(L.mismatch); return; }
+    setBusy(true);
+    try {
+      await authApi.changePassword(current, next);
+      setDone(true);
+      setCurrent(''); setNext(''); setConfirm('');
+    } catch (e: any) {
+      const detail = e?.response?.data?.detail;
+      setErr(e?.response?.status === 400 || e?.response?.status === 401
+        ? L.wrongCurrent
+        : (typeof detail === 'string' ? detail : 'Something went wrong'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const inputCls =
+    'w-full rounded-lg border border-gray-300 dark:border-white/10 bg-white dark:bg-[#0f0f1a] h-11 px-4 ' +
+    'text-gray-900 dark:text-white placeholder-slate-400 focus:border-primary focus:ring-1 focus:ring-primary ' +
+    'outline-none transition-all text-sm';
+
+  return (
+    <section className="bg-white dark:bg-surface-card rounded-xl shadow-sm border border-gray-200 dark:border-surface-border overflow-hidden">
+      <div className="p-6 border-b border-gray-200 dark:border-surface-border">
+        <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <KeyRound className="w-4 h-4" />
+          {L.title}
+        </h3>
+      </div>
+      <form onSubmit={submit} className="p-6 flex flex-col gap-4 max-w-md">
+        <div>
+          <label className="mb-1.5 block text-xs font-medium text-slate-500 dark:text-slate-400">{L.current}</label>
+          <input
+            type={show ? 'text' : 'password'} dir="ltr" value={current} required
+            autoComplete="current-password"
+            onChange={(e) => setCurrent(e.target.value)} className={inputCls}
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-xs font-medium text-slate-500 dark:text-slate-400">{L.next}</label>
+          <input
+            type={show ? 'text' : 'password'} dir="ltr" value={next} required minLength={8}
+            autoComplete="new-password"
+            onChange={(e) => setNext(e.target.value)} className={inputCls}
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-xs font-medium text-slate-500 dark:text-slate-400">{L.confirm}</label>
+          <input
+            type={show ? 'text' : 'password'} dir="ltr" value={confirm} required minLength={8}
+            autoComplete="new-password"
+            onChange={(e) => setConfirm(e.target.value)} className={inputCls}
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShow((s) => !s)}
+          className="self-start inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+        >
+          {show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+          {show ? (ar ? 'إخفاء كلمات المرور' : 'Hide passwords') : (ar ? 'إظهار كلمات المرور' : 'Show passwords')}
+        </button>
+
+        {err && (
+          <div className="flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-3 py-2 text-xs text-red-600 dark:text-red-400">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {err}
+          </div>
+        )}
+        {done && (
+          <div className="flex items-center gap-2 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 px-3 py-2 text-xs text-emerald-600 dark:text-emerald-400">
+            <Check className="w-3.5 h-3.5 shrink-0" /> {L.done}
+          </div>
+        )}
+        {forgotSent && (
+          <div className="flex items-center gap-2 rounded-lg bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 px-3 py-2 text-xs text-blue-600 dark:text-blue-400">
+            <Check className="w-3.5 h-3.5 shrink-0" /> {L.forgotSent}
+          </div>
+        )}
+        {forgotErr && (
+          <div className="flex items-center gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-3 py-2 text-xs text-red-600 dark:text-red-400">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {forgotErr}
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="submit" disabled={busy}
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-600 disabled:opacity-60"
+          >
+            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+            {busy ? L.busy : L.submit}
+          </button>
+          <button
+            type="button"
+            onClick={handleForgot}
+            disabled={forgotBusy}
+            className="text-xs font-medium text-primary hover:underline disabled:opacity-60 disabled:no-underline"
+          >
+            {forgotBusy ? L.forgotSending : L.forgot}
+          </button>
+        </div>
+      </form>
+    </section>
   );
 }

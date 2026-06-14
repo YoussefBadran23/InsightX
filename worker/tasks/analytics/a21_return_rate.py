@@ -99,8 +99,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     highest = eligible.nlargest(TOP_N, "return_rate_pct")
     lowest_eligible = eligible[eligible["returns"] > 0].nsmallest(TOP_N, "return_rate_pct")
 
-    by_product = [
-        {
+    def _ret_row(r: dict) -> dict:
+        return {
             "product_id":      str(r["product_id"]),
             "name":            name_map.get(str(r["product_id"])),
             "orders":          int(r["orders"]),
@@ -109,7 +109,12 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "revenue":         round(float(r.get("revenue", 0)), 2) if has_revenue else None,
             "revenue_lost":    round(float(r.get("revenue_lost", 0)), 2) if has_revenue else None,
         }
-        for r in highest.to_dict("records")
+
+    by_product = [_ret_row(r) for r in highest.to_dict("records")]
+    # Uncapped: every product's return stats, worst rate first.
+    export_products = [
+        _ret_row(r)
+        for r in prod.sort_values("return_rate_pct", ascending=False).to_dict("records")
     ]
 
     # ── Bucket distribution ─────────────────────────────────────────────────
@@ -180,6 +185,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "highest_risk_category":   highest_risk_category,
         },
         "highest_return_products": by_product,
+        "export": {"products": export_products},
         "lowest_eligible_products": [
             {
                 "product_id":      str(r["product_id"]),

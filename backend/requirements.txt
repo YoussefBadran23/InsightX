@@ -41,3 +41,8 @@ slowapi==0.1.9
 sentry-sdk[fastapi]==1.40.0  # Sentry for error tracking
 datadog==0.48.0  # Datadog APM
 ddtrace==2.9.2  # Datadog tracing library
+pyarrow==16.0.0
+
+# Tabular export — multi-sheet .xlsx workbooks (pandas.ExcelWriter + openpyxl).
+pandas==2.2.2
+openpyxl==3.1.2

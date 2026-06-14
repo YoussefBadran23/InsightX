@@ -16,6 +16,8 @@ import { TrendingUp, X, Activity, Target, Sparkles, Trophy, Download, ShieldChec
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth, moneyAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 
 interface ClvBucket {
   bucket: string;
@@ -127,7 +129,7 @@ export function A17CLVPrediction() {
     }
 
     if (!csvContent) return;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['﻿' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
@@ -169,10 +171,10 @@ export function A17CLVPrediction() {
       {/* ── Bar Chart (Distribution) ── */}
       <div className="relative min-h-[160px] flex-1 w-full my-1">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={clvDistribution} margin={{ top: 10, right: 10, bottom: 0, left: -20 }}>
+          <BarChart data={clvDistribution} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" strokeOpacity={0.05} />
             <XAxis dataKey="bucket" tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} tickFormatter={(v) => formatMoney(v, true)} />
+            <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} tickFormatter={(v) => formatMoney(v, true)} width={moneyAxisWidth((clvDistribution ?? []).map((d: any) => d?.predicted_clv))} />
             <Tooltip
               cursor={{ fill: 'currentColor', opacity: 0.04 }}
               content={({ active, payload }) => {
@@ -218,10 +220,10 @@ export function A17CLVPrediction() {
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
               
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-indigo-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -246,16 +248,16 @@ export function A17CLVPrediction() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   
                   {/* Left Column: Distribution */}
                   <div className="flex flex-col gap-2">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                       {L.ladderTitle}
                     </h3>
-                    <div className="rounded-lg border border-gray-100 dark:border-white/5 p-4 bg-gray-50/50 dark:bg-slate-800/10 h-[380px]">
+                    <div className="rounded-lg border border-gray-100 dark:border-white/5 p-4 bg-gray-50/50 dark:bg-slate-800/10 h-[clamp(140px,30vh,320px)]">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart
                           data={clvDistribution}
@@ -264,7 +266,7 @@ export function A17CLVPrediction() {
                         >
                           <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="currentColor" strokeOpacity={0.05} />
                           <XAxis type="number" tick={{ fontSize: 10, fill: '#94a3b8' }} tickLine={false} axisLine={false} tickFormatter={(v) => formatMoney(v, true)} />
-                          <YAxis dataKey="bucket" type="category" tick={{ fontSize: 10, fill: '#94a3b8', fontWeight: 'bold' }} tickLine={false} axisLine={false} width={80} />
+                          <YAxis dataKey="bucket" type="category" tick={{ fontSize: 10, fill: '#94a3b8', fontWeight: 'bold' }} tickLine={false} axisLine={false} width={yAxisWidth((clvDistribution ?? []).map((r: any) => r?.bucket))} />
                           <Tooltip
                             cursor={{ fill: 'currentColor', opacity: 0.04 }}
                             formatter={(val: any, name: any) => [formatMoney(Number(val) || 0), name === 'predicted_clv' ? 'Predicted CLV' : String(name)]}
@@ -282,34 +284,35 @@ export function A17CLVPrediction() {
                       {L.rosterTitle}
                     </h3>
                     <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5 flex-1 flex flex-col bg-white dark:bg-[#1c222e]">
-                      <div className="overflow-x-auto flex-1">
+                      <div className="overflow-hidden flex-1">
                         <table className="w-full text-left text-xs border-collapse">
                           <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase border-b border-gray-100 dark:border-white/5 sticky top-0 z-10">
                             <tr>
-                              <th className="px-4 py-3 text-start font-bold">{L.id}</th>
-                              <th className="px-4 py-3 text-start font-bold">{L.orders}</th>
-                              <th className="px-4 py-3 text-end font-bold">{L.histClv}</th>
-                              <th className="px-4 py-3 text-end font-bold text-emerald-600 dark:text-emerald-500">{L.predClv}</th>
+                              <th className="px-2.5 py-1.5 text-start font-bold">{L.id}</th>
+                              <th className="px-2.5 py-1.5 text-start font-bold">{L.orders}</th>
+                              <th className="px-2.5 py-1.5 text-end font-bold">{L.histClv}</th>
+                              <th className="px-2.5 py-1.5 text-end font-bold text-emerald-600 dark:text-emerald-500">{L.predClv}</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                            {topCustomers.map((vip) => (
+                            {topSlice(topCustomers).map((vip) => (
                               <tr key={vip.customer_id} className="hover:bg-blue-50/10 dark:hover:bg-white/5 font-medium transition-colors">
-                                <td className="px-4 py-3 text-gray-900 dark:text-white font-bold whitespace-nowrap">
+                                <td className="px-2.5 py-1.5 text-gray-900 dark:text-white font-bold">
                                   {vip.customer_id}
                                 </td>
-                                <td className="px-4 py-3 text-slate-600 dark:text-slate-400">
+                                <td className="px-2.5 py-1.5 text-slate-600 dark:text-slate-400">
                                   {vip.historical_orders}
                                 </td>
-                                <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                                <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                   {formatMoney(vip.historical_value)}
                                 </td>
-                                <td className="px-4 py-3 text-end font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                                <td className="px-2.5 py-1.5 text-end font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                                   {formatMoney(vip.predicted_clv_90d)}
                                 </td>
                               </tr>
                             ))}
                           </tbody>
+                      <TopNote total={topCustomers.length} />
                         </table>
                       </div>
                     </div>

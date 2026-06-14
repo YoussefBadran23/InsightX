@@ -167,6 +167,90 @@ def _denormalize_abc(db, user_id, job_id: str) -> int:
     return len(updates)
 
 
+def _denormalize_clv(db, user_id, job_id: str) -> int:
+    """Read A17_clv_prediction cache, write clv_predicted onto customer rows."""
+    row = db.execute(
+        text("""
+            SELECT result_json FROM analysis_results_cache
+             WHERE upload_job_id = :jid AND analysis_type = 'A17_clv_prediction'
+             LIMIT 1
+        """),
+        {"jid": job_id},
+    ).fetchone()
+    if not row or not row[0]:
+        return 0
+
+    res = row[0] or {}
+    export_data = res.get("export", {}).get("customers", [])
+    updates = []
+    
+    for c in export_data:
+        cid = c.get("customer_id")
+        clv = c.get("predicted_clv_365d")
+        if not cid or clv is None:
+            continue
+        updates.append({
+            "ext": str(cid),
+            "uid": str(user_id),
+            "clv": float(clv),
+        })
+
+    if not updates:
+        return 0
+
+    db.execute(
+        text("""
+            UPDATE customers SET clv_predicted = :clv
+              WHERE external_id = :ext AND user_id = CAST(:uid AS uuid)
+        """),
+        updates,
+    )
+    db.commit()
+    return len(updates)
+
+
+def _denormalize_churn(db, user_id, job_id: str) -> int:
+    """Read A20_churn_prediction cache, write churn_risk_score onto customer rows."""
+    row = db.execute(
+        text("""
+            SELECT result_json FROM analysis_results_cache
+             WHERE upload_job_id = :jid AND analysis_type = 'A20_churn_prediction'
+             LIMIT 1
+        """),
+        {"jid": job_id},
+    ).fetchone()
+    if not row or not row[0]:
+        return 0
+
+    res = row[0] or {}
+    export_data = res.get("export", {}).get("customers", [])
+    updates = []
+    
+    for c in export_data:
+        cid = c.get("customer_id")
+        churn = c.get("churn_probability")
+        if not cid or churn is None:
+            continue
+        updates.append({
+            "ext": str(cid),
+            "uid": str(user_id),
+            "churn": float(churn),
+        })
+
+    if not updates:
+        return 0
+
+    db.execute(
+        text("""
+            UPDATE customers SET churn_risk_score = :churn
+              WHERE external_id = :ext AND user_id = CAST(:uid AS uuid)
+        """),
+        updates,
+    )
+    db.commit()
+    return len(updates)
+
+
 def _snapshot_kpis(db, user_id, job_id: str) -> None:
     """Compute today's KPI snapshot from orders for this user.
 
@@ -181,7 +265,7 @@ def _snapshot_kpis(db, user_id, job_id: str) -> None:
                 id, user_id, snapshot_date,
                 total_revenue, active_customers, new_customers,
                 total_orders, churn_rate, avg_order_value,
-                revenue_na, revenue_eu, revenue_apac, revenue_latam,
+                revenue_na, revenue_eu, revenue_apac, revenue_latam, revenue_mena,
                 created_at, updated_at
             )
             SELECT
@@ -197,7 +281,8 @@ def _snapshot_kpis(db, user_id, job_id: str) -> None:
                 COALESCE(SUM(o.total_amount) FILTER (WHERE c.region ILIKE 'NA' OR c.region ILIKE '%America%'), 0),
                 COALESCE(SUM(o.total_amount) FILTER (WHERE c.region ILIKE 'EU' OR c.region ILIKE '%Europe%'), 0),
                 COALESCE(SUM(o.total_amount) FILTER (WHERE c.region ILIKE 'APAC' OR c.region ILIKE '%Asia%'), 0),
-                COALESCE(SUM(o.total_amount) FILTER (WHERE c.region ILIKE 'LATAM' OR c.region ILIKE '%South America%' OR c.region ILIKE 'MENA'), 0),
+                COALESCE(SUM(o.total_amount) FILTER (WHERE c.region ILIKE 'LATAM' OR c.region ILIKE '%South America%'), 0),
+                COALESCE(SUM(o.total_amount) FILTER (WHERE c.region ILIKE 'MENA' OR c.region ILIKE '%Middle East%' OR c.region ILIKE '%Africa%'), 0),
                 NOW(), NOW()
             FROM orders o
             LEFT JOIN customers c ON c.id = o.customer_id
@@ -213,6 +298,7 @@ def _snapshot_kpis(db, user_id, job_id: str) -> None:
                 revenue_eu        = EXCLUDED.revenue_eu,
                 revenue_apac      = EXCLUDED.revenue_apac,
                 revenue_latam     = EXCLUDED.revenue_latam,
+                revenue_mena      = EXCLUDED.revenue_mena,
                 updated_at        = NOW()
         """),
         {"uid": user_id, "jid": job_id},
@@ -265,9 +351,21 @@ def stage6_finalize(self, results, job_id_str: str) -> str:
         try:
             n_rfm = _denormalize_rfm(db, job.user_id, job_id_str)
             n_abc = _denormalize_abc(db, job.user_id, job_id_str)
-            logger.info(f"[stage6] denormalized: {n_rfm} customer segments, {n_abc} product tiers")
+            n_clv = _denormalize_clv(db, job.user_id, job_id_str)
+            n_churn = _denormalize_churn(db, job.user_id, job_id_str)
+            logger.info(f"[stage6] denormalized: {n_rfm} customer segments, {n_abc} product tiers, {n_clv} clv, {n_churn} churn")
         except Exception as e:
             logger.exception(f"Denormalization failed for job {job_id_str}: {e}")
+
+        # ── 4. AI insights — ONE batched pass for every module, dispatched to
+        # the dedicated 'insights' queue so the slow Gemini calls never block
+        # finalize. The job is already marked completed above; bullets fill in
+        # behind it (frontend shows synthesized fallbacks until they land).
+        try:
+            from tasks.llm_insights import generate_all_insights
+            generate_all_insights.delay(job_id_str)
+        except Exception as e:
+            logger.exception(f"Failed to enqueue AI insights for job {job_id_str}: {e}")
 
         logger.info(
             f"[stage6] job {job_id_str} done — "

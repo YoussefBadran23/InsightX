@@ -20,6 +20,8 @@ import { useUiStore } from '@/stores/uiStore';
 import { money, num, pct, asNum, DASH } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 const GENDER_COLORS: Record<string, string> = {
@@ -173,7 +175,7 @@ export function C01Demographics() {
       {/* ── Main Bar Chart (age marginal, or gender when no age data) ── */}
       <div className="relative min-h-[160px] flex-1 w-full my-1">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData} margin={{ top: 10, right: 0, bottom: 0, left: -20 }}>
+          <BarChart data={chartData} margin={{ top: 10, right: 0, bottom: 0, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
             <XAxis
               dataKey="label"
@@ -245,11 +247,11 @@ export function C01Demographics() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
 
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Users className="h-5 w-5 text-pink-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -268,7 +270,7 @@ export function C01Demographics() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* Age distribution table */}
                 {vm.ageBuckets.length > 0 && (
@@ -276,26 +278,27 @@ export function C01Demographics() {
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                       {L.ageTable}
                     </h3>
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                           <tr>
-                            <th className="px-3 py-2 text-start font-bold">{L.ageBucket}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.customers}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.share}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.revenue}</th>
+                            <th className="px-2.5 py-1.5 text-start font-bold">{L.ageBucket}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.customers}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.share}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.revenue}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                          {vm.ageBuckets.map((b) => (
+                          {topSlice(vm.ageBuckets).map((b) => (
                             <tr key={b.bucket} className="hover:bg-pink-50/10 dark:hover:bg-white/5 font-medium">
-                              <td className="px-3 py-2.5 text-gray-950 dark:text-white font-bold">{b.bucket}</td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{num(b.count)}</td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-blue-600 dark:text-blue-400 font-bold">{pct(b.pct)}</td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-900 dark:text-slate-200">{money(b.revenue)}</td>
+                              <td className="px-2.5 py-1.5 text-gray-950 dark:text-white font-bold">{b.bucket}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{num(b.count)}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-blue-600 dark:text-blue-400 font-bold">{pct(b.pct)}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-900 dark:text-slate-200">{money(b.revenue)}</td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={vm.ageBuckets.length} />
                       </table>
                     </div>
                   </div>
@@ -307,29 +310,30 @@ export function C01Demographics() {
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                       {L.genderTable}
                     </h3>
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                           <tr>
-                            <th className="px-3 py-2 text-start font-bold">{L.gender}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.customers}</th>
-                            <th className="px-3 py-2 text-end font-bold">{L.share}</th>
+                            <th className="px-2.5 py-1.5 text-start font-bold">{L.gender}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.customers}</th>
+                            <th className="px-2.5 py-1.5 text-end font-bold">{L.share}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                          {vm.genders.map((g) => (
+                          {topSlice(vm.genders).map((g) => (
                             <tr key={g.gender} className="hover:bg-pink-50/10 dark:hover:bg-white/5 font-medium">
-                              <td className="px-3 py-2.5 text-start">
+                              <td className="px-2.5 py-1.5 text-start">
                                 <span className="inline-flex items-center gap-1.5 capitalize text-gray-950 dark:text-white font-bold">
                                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: genderColor(g.gender) }} />
                                   {g.gender}
                                 </span>
                               </td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{num(g.count)}</td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-blue-600 dark:text-blue-400 font-bold">{pct(g.pct)}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{num(g.count)}</td>
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-blue-600 dark:text-blue-400 font-bold">{pct(g.pct)}</td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={vm.genders.length} />
                       </table>
                     </div>
                   </div>

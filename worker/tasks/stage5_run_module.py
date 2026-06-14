@@ -35,8 +35,10 @@ from __future__ import annotations
 import os
 import time
 import logging
+import warnings
 from typing import Any
 
+import numpy as np
 import pandas as pd
 from celery import shared_task
 from sqlalchemy import text
@@ -44,7 +46,6 @@ from sqlalchemy import text
 from db import get_db_session
 import schema
 from tasks.analytics._base import sanitize_json
-from tasks.llm_insights import generate_widget_insight
 
 logger = logging.getLogger(__name__)
 
@@ -152,7 +153,14 @@ def run_module(self, job_id: str, module_key: str) -> dict:
         df = _load_parquet(job_id, module)
         t0 = time.time()
         try:
-            result = module.fn(df)
+            # Analytics modules lean on numpy/pandas/sklearn/lifetimes/prophet,
+            # which emit benign numerical RuntimeWarnings (log/divide on zero or
+            # negative values) that they already handle internally. Suppress them
+            # at the single execution point so production logs stay clean — real
+            # failures still raise and are caught below.
+            with warnings.catch_warnings(), np.errstate(all="ignore"):
+                warnings.simplefilter("ignore", category=RuntimeWarning)
+                result = module.fn(df)
         except Exception as exc:
             duration_ms = int((time.time() - t0) * 1000)
             logger.exception(f"Module {module_key} crashed after {duration_ms}ms")
@@ -183,9 +191,9 @@ def run_module(self, job_id: str, module_key: str) -> dict:
         analysis_type_category = module.analysis_type or "unknown"
         _upsert_result(db, job_id, cache_key, sanitize_json(result), duration_ms)
         _set_status(db, job_id, module_key, "completed")
-        
-        # Trigger LLM insights generation in the background
-        generate_widget_insight.delay(job_id, cache_key)
+        # AI insight bullets are generated in ONE batched pass after all modules
+        # finish — see tasks.llm_insights.generate_all_insights, fired by
+        # stage6_finalize. Batching keeps Gemini calls to ~3/upload, not 39.
 
         logger.info(f"[{module_key}] completed in {duration_ms}ms — "
                     f"category={analysis_type_category}")

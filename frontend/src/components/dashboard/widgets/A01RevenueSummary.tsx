@@ -43,6 +43,8 @@ import { useAnalyticsStore } from '@/stores/useAnalyticsStore';
 import { formatMoney } from '@/lib/currency';
 import type { WidgetDef } from '@/lib/widgets/catalog';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 // ── Chart tooltips (shared card style) ──────────────────────────────────────
@@ -209,10 +211,15 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
   return (
     <div ref={containerRef} className="flex h-full w-full flex-col">
 
-      {/* ── Headline — total revenue only (no order count to avoid KPI mismatch) ── */}
+      {/* ── Headline — net revenue (summary.total prefers net_amount). Two
+          fraction digits so it stays visually distinct from the gross Total
+          Revenue KPI card — at 1 digit both can round to the same "2.9M". ── */}
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <span className={`font-bold leading-none text-gray-900 dark:text-white ${compact ? 'text-xl' : 'text-2xl'}`}>
-          {formatMoney(totalRevenue, true)}
+        <span
+          className={`font-bold leading-none text-gray-900 dark:text-white ${compact ? 'text-xl' : 'text-2xl'}`}
+          title={formatMoney(totalRevenue)}
+        >
+          {formatMoney(totalRevenue, true, 2)}
         </span>
         <span className="text-xs text-slate-500 dark:text-slate-400">
           {ar ? 'صافي الإيرادات' : 'net revenue'}
@@ -289,11 +296,11 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
           <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300"
             onClick={() => setDrawerOpen(false)}
           />
-          <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
+          <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
 
-            <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+            <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               {/* Header */}
-              <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex shrink-0 items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
               <div className="flex items-center gap-3">
                 <CalendarDays className="h-5 w-5 text-blue-500" />
                 <div>
@@ -335,11 +342,11 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-6">
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+            <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-5">
 
                 {/* LEFT: chart + KPI cards + AI insights */}
-                <div className="flex flex-col gap-4 lg:col-span-3">
+                <div className="flex flex-col gap-3 lg:col-span-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                     {ar ? 'الطلبات والإيرادات اليومية' : 'Daily Order Volume & Revenue'}
                   </h3>
@@ -357,7 +364,7 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                   </div>
 
                   {/* Daily chart */}
-                  <div className="h-[260px] rounded-lg border border-gray-100 bg-gray-50/50 p-3 dark:border-white/5 dark:bg-slate-800/10">
+                  <div className="h-[clamp(140px,26vh,280px)] rounded-lg border border-gray-100 bg-gray-50/50 p-3 dark:border-white/5 dark:bg-slate-800/10">
                     {drillDaily.length > 0 ? (
                       <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart data={drillDaily} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
@@ -371,13 +378,13 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                           <YAxis yAxisId="orders" orientation="left"
                             tick={{ fontSize: 10, fill: '#94a3b8' }}
                             axisLine={false} tickLine={false}
-                            width={30} allowDecimals={false}
+                            width={44} allowDecimals={false}
                           />
                           <YAxis yAxisId="revenue" orientation="right"
                             tick={{ fontSize: 10, fill: '#94a3b8' }}
                             axisLine={false} tickLine={false}
                             width={52}
-                            tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
+                            tickFormatter={(v: number) => formatMoney(v, true)}
                           />
                           <Tooltip content={<LedgerTooltip />} cursor={{ fill: 'currentColor', opacity: 0.04 }} />
                           <Bar yAxisId="orders" dataKey="orders"
@@ -400,7 +407,7 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
 
                   {/* KPI cards */}
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 px-4 py-3 dark:border-emerald-900/30 dark:bg-emerald-950/20">
+                    <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 px-2.5 py-1.5 dark:border-emerald-900/30 dark:bg-emerald-950/20">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                         {ar ? 'أفضل يوم' : 'Peak Day'}
                       </p>
@@ -411,7 +418,7 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                         {peakDay ? `${shortDate(peakDay.date)} · ${peakDay.orders} ${ar ? 'طلب' : 'orders'}` : '—'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-red-100 bg-red-50/60 px-4 py-3 dark:border-red-900/30 dark:bg-red-950/20">
+                    <div className="rounded-xl border border-red-100 bg-red-50/60 px-2.5 py-1.5 dark:border-red-900/30 dark:bg-red-950/20">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-red-500 dark:text-red-400">
                         {ar ? 'أضعف يوم' : 'Slow Day'}
                       </p>
@@ -422,7 +429,7 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                         {slowDay ? `${shortDate(slowDay.date)} · ${slowDay.orders} ${ar ? 'طلب' : 'orders'}` : '—'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 dark:border-blue-900/30 dark:bg-blue-950/20">
+                    <div className="rounded-xl border border-blue-100 bg-blue-50/60 px-2.5 py-1.5 dark:border-blue-900/30 dark:bg-blue-950/20">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                         {ar ? 'متوسط الطلب' : 'Avg AOV'}
                       </p>
@@ -448,18 +455,18 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                       : 'Click any month to drill into its daily data & insights'}
                   </p>
 
-                  <div className="overflow-y-auto rounded-lg border border-gray-100 dark:border-white/5" style={{ maxHeight: 520 }}>
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead className="sticky top-0 z-10 bg-gray-50 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:bg-[#1c222e] dark:text-slate-500">
                         <tr>
-                          <th className="px-3 py-2.5 text-start">{ar ? 'الشهر' : 'Month'}</th>
-                          <th className="px-3 py-2.5 text-end">{ar ? 'الطلبات' : 'Orders'}</th>
-                          <th className="px-3 py-2.5 text-end">{ar ? 'الإيرادات' : 'Revenue'}</th>
-                          <th className="px-3 py-2.5 text-end">AOV</th>
+                          <th className="px-2.5 py-1.5 text-start">{ar ? 'الشهر' : 'Month'}</th>
+                          <th className="px-2.5 py-1.5 text-end">{ar ? 'الطلبات' : 'Orders'}</th>
+                          <th className="px-2.5 py-1.5 text-end">{ar ? 'الإيرادات' : 'Revenue'}</th>
+                          <th className="px-2.5 py-1.5 text-end">AOV</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                        {monthlyData.map((m) => {
+                        {topSlice(monthlyData).map((m) => {
                           const sel      = m.month === drillMonth;
                           const aboveAvg = m.revenue >= avgMonthRev;
                           return (
@@ -470,7 +477,7 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                                 sel ? 'bg-blue-50/60 dark:bg-blue-950/20' : ''
                               }`}
                             >
-                              <td className="px-3 py-2.5">
+                              <td className="px-2.5 py-1.5">
                                 <div className="flex items-center gap-1.5">
                                   <span className={`${sel ? 'font-bold' : 'font-medium'} text-gray-900 dark:text-white`}>
                                     {monthLabel(m.month)}
@@ -482,23 +489,24 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
                                   )}
                                 </div>
                               </td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                 {m.orders.toLocaleString()}
                               </td>
-                              <td className={`px-3 py-2.5 text-end tabular-nums font-semibold ${
+                              <td className={`px-2.5 py-1.5 text-end tabular-nums font-semibold ${
                                 aboveAvg
                                   ? 'text-emerald-600 dark:text-emerald-400'
                                   : 'text-red-500   dark:text-red-400'
                               }`}>
                                 {formatMoney(m.revenue, true)}
                               </td>
-                              <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">
                                 {m.aov > 0 ? formatMoney(m.aov) : '—'}
                               </td>
                             </tr>
                           );
                         })}
                       </tbody>
+                      <TopNote total={monthlyData.length} />
                     </table>
                   </div>
                 </div>
@@ -507,7 +515,7 @@ export function A01RevenueSummary(_props: { widget: WidgetDef; span?: number }) 
               {/* ── AI Insights Section (Moved to Bottom) ── */}
               <DrawerInsights insights={raw.insights} data={raw} />
             </div>{/* /body */}
-            </div>{/* /rtl-wrapper */}
+            </div>{/* /drawer-content */}
           </div>{/* /panel */}
         </div>,
         document.body,

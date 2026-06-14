@@ -18,6 +18,8 @@ import {
 import { X, ArrowUpRight, HeartPulse, Activity, Download, ShieldCheck, MessageCircle } from 'lucide-react';
 import { useUiStore } from '@/stores/uiStore';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 
 interface CategoryItem {
   category: string;
@@ -175,7 +177,7 @@ export function A18SentimentAnalysis() {
     }
 
     if (!csvContent) return;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['﻿' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
@@ -267,7 +269,7 @@ export function A18SentimentAnalysis() {
                 axisLine={false}
                 tickLine={false}
                 tick={{ fontSize: 10, fontWeight: 500, fill: '#94a3b8' }}
-                width={70}
+                width={yAxisWidth((byCategory ?? []).map((r: any) => r?.category))}
                 orientation={ar ? 'right' : 'left'}
               />
               <Tooltip content={<CategoryTooltip />} cursor={{ fill: 'currentColor', opacity: 0.05 }} />
@@ -302,10 +304,10 @@ export function A18SentimentAnalysis() {
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
               
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <HeartPulse className="h-5 w-5 text-rose-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -330,9 +332,9 @@ export function A18SentimentAnalysis() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {/* Left: Top Positive */}
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-2">
@@ -341,25 +343,26 @@ export function A18SentimentAnalysis() {
                         {L.topPositive}
                       </h3>
                     </div>
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="bg-emerald-50/50 dark:bg-emerald-950/20 text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                           <tr>
-                            <th className="px-3 py-2 text-start">{L.text}</th>
-                            <th className="px-3 py-2 text-end">{L.score}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.text}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.score}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                          {topPositive.map((c, i) => (
+                          {topSlice(topPositive).map((c, i) => (
                             <tr key={i} className="hover:bg-gray-50 dark:hover:bg-white/5 font-medium">
-                              <td className="px-3 py-2.5 text-gray-950 dark:text-white font-medium max-w-[250px]">
+                              <td className="px-2.5 py-1.5 text-gray-950 dark:text-white font-medium max-w-[250px]">
                                 <div className="line-clamp-2" title={c.text}>{c.text}</div>
                                 {c.product_id && <div className="text-[10px] text-slate-500 mt-0.5">{L.productId}: {c.product_id}</div>}
                               </td>
-                              <td className="px-3 py-2.5 text-end text-emerald-600 dark:text-emerald-400 font-bold">{(c.score * 100).toFixed(0)}%</td>
+                              <td className="px-2.5 py-1.5 text-end text-emerald-600 dark:text-emerald-400 font-bold">{(c.score * 100).toFixed(0)}%</td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={topPositive.length} />
                       </table>
                     </div>
                   </div>
@@ -372,25 +375,26 @@ export function A18SentimentAnalysis() {
                         {L.topNegative}
                       </h3>
                     </div>
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="bg-red-50/50 dark:bg-red-950/20 text-[10px] font-bold text-red-700 dark:text-red-400 uppercase">
                           <tr>
-                            <th className="px-3 py-2 text-start">{L.text}</th>
-                            <th className="px-3 py-2 text-end">{L.score}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.text}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.score}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                          {topNegative.map((c, i) => (
+                          {topSlice(topNegative).map((c, i) => (
                             <tr key={i} className="hover:bg-gray-50 dark:hover:bg-white/5 font-medium">
-                              <td className="px-3 py-2.5 text-gray-950 dark:text-white font-medium max-w-[250px]">
+                              <td className="px-2.5 py-1.5 text-gray-950 dark:text-white font-medium max-w-[250px]">
                                 <div className="line-clamp-2" title={c.text}>{c.text}</div>
                                 {c.product_id && <div className="text-[10px] text-slate-500 mt-0.5">{L.productId}: {c.product_id}</div>}
                               </td>
-                              <td className="px-3 py-2.5 text-end text-red-600 dark:text-red-400 font-bold">{(c.score * 100).toFixed(0)}%</td>
+                              <td className="px-2.5 py-1.5 text-end text-red-600 dark:text-red-400 font-bold">{(c.score * 100).toFixed(0)}%</td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={topNegative.length} />
                       </table>
                     </div>
                   </div>

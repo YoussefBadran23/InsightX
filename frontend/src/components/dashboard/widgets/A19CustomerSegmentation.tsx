@@ -11,6 +11,7 @@ import { Users, X, ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { downloadWidgetXlsx } from '@/lib/widgets/exportCsv';
 
 interface Cluster {
   cluster_id: number;
@@ -49,15 +50,12 @@ export function A19CustomerSegmentation() {
   const ar = language === 'ar';
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  if (!data || !data.summary || !data.clusters) {
-    return (
-      <div className="flex h-full min-h-[300px] items-center justify-center text-sm text-slate-400">
-        Loading segmentation data...
-      </div>
-    );
-  }
+  // NOTE: all hooks below must run unconditionally (rules-of-hooks). The
+  // "loading" guard is deferred to just before the render; the derivations
+  // here are written to tolerate missing data (empty arrays).
+  const ready = !!(data && data.summary && data.clusters);
 
-  const summary = data.summary;
+  const summary = data.summary ?? {};
   const clustersRaw = (data.clusters ?? []) as Cluster[];
   
   // Attach colors
@@ -94,7 +92,7 @@ export function A19CustomerSegmentation() {
         monetary: 'القيمة النقدية',
         customers: 'عميل',
         revenue: 'الإيرادات',
-        exportCSV: 'تصدير CSV',
+        exportCSV: 'تصدير Excel',
         aiInsightsTitle: 'رؤى الذكاء الاصطناعي',
         insightStructure: 'بنية العملاء',
         insightRevenue: 'تركز الإيرادات',
@@ -114,7 +112,7 @@ export function A19CustomerSegmentation() {
         monetary: 'Monetary',
         customers: 'customers',
         revenue: 'Revenue',
-        exportCSV: 'Export CSV',
+        exportCSV: 'Export Excel',
         aiInsightsTitle: 'AI Insights',
         insightStructure: 'Customer Structure',
         insightRevenue: 'Revenue Concentration',
@@ -156,36 +154,19 @@ export function A19CustomerSegmentation() {
     ];
   }, [clusters, L]);
 
-  const handleExportCsv = () => {
-    let csvContent = '';
+  // Deferred loading guard — safe now that every hook above has run.
+  if (!ready) {
+    return (
+      <div className="flex h-full min-h-[300px] items-center justify-center text-sm text-slate-400">
+        Loading segmentation data...
+      </div>
+    );
+  }
 
-    if (clusters.length) {
-      csvContent += 'Cluster Profiles\n';
-      csvContent += ['Cluster ID', 'Name', 'Label', 'Customers', 'Percent', 'Total Revenue', 'Revenue %', 'Avg Recency', 'Avg Frequency', 'Avg Monetary'].join(',') + '\n';
-      clusters.forEach(c => {
-        csvContent += `${c.cluster_id},"${c.name}","${c.label}",${c.count},${c.pct},${c.total_revenue},${c.rev_pct},${c.avg_recency_days},${c.avg_frequency},${c.avg_monetary}\n`;
-      });
-      csvContent += '\n';
-    }
-
-    if (scatterSample.length) {
-      csvContent += 'Top Customers by Cluster (Sample)\n';
-      csvContent += ['Cluster ID', 'Customer ID', 'Recency', 'Frequency', 'Monetary'].join(',') + '\n';
-      scatterSample.forEach(c => {
-        csvContent += `${c.cluster_id},"${c.customer_id}",${c.recency_days},${c.frequency},${c.monetary}\n`;
-      });
-    }
-
-    if (!csvContent) return;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', `customer_segments_export_${new Date().toISOString().split('T')[0]}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  // Export the full A19 workbook (cluster profiles + every customer's cluster
+  // assignment) as a backend-generated, multi-sheet .xlsx.
+  const handleExportCsv = async () => {
+    await downloadWidgetXlsx('a19');
   };
 
   return (
@@ -226,7 +207,7 @@ export function A19CustomerSegmentation() {
       {/* ── Scatter Chart ── */}
       <div className="relative min-h-[160px] flex-1 w-full my-1 rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-slate-800/10 p-2">
         <ResponsiveContainer width="100%" height="100%">
-          <ScatterChart margin={{ top: 10, right: 10, bottom: 0, left: -20 }}>
+          <ScatterChart margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" strokeOpacity={0.05} />
             <XAxis 
               type="number" 
@@ -304,11 +285,11 @@ export function A19CustomerSegmentation() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
               
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Users className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -333,10 +314,10 @@ export function A19CustomerSegmentation() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
                 {/* Main Grid: Profiles List & RadarChart */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-5">
                   
                   {/* Left Column: Cluster Profiles (span 3) */}
                   <div className="lg:col-span-3 flex flex-col gap-3">
@@ -387,7 +368,7 @@ export function A19CustomerSegmentation() {
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       {L.radarChart}
                     </h3>
-                    <div className="rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/[0.02] p-4 flex flex-col items-center justify-center h-[450px]">
+                    <div className="rounded-lg border border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/[0.02] p-4 flex flex-col items-center justify-center h-[clamp(140px,30vh,320px)]">
                       <ResponsiveContainer width="100%" height="100%">
                         <RadarChart cx="50%" cy="50%" outerRadius="65%" data={radarData}>
                           <PolarGrid stroke="currentColor" strokeOpacity={0.1} />
@@ -397,7 +378,7 @@ export function A19CustomerSegmentation() {
                             content={({ active, payload }) => {
                               if (!active || !payload?.length) return null;
                               return (
-                                <div className="rounded-lg border border-gray-200 bg-white/95 px-3 py-2 text-xs shadow-md backdrop-blur dark:border-white/10 dark:bg-surface-card/95">
+                                <div className="rounded-lg border border-gray-200 bg-white/95 px-2.5 py-1.5 text-xs shadow-md backdrop-blur dark:border-white/10 dark:bg-surface-card/95">
                                   <div className="font-bold text-gray-900 dark:text-white mb-1">
                                     {payload[0].payload.feature} (Relative Scale)
                                   </div>
@@ -405,7 +386,7 @@ export function A19CustomerSegmentation() {
                                     {payload.map((item: any) => {
                                       const clus = clusters.find(c => c.name === item.name);
                                       return (
-                                        <div key={item.name} className="flex justify-between gap-4">
+                                        <div key={item.name} className="flex justify-between gap-3">
                                           <span style={{ color: clus?.color }}>{item.name}</span>
                                           <span className="font-semibold text-slate-700 dark:text-slate-200">{Math.round(item.value)}%</span>
                                         </div>

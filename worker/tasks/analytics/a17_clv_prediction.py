@@ -255,6 +255,24 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         }
 
     # ── Top customers (by 365-day predicted CLV) ────────────────────────────
+    def _clv_row(r: dict) -> dict[str, Any]:
+        return {
+            "customer_id": str(r["customer_id"]),
+            "historical_orders": int(r["frequency"] + 1),
+            "historical_value": round(float(r["monetary_value"]), 2),
+            "predicted_orders_90d": round(float(r["pred_orders_90"]), 3),
+            "predicted_value_per_order": round(float(r["pred_avg_value"]), 2),
+            "predicted_clv_90d": round(float(r["pred_clv_90"]), 2),
+            "predicted_clv_180d": round(float(r["pred_clv_180"]), 2),
+            "predicted_clv_365d": round(float(r["pred_clv_365"]), 2),
+            "alive_probability": round(float(r["alive_prob"]), 4),
+        }
+
+    all_customers_clv = [
+        _clv_row(r)
+        for r in summary.sort_values("pred_clv_365", ascending=False).to_dict("records")
+    ]
+
     top = summary.nlargest(20, "pred_clv_365")
     top_customers: list[dict[str, Any]] = []
     for r in top.to_dict("records"):
@@ -288,6 +306,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         },
         "horizons": {str(h): horizon_results[h] for h in horizons},
         "top_customers": top_customers,
+        "export": {"customers": all_customers_clv},
         "clv_distribution": _bucketize(summary["pred_clv_365"], CLV_BUCKETS),
         "warning": (
             "; ".join(filter(None, [
@@ -310,5 +329,6 @@ def _empty(warning: str) -> dict[str, Any]:
             "model_engine": "lifetimes 0.11.3 (BG/NBD + Gamma-Gamma)",
         },
         "horizons": {}, "top_customers": [], "clv_distribution": [],
+        "export": {"customers": []},
         "warning": warning,
     }

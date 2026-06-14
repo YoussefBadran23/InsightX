@@ -66,7 +66,10 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    # Run migrations BEFORE serving so the API never answers requests against a
+    # schema-less DB (otherwise endpoints 500 with "relation ... does not exist"
+    # during the startup window). alembic is idempotent — safe on every boot.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
 
   # ─────────────────────────────────────────────
   # 4. Celery Worker
@@ -86,6 +89,7 @@ services:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       PYTHONUNBUFFERED: "1"
+      RUN_ANALYTICS_MODULES: "1"
     volumes:
       - ./worker:/app
       - ./backend/app:/app/app        # worker imports from app.models
@@ -96,6 +100,37 @@ services:
       redis:
         condition: service_healthy
     command: celery -A celery_app worker --loglevel=info --concurrency=2 -Q celery,analytics,ml
+
+  # ─────────────────────────────────────────────
+  # 4b. Celery Insights Worker — drains only the 'insights' queue.
+  #     Threads pool (I/O-bound Gemini calls) so slow LLM requests never
+  #     starve the analytics modules / stage6 finalize on the main worker.
+  # ─────────────────────────────────────────────
+  worker_insights:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: insightx_worker_insights
+    restart: unless-stopped
+    env_file:
+      - path: ./worker/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://insightx_user:insightx_pass@db:5432/insightx_db
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./worker:/app
+      - ./backend/app:/app/app
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A celery_app worker --loglevel=info --pool=threads --concurrency=4 -Q insights
 
   # ─────────────────────────────────────────────
   # 5. Next.js Frontend (hot-reload on port 3000)
@@ -114,6 +149,10 @@ services:
       NEXT_PUBLIC_API_URL: http://localhost:8000
       NEXT_TELEMETRY_DISABLED: "1"
       NEXT_IGNORE_INCORRECT_LOCKFILE: "1"
+      # Windows bind mounts don't deliver file-change events into the container,
+      # so Next.js never hot-reloads host edits — poll instead.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
     ports:
       - "3000:3000"
     volumes:

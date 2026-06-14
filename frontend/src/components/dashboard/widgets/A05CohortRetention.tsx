@@ -33,6 +33,8 @@ import { Users, AlertTriangle, ArrowUpRight, X, Sparkles, Download } from 'lucid
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 // Static mock removed in favor of live module output
 export function A05CohortRetention() {
   const storeData = useAnalyticsStore((s) => s.modules['a05']) || {};
@@ -151,7 +153,7 @@ function fmtDate(iso: string): string {
   }
 }
 
-function fmtUSD(v: number): string {
+function fmtMoneyCompact(v: number): string {
   return formatMoney(v, true);
 }
 
@@ -247,7 +249,8 @@ function fmtUSD(v: number): string {
     : 0;
 
   function downloadCsv(filename: string, csv: string) {
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    // Prefix a UTF-8 BOM (utf-8-sig) so Excel renders Arabic names correctly.
+    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = filename;
@@ -362,7 +365,7 @@ function fmtUSD(v: number): string {
 
       {/* ── Heatmap table ─────────────────────────────────────────────────── */}
       {/* min-h floor + flex-1 lets it fill whatever remains after hero + chart */}
-      <div className="min-h-[160px] flex-1 overflow-x-auto overflow-y-auto rounded-lg border border-gray-100 dark:border-white/5">
+      <div className="min-h-[160px] flex-1 overflow-hidden overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
         <table className="border-collapse" style={{ fontSize: '11px', lineHeight: 1.3, minWidth: 'max-content', width: '100%' }}>
 
           {/* Column header: Cohort | Size | M0 M1 M2 ... M12 */}
@@ -492,12 +495,12 @@ function fmtUSD(v: number): string {
             />
 
             <div
-              className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}
+              className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}
             >
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
 
               {/* ── Drawer Header ─────────────────────────────────────────── */}
-              <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Users className="h-5 w-5 shrink-0 text-red-500" />
                   <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500" />
@@ -522,7 +525,7 @@ function fmtUSD(v: number): string {
               </div>
 
               {/* ── Drawer Body ───────────────────────────────────────────── */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* ── Alert Banner ─────────────────────────────────────────── */}
                 <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 dark:border-red-900/40 dark:bg-red-950/20">
@@ -542,7 +545,7 @@ function fmtUSD(v: number): string {
                 </div>
 
                 {/* ── Main 2-col grid ──────────────────────────────────────── */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-5">
 
                   {/* ── Left Panel: Lifecycle Comparison Chart (span 2) ───── */}
                   <div className="lg:col-span-2 flex flex-col gap-3">
@@ -551,7 +554,7 @@ function fmtUSD(v: number): string {
                     </h3>
 
                     {/* Legend */}
-                    <div className="flex items-center gap-4 text-[11px]">
+                    <div className="flex items-center gap-3 text-[11px]">
                       <div className="flex items-center gap-1.5">
                         <span className="inline-block h-0.5 w-5 rounded" style={{ backgroundColor: PRIMARY }} />
                         <span className="text-slate-500 dark:text-slate-400">{L.storeAvg}</span>
@@ -590,7 +593,7 @@ function fmtUSD(v: number): string {
                             tick={{ fontSize: 9, fill: '#94a3b8' }}
                             axisLine={false}
                             tickLine={false}
-                            width={30}
+                            width={44}
                           />
                           <RTooltip
                             content={<DrawerCurveTooltip />}
@@ -652,52 +655,51 @@ function fmtUSD(v: number): string {
                       </span>
                     </div>
 
-                    {/* Scrollable table */}
-                    <div className="overflow-auto rounded-lg border border-gray-100 dark:border-white/5" style={{ maxHeight: 320 }}>
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="sticky top-0 z-10 bg-gray-50 dark:bg-[#1c222e]">
                           <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                            <th className="px-3 py-2.5 whitespace-nowrap text-start">{L.colId}</th>
-                            <th className="px-3 py-2.5 whitespace-nowrap text-start">{L.colName}</th>
-                            <th className="px-3 py-2.5 whitespace-nowrap text-start">{L.colLastOrder}</th>
-                            <th className="px-3 py-2.5 whitespace-nowrap text-end">{L.colDays}</th>
-                            <th className="px-3 py-2.5 whitespace-nowrap text-end">{L.colOrders}</th>
-                            <th className="px-3 py-2.5 whitespace-nowrap text-end">{L.colSpend}</th>
-                            <th className="px-3 py-2.5 whitespace-nowrap text-center">{L.colRisk}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.colId}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.colName}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.colLastOrder}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.colDays}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.colOrders}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.colSpend}</th>
+                            <th className="px-2.5 py-1.5 text-center">{L.colRisk}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                          {churnRoster.map((r) => (
+                          {topSlice(churnRoster).map((r) => (
                             <tr
                               key={r.customer_id}
                               className="group transition-colors hover:bg-red-50/40 dark:hover:bg-white/[0.03]"
                             >
                               {/* Customer ID — monospace */}
-                              <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                                 {r.customer_id}
                               </td>
                               {/* Name */}
-                              <td className="px-3 py-2.5 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+                              <td className="px-2.5 py-1.5 font-medium text-gray-900 dark:text-white">
                                 {r.name}
                               </td>
                               {/* Last order */}
-                              <td className="px-3 py-2.5 tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                              <td className="px-2.5 py-1.5 tabular-nums text-slate-500 dark:text-slate-400">
                                 {fmtDate(r.last_order)}
                               </td>
                               {/* Days Silent — color-coded */}
-                              <td className={`px-3 py-2.5 text-right tabular-nums ${recencyColor(r.recency_days)}`}>
+                              <td className={`px-2.5 py-1.5 text-right tabular-nums ${recencyColor(r.recency_days)}`}>
                                 {r.recency_days.toLocaleString()}d
                               </td>
                               {/* Orders */}
-                              <td className="px-3 py-2.5 text-right tabular-nums text-slate-600 dark:text-slate-300">
+                              <td className="px-2.5 py-1.5 text-right tabular-nums text-slate-600 dark:text-slate-300">
                                 {r.orders}
                               </td>
                               {/* Lifetime spend */}
-                              <td className="px-3 py-2.5 text-right tabular-nums font-semibold text-slate-800 dark:text-slate-200">
-                                {fmtUSD(r.spend)}
+                              <td className="px-2.5 py-1.5 text-right tabular-nums font-semibold text-slate-800 dark:text-slate-200">
+                                {fmtMoneyCompact(r.spend)}
                               </td>
                               {/* Risk badge */}
-                              <td className="px-3 py-2.5 text-center">
+                              <td className="px-2.5 py-1.5 text-center">
                                 {r.risk === 'high' ? (
                                   <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-600 dark:bg-red-950/30 dark:text-red-400">
                                     {L.high}
@@ -711,6 +713,7 @@ function fmtUSD(v: number): string {
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={churnRoster.length} />
                       </table>
                     </div>
 
@@ -723,7 +726,7 @@ function fmtUSD(v: number): string {
                               
               </div>
               </div>
-            </div>{/* /rtl wrapper */}
+            </div>{/* /drawer-content */}
           </div>{/* /panel */}
         </div>,
         document.body,

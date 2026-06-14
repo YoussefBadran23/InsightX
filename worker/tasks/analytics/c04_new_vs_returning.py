@@ -98,9 +98,30 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         summary["returning_revenue_total"]  = round(ret_rev_total, 2)
         summary["returning_revenue_pct"]    = round(ret_rev_total / total_rev * 100, 2) if total_rev else 0.0
 
+    # Raw labeled transactions for export
+    export_df = df.copy()
+    export_df["is_new_customer"] = export_df["_is_new"]
+    export_cols = ["customer_id", "order_date", "is_new_customer"]
+    if has_amt:
+        export_cols.append(amount_col)
+    export_records = []
+    for r in export_df[export_cols].to_dict("records"):
+        rec = {
+            "customer_id": str(r["customer_id"]),
+            "order_date": pd.Timestamp(r["order_date"]).isoformat(),
+            "is_new_customer": bool(r["is_new_customer"])
+        }
+        if has_amt:
+            rec["revenue"] = round(float(r[amount_col]), 2)
+        export_records.append(rec)
+
     return {
         "summary":       summary,
         "monthly_trend": monthly_trend,
+        "export": {
+            "monthly_trend": monthly_trend,
+            "transactions": export_records,
+        },
         "warning": None,
     }
 

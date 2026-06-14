@@ -28,6 +28,8 @@ import { useUiStore } from '@/stores/uiStore';
 import { formatMoney, formatMoney as fmtMoney } from '@/lib/currency';
 import { Users, X, ArrowUpRight, Sparkles, TrendingUp, Lightbulb, AlertTriangle } from 'lucide-react';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 export function A02RfmScoring() {
   const storeData = useAnalyticsStore((s) => s.modules['a02']) || {};
@@ -232,30 +234,25 @@ function RfmPills({ R, F, M }: { R: number; F: number; M: number }) {
   );
 }
 
-// ── Segment summary card ──
+// ── Segment summary row — single compact line per segment (dot · name ·
+//    count · revenue); full stats on hover. Replaces the tall stacked cards
+//    that pushed the drawer past the viewport. ──
 function SegmentCard({ seg }: { seg: Segment }) {
   const color = meta(seg.segment).color;
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-gray-100 bg-white p-3 shadow-sm transition-all hover:shadow-md dark:border-white/5 dark:bg-[#1c222e]">
-      <div className="flex items-center gap-2">
-        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-        <span className="truncate text-xs font-bold text-gray-900 dark:text-white" title={seg.segment}>
+    <div
+      className="flex items-center justify-between gap-2 px-2.5 py-1.5 transition-colors hover:bg-gray-50/60 dark:hover:bg-white/5"
+      title={`${seg.segment} — ${fmtInt(seg.count)} customers · ${fmtMoney(seg.revenue)} revenue · ${fmtMoney(seg.avg_monetary)} avg spend`}
+    >
+      <div className="flex min-w-0 items-center gap-1.5">
+        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+        <span className="truncate text-[11px] font-semibold text-gray-900 dark:text-white">
           {seg.segment}
         </span>
       </div>
-      <div className="mt-0.5 grid grid-cols-3 gap-1 text-[10px]">
-        <div className="flex flex-col">
-          <span className="font-semibold text-gray-900 dark:text-white">{fmtInt(seg.count)}</span>
-          <span className="text-slate-400">customers</span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-semibold text-gray-900 dark:text-white">{fmtMoney(seg.revenue)}</span>
-          <span className="text-slate-400">revenue</span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-semibold text-gray-900 dark:text-white">{fmtMoney(seg.avg_monetary)}</span>
-          <span className="text-slate-400">avg spend</span>
-        </div>
+      <div className="flex shrink-0 items-center gap-2.5 tabular-nums">
+        <span className="text-[11px] font-bold text-gray-900 dark:text-white">{fmtInt(seg.count)}</span>
+        <span className="w-16 text-end text-[10px] font-medium text-slate-400">{fmtMoney(seg.revenue, true)}</span>
       </div>
     </div>
   );
@@ -286,10 +283,17 @@ function SegmentCard({ seg }: { seg: Segment }) {
   const wide    = cw > 680;
 
   // Inject the active language into Nivo's node + tooltip renderers.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const nodeComponent = useMemo(() => (props: any) => <SegNode node={props.node} lang={language} />, [language]);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const tooltip = useMemo(() => (props: any) => <SegTooltip node={props.node} lang={language} />, [language]);
+  // Named inner components so eslint's react/display-name is satisfied.
+  const nodeComponent = useMemo(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const NivoNodeRenderer = (props: any) => <SegNode node={props.node} lang={language} />;
+    return NivoNodeRenderer;
+  }, [language]);
+  const tooltip = useMemo(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const NivoTooltipRenderer = (props: any) => <SegTooltip node={props.node} lang={language} />;
+    return NivoTooltipRenderer;
+  }, [language]);
 
   // Sorted segments for summary cards
   const sortedSegments = useMemo(
@@ -362,11 +366,11 @@ function SegmentCard({ seg }: { seg: Segment }) {
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
 
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               {/* ── Drawer Header ── */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Users className="h-5 w-5 text-emerald-500" />
                   <div>
@@ -420,21 +424,24 @@ function SegmentCard({ seg }: { seg: Segment }) {
               </div>
 
               {/* ── Drawer Content ── */}
-              <div className="flex-1 overflow-y-auto p-6">
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-5">
 
-                  {/* ── Left Panel: Segment Summary Cards (col-span-2) ── */}
+                  {/* ── Left Panel: Segment Summary (compact list, col-span-2) ── */}
                   <div className="lg:col-span-2">
-                    <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       {ar ? 'ملخص الشرائح' : 'Segment Summary'}
                     </h3>
-                    <div className="flex flex-col gap-2">
+                    <div className="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-100 bg-white dark:divide-white/5 dark:border-white/5 dark:bg-[#1c222e]">
                       {sortedSegments.map((seg) => (
                         <SegmentCard key={seg.segment} seg={seg} />
                       ))}
                     </div>
-                    {/* ── AI Insights Section (Under Segment Summary) ── */}
-                    <DrawerInsights insights={storeData.insights} data={storeData} />
+
+                    {/* ── AI Insights — under the segment summary ── */}
+                    <div className="mt-3">
+                      <DrawerInsights insights={storeData.insights} data={storeData} />
+                    </div>
                   </div>
 
                   {/* ── Right Panel: Customer Roster Table (col-span-3) ── */}
@@ -450,29 +457,29 @@ function SegmentCard({ seg }: { seg: Segment }) {
                       </span>
                     </div>
 
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="sticky top-0 z-10 bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                           <tr>
-                            <th className="px-3 py-2.5 text-start font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-start font-bold">
                               {ar ? 'رقم العميل' : 'Customer'}
                             </th>
-                            <th className="px-3 py-2.5 text-start font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-start font-bold">
                               {ar ? 'الاسم' : 'Name'}
                             </th>
-                            <th className="px-3 py-2.5 text-center font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-center font-bold">
                               {ar ? 'درجة RFM' : 'RFM Score'}
                             </th>
-                            <th className="px-3 py-2.5 text-start font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-start font-bold">
                               {ar ? 'الشريحة' : 'Segment'}
                             </th>
-                            <th className="px-3 py-2.5 text-end font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-end font-bold">
                               {ar ? 'الأخيرة (أيام)' : 'Recency'}
                             </th>
-                            <th className="px-3 py-2.5 text-end font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-end font-bold">
                               {ar ? 'التكرار' : 'Frequency'}
                             </th>
-                            <th className="px-3 py-2.5 text-end font-bold whitespace-nowrap">
+                            <th className="px-2.5 py-1.5 text-end font-bold">
                               {ar ? 'الإنفاق' : 'Spend'}
                             </th>
                           </tr>
@@ -485,24 +492,24 @@ function SegmentCard({ seg }: { seg: Segment }) {
                               </td>
                             </tr>
                           ) : (
-                            filteredCustomers.map((c) => (
+                            topSlice(filteredCustomers).map((c) => (
                               <tr
                                 key={c.customer_id}
                                 className="hover:bg-emerald-50/20 dark:hover:bg-white/5 transition-colors"
                               >
                                 {/* Customer ID */}
-                                <td className="px-3 py-2.5 font-mono text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                                <td className="px-2.5 py-1.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
                                   {c.customer_id}
                                 </td>
-                                <td className="px-3 py-2.5 font-semibold text-gray-900 dark:text-white whitespace-nowrap">
+                                <td className="px-2.5 py-1.5 font-semibold text-gray-900 dark:text-white">
                                   {c.name && c.name !== c.customer_id ? c.name : c.customer_id}
                                 </td>
                                 {/* RFM Score Pills */}
-                                <td className="px-3 py-2.5 text-center">
+                                <td className="px-2.5 py-1.5 text-center">
                                   <RfmPills R={c.R} F={c.F} M={c.M} />
                                 </td>
                                 {/* Segment Badge */}
-                                <td className="px-3 py-2.5 whitespace-nowrap">
+                                <td className="px-2.5 py-1.5">
                                   <span
                                     className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
                                     style={{ backgroundColor: meta(c.segment).color }}
@@ -511,27 +518,28 @@ function SegmentCard({ seg }: { seg: Segment }) {
                                   </span>
                                 </td>
                                 {/* Recency */}
-                                <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-300">
                                   {c.recency_days}d
                                 </td>
                                 {/* Frequency */}
-                                <td className="px-3 py-2.5 text-end tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-300">
                                   {fmtInt(c.frequency)}
                                 </td>
                                 {/* Spend */}
-                                <td className="px-3 py-2.5 text-end tabular-nums font-bold text-gray-900 dark:text-white whitespace-nowrap">
+                                <td className="px-2.5 py-1.5 text-end tabular-nums font-bold text-gray-900 dark:text-white">
                                   {fmtMoney(c.monetary, false)}
                                 </td>
                               </tr>
                             ))
                           )}
                         </tbody>
+                        <TopNote total={filteredCustomers.length} />
                       </table>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>{/* /rtl wrapper */}
+            </div>{/* /drawer-content */}
           </div>
         </div>,
         document.body

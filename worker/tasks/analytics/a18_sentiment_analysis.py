@@ -304,6 +304,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
 
     # ── Per-product / per-category aggregates ───────────────────────────────
     by_category = None
+    export_categories: list = []
+    export_products: list = []
     if has_col(df, "category"):
         sub = df.dropna(subset=["category"]).copy()
         if not sub.empty:
@@ -318,16 +320,16 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             )
             cat_agg["positive_pct"] = (cat_agg["positive"] / cat_agg["comments"] * 100).round(2)
             cat_agg["negative_pct"] = (cat_agg["negative"] / cat_agg["comments"] * 100).round(2)
-            by_category = [
-                {
+            def _cat_row(r: dict) -> dict[str, Any]:
+                return {
                     "category": str(r["category"]),
                     "comments": int(r["comments"]),
                     "avg_score": round(float(r["avg_score"]), 3),
                     "positive_pct": float(r["positive_pct"]),
                     "negative_pct": float(r["negative_pct"]),
                 }
-                for r in cat_agg.head(20).to_dict("records")
-            ]
+            export_categories = [_cat_row(r) for r in cat_agg.to_dict("records")]
+            by_category = [_cat_row(r) for r in cat_agg.head(20).to_dict("records")]
 
     by_product = None
     if has_col(df, "product_id"):
@@ -342,6 +344,12 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         prod_agg = prod_agg[prod_agg["comments"] >= 5]  # noise floor
         if not prod_agg.empty:
             prod_agg = prod_agg.sort_values("avg_score", ascending=False)
+            export_products = [
+                {"product_id": str(r["product_id"]),
+                 "comments": int(r["comments"]),
+                 "avg_score": round(float(r["avg_score"]), 3)}
+                for r in prod_agg.to_dict("records")
+            ]
             by_product = [
                 {"product_id": str(r["product_id"]),
                  "comments": int(r["comments"]),
@@ -370,6 +378,13 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_product": by_product,
         "top_positive": top_positive,
         "top_negative": top_negative,
+        # Uncapped: every scored comment (within the MAX_COMMENTS analysis
+        # sample) + full per-category/per-product sentiment tables.
+        "export": {
+            "comments": [_to_top_record(r) for r in df.sort_values("_score", ascending=False).to_dict("records")],
+            "categories": export_categories,
+            "products": export_products,
+        },
         "warning": None,
     }
 

@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
           {/* Headline */}
           <div className="mb-8 text-center">
             <h1 className="text-gray-900 dark:text-white text-[28px] font-bold leading-tight tracking-tight">Reset Password</h1>
-            <p className="mt-2 text-slate-500 dark:text-slate-400 text-sm">Enter your email and we'll send you a link to reset your password.</p>
+            <p className="mt-2 text-slate-500 dark:text-slate-400 text-sm">Enter your email and we&apos;ll send you a link to reset your password.</p>
           </div>
 
           {status === 'success' ? (
@@ -81,6 +81,7 @@ export default function ForgotPasswordPage() {
               <label className="flex flex-col gap-2">
                 <span className="text-gray-900 dark:text-slate-200 text-sm font-medium leading-normal">Email Address</span>
                 <input 
+                  name="email"
                   type="email"
                   required
                   value={email}

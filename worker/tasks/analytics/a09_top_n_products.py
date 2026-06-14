@@ -222,5 +222,12 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "top_by_aov": top_by_aov,
         "top_by_margin": top_by_margin,
         "bottom_by_revenue": bottom_by_revenue,
+        # Uncapped: every product with the full metric set, revenue-ranked.
+        "export": {
+            "products": [
+                _build_record(r, name_map, cat_map, brand_map, has_quantity, has_cost)
+                for r in prod.sort_values("revenue", ascending=False).to_dict("records")
+            ],
+        },
         "warning": None,
     }

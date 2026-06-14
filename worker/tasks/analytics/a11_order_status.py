@@ -245,6 +245,22 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
                 for r in piv.to_dict("records")
             ]
 
+    # Format full ledger for export
+    export_ledger = []
+    if has_col(df, "order_id"):
+        for r in df.to_dict("records"):
+            rec = {
+                "order_id": str(r.get("order_id", "")),
+                "status": str(r.get("status", "")),
+                "category": str(r.get("_category", "")),
+            }
+            if has_col(df, "order_date"):
+                dt = r.get("order_date")
+                rec["order_date"] = pd.Timestamp(dt).isoformat() if pd.notna(dt) else ""
+            if has_revenue:
+                rec["revenue"] = round(float(r.get("_revenue", 0.0)), 2)
+            export_ledger.append(rec)
+
     return {
         "summary": {
             "n_orders": n_orders,
@@ -259,5 +275,11 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_status": by_status,
         "by_category": by_category,
         "monthly_trend": monthly_trend,
+        "export": {
+            "status_summary": by_status,
+            "category_summary": by_category,
+            "monthly_trend": monthly_trend or [],
+            "order_ledger": export_ledger
+        },
         "warning": None,
     }

@@ -24,6 +24,8 @@ import { ClipboardList, X, ShieldCheck, Flame, Trash2, ArrowUpRight, Sparkles, T
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, moneyAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 export function A07AbcClassification() {
   const storeData = useAnalyticsStore((s) => s.modules['a07']) || {};
@@ -184,7 +186,7 @@ function AbcTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 9, fill: '#94a3b8' }}
-              width={40}
+              width={moneyAxisWidth((byTier ?? []).map((d: any) => d?.revenue))}
             />
             {/* Right Y-Axis for Product Share */}
             <YAxis
@@ -194,7 +196,7 @@ function AbcTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 9, fill: '#94a3b8' }}
-              width={30}
+              width={44}
             />
             <Tooltip
               content={<AbcTooltip />}
@@ -245,11 +247,11 @@ function AbcTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <ClipboardList className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -268,7 +270,7 @@ function AbcTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                   
                   {/* Left Column: The VIP List (Tier A) */}
@@ -280,30 +282,31 @@ function AbcTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
                     <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">
                       {L.vipSub}
                     </p>
-                    <div className="overflow-x-auto rounded-lg border border-emerald-100 dark:border-emerald-950/20 max-h-[500px]">
+                    <div className="overflow-hidden rounded-lg border border-emerald-100 dark:border-emerald-950/20">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="sticky top-0 bg-emerald-50/50 dark:bg-emerald-950/10 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
                           <tr>
-                            <th className="px-3 py-2.5 text-start">{L.rank}</th>
-                            <th className="px-3 py-2.5 text-start">{L.sku}</th>
-                            <th className="px-3 py-2.5 text-start">{L.name}</th>
-                            <th className="px-3 py-2.5 text-start">{L.category}</th>
-                            <th className="px-3 py-2.5 text-end">{L.revenue}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.rank}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.sku}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.name}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.category}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.revenue}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-emerald-100/30 dark:divide-emerald-950/10">
-                          {vipList.map((p) => (
+                          {topSlice(vipList).map((p) => (
                             <tr key={p.product_id} className="hover:bg-emerald-50/5 dark:hover:bg-emerald-950/5">
-                              <td className="px-3 py-2 font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">#{p.rank}</td>
-                              <td className="px-3 py-2 font-mono text-slate-500 dark:text-slate-400 text-[11px]">{p.product_id}</td>
-                              <td className="px-3 py-2 font-semibold text-gray-800 dark:text-gray-200 truncate max-w-[150px]" title={p.name || ''}>{p.name}</td>
-                              <td className="px-3 py-2 text-slate-500 dark:text-slate-400">{p.category}</td>
-                              <td className="px-3 py-2 text-end font-bold tabular-nums text-gray-900 dark:text-white">
+                              <td className="px-2.5 py-1.5 font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">#{p.rank}</td>
+                              <td className="px-2.5 py-1.5 font-mono text-slate-500 dark:text-slate-400 text-[11px]">{p.product_id}</td>
+                              <td className="px-2.5 py-1.5 font-semibold text-gray-800 dark:text-gray-200 truncate max-w-[150px]" title={p.name || ''}>{p.name}</td>
+                              <td className="px-2.5 py-1.5 text-slate-500 dark:text-slate-400">{p.category}</td>
+                              <td className="px-2.5 py-1.5 text-end font-bold tabular-nums text-gray-900 dark:text-white">
                                 {formatMoney(p.revenue)}
                               </td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={vipList.length} />
                       </table>
                     </div>
                   </div>
@@ -317,30 +320,31 @@ function AbcTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
                     <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">
                       {L.deadSub}
                     </p>
-                    <div className="overflow-x-auto rounded-lg border border-rose-100 dark:border-rose-950/20 max-h-[500px]">
+                    <div className="overflow-hidden rounded-lg border border-rose-100 dark:border-rose-950/20">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead className="sticky top-0 bg-rose-50/50 dark:bg-rose-950/10 text-[10px] font-bold text-rose-700 dark:text-rose-400">
                           <tr>
-                            <th className="px-3 py-2.5 text-start">{L.rank}</th>
-                            <th className="px-3 py-2.5 text-start">{L.sku}</th>
-                            <th className="px-3 py-2.5 text-start">{L.name}</th>
-                            <th className="px-3 py-2.5 text-start">{L.category}</th>
-                            <th className="px-3 py-2.5 text-end">{L.revenue}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.rank}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.sku}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.name}</th>
+                            <th className="px-2.5 py-1.5 text-start">{L.category}</th>
+                            <th className="px-2.5 py-1.5 text-end">{L.revenue}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-rose-100/30 dark:divide-rose-950/10">
-                          {deadStock.map((p) => (
+                          {topSlice(deadStock).map((p) => (
                             <tr key={p.product_id} className="hover:bg-rose-50/5 dark:hover:bg-rose-950/5">
-                              <td className="px-3 py-2 font-bold text-rose-600 dark:text-rose-400 tabular-nums">#{p.rank}</td>
-                              <td className="px-3 py-2 font-mono text-slate-500 dark:text-slate-400 text-[11px]">{p.product_id}</td>
-                              <td className="px-3 py-2 font-semibold text-gray-800 dark:text-gray-200 truncate max-w-[150px]" title={p.name || ''}>{p.name}</td>
-                              <td className="px-3 py-2 text-slate-500 dark:text-slate-400">{p.category}</td>
-                              <td className="px-3 py-2 text-end font-bold tabular-nums text-gray-900 dark:text-white">
+                              <td className="px-2.5 py-1.5 font-bold text-rose-600 dark:text-rose-400 tabular-nums">#{p.rank}</td>
+                              <td className="px-2.5 py-1.5 font-mono text-slate-500 dark:text-slate-400 text-[11px]">{p.product_id}</td>
+                              <td className="px-2.5 py-1.5 font-semibold text-gray-800 dark:text-gray-200 truncate max-w-[150px]" title={p.name || ''}>{p.name}</td>
+                              <td className="px-2.5 py-1.5 text-slate-500 dark:text-slate-400">{p.category}</td>
+                              <td className="px-2.5 py-1.5 text-end font-bold tabular-nums text-gray-900 dark:text-white">
                                 {formatMoney(p.revenue)}
                               </td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={deadStock.length} />
                       </table>
                     </div>
                   </div>

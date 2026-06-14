@@ -140,9 +140,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             .astype(str)
             .to_dict()
         )
-    worst = df.nlargest(min(15, n_orders), "delivery_days")
-    worst_orders = []
-    for r in worst.to_dict("records"):
+    def _delay_rec(r: dict) -> dict[str, Any]:
         rec: dict[str, Any] = {"delivery_days": int(r["delivery_days"])}
         if "order_date" in r and pd.notna(r.get("order_date")):
             rec["order_date"] = str(pd.to_datetime(r["order_date"]).date())
@@ -151,7 +149,14 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
                 rec[c] = str(r[c])
         if "product_id" in rec:
             rec["name"] = name_map.get(r["product_id"], rec["product_id"])
-        worst_orders.append(rec)
+        return rec
+
+    worst_orders = [_delay_rec(r) for r in df.nlargest(min(15, n_orders), "delivery_days").to_dict("records")]
+    # Uncapped: every order's delivery record, slowest first.
+    export_orders = [
+        _delay_rec(r)
+        for r in df.sort_values("delivery_days", ascending=False).to_dict("records")
+    ]
 
     return {
         "summary": {
@@ -169,6 +174,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_status":     by_status,
         "monthly_trend": monthly_trend,
         "worst_orders":  worst_orders,
+        "export": {"orders": export_orders},
         "warning": None,
     }
 

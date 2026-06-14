@@ -1,11 +1,14 @@
 """Customers router — paginated list, detail, and filtering."""
 
+import io
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy import asc, desc, func
 from sqlalchemy.orm import Session
 
+from app.core.excel_export import XLSX_MEDIA_TYPE, build_table_xlsx
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
@@ -95,6 +98,66 @@ def get_customers_summary(
         avg_ltv=float(avg_ltv),
         vip_count=vip_count,
         at_risk_count=at_risk_count
+    )
+
+
+@router.get("/export.xlsx", summary="Download the filtered customer list as a formatted Excel workbook")
+def export_customers_xlsx(
+    search: str | None = Query(default=None, description="Search by name, email, or external_id"),
+    segment: str | None = Query(default=None, description="Filter by ai_segment"),
+    region: str | None = Query(default=None, description="Filter by region"),
+    sort_by: str = Query(default="lifetime_value", description="Sort field"),
+    sort_dir: str = Query(default="desc", pattern="^(asc|desc)$"),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Export every customer matching the current filters (no pagination) as a
+    single-sheet .xlsx. Mirrors the list endpoint's filter/sort semantics."""
+    query = db.query(Customer).filter(
+        Customer.user_id == current_user.id,
+        Customer.deleted_at.is_(None),
+    )
+
+    if search:
+        search_term = f"%{search}%"
+        query = query.filter(
+            (Customer.full_name.ilike(search_term))
+            | (Customer.email.ilike(search_term))
+            | (Customer.external_id.ilike(search_term))
+        )
+    if segment:
+        query = query.filter(Customer.ai_segment == segment)
+    if region:
+        query = query.filter(Customer.region == region)
+
+    sort_col = _SORT_FIELDS.get(sort_by, Customer.lifetime_value)
+    query = query.order_by(desc(sort_col) if sort_dir == "desc" else asc(sort_col))
+
+    rows = [
+        {
+            "customer": c.full_name or c.external_id or c.email or "",
+            "email": c.email,
+            "region": c.region,
+            "country": c.country,
+            "first_purchase_date": (
+                c.first_purchase_date.isoformat() if c.first_purchase_date else None
+            ),
+            "total_orders": c.total_orders,
+            "lifetime_value": float(c.lifetime_value) if c.lifetime_value is not None else 0.0,
+            "clv_predicted": float(c.clv_predicted) if c.clv_predicted is not None else None,
+            "churn_risk_score": (
+                float(c.churn_risk_score) if c.churn_risk_score is not None else None
+            ),
+            "segment": c.ai_segment,
+        }
+        for c in query.all()
+    ]
+
+    workbook = build_table_xlsx(rows, sheet_name="Customers")
+    return StreamingResponse(
+        io.BytesIO(workbook),
+        media_type=XLSX_MEDIA_TYPE,
+        headers={"Content-Disposition": 'attachment; filename="insightx_customers.xlsx"'},
     )
 
 

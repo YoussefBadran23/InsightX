@@ -70,6 +70,25 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
     cust["rank"]    = cust.index + 1
     cust["rev_pct"] = (cust["lifetime_value"] / total_rev * 100).round(3) if total_rev > 0 else 0.0
 
+    def _cust_rec(r: dict) -> dict[str, Any]:
+        rec: dict[str, Any] = {
+            "rank":           int(r["rank"]),
+            "customer_id":    str(r["customer_id"]),
+            "name":           name_map.get(str(r["customer_id"])),
+            "email":          email_map.get(str(r["customer_id"])),
+            "region":         region_map.get(str(r["customer_id"])),
+            "lifetime_value": round(float(r["lifetime_value"]), 2),
+            "n_orders":       int(r["n_orders"]),
+            "aov":            float(r["aov"]),
+            "rev_pct":        float(r["rev_pct"]),
+        }
+        if "first_order" in r and pd.notna(r.get("first_order")):
+            rec["first_order"] = str(pd.to_datetime(r["first_order"]).date())
+            rec["last_order"]  = str(pd.to_datetime(r["last_order"]).date())
+        return rec
+
+    export_customers = [_cust_rec(r) for r in cust.to_dict("records")]
+
     top = cust.head(TOP_N)
     top_records = []
     for r in top.to_dict("records"):
@@ -103,6 +122,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "top_100_pct_share": round(top_100_rev / total_rev * 100, 2) if total_rev else 0.0,
         },
         "top_customers": top_records,
+        # Uncapped: every customer, revenue-ranked.
+        "export": {"customers": export_customers},
         "warning": None,
     }
 

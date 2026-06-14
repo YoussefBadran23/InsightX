@@ -135,6 +135,11 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "age_distribution":     age_distribution,
         "gender_distribution":  gender_distribution,
         "revenue_by_age_bucket": revenue_by_age,
+        "export": {
+            "age_distribution": age_distribution or [],
+            "gender_distribution": gender_distribution or [],
+            "revenue_by_age": revenue_by_age or [],
+        },
         "warning": None,
     }
 

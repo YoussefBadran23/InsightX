@@ -226,9 +226,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         )
 
     # ── Top spenders ────────────────────────────────────────────────────────
-    top = cust.nlargest(20, "lifetime_value")
-    top_spenders = []
-    for r in top.to_dict("records"):
+    def _cust_rec(r: dict) -> dict[str, Any]:
         cid = str(r["customer_id"])
         rec = {
             "customer_id": cid,
@@ -242,7 +240,14 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             rec["last_order"] = str(r["last_order"])
             rec["lifespan_days"] = int(r.get("lifespan_days", 0))
             rec["recency_days"] = int(r.get("recency_days", 0))
-        top_spenders.append(rec)
+        return rec
+
+    top_spenders = [_cust_rec(r) for r in cust.nlargest(20, "lifetime_value").to_dict("records")]
+    # Uncapped: every customer's LTV profile, highest spend first.
+    all_customers_ltv = [
+        _cust_rec(r)
+        for r in cust.sort_values("lifetime_value", ascending=False).to_dict("records")
+    ]
 
     return {
         "summary": {
@@ -261,5 +266,8 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "lifespan_distribution": lifespan_dist,
         "lifespan_tiers": lifespan_tiers,
         "top_spenders": top_spenders,
+        "export": {
+            "customers": all_customers_ltv,
+        },
         "warning": None,
     }

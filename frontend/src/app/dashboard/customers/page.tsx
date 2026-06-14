@@ -80,69 +80,30 @@ export default function CustomersPage() {
     );
   };
 
+  const [exporting, setExporting] = useState(false);
   const handleExport = async () => {
+    // Download the full filtered customer list as a backend-generated, formatted
+    // .xlsx workbook (replaces the old client-side CSV — Excel reads Arabic
+    // names natively, with no encoding/BOM issues).
+    setExporting(true);
     try {
-      let allCustomers: Customer[] = [];
-      let currentPage = 1;
-      let totalPages = 1;
-
-      do {
-        const res = await customersApi.list({
-          page: currentPage,
-          page_size: 100,
-          search: search || undefined,
-          sort_by: sortBy,
-          sort_dir: sortDir,
-        });
-        
-        const env = res.data as { total: number; pages: number; items: Customer[] };
-        if (env.items) {
-          allCustomers = [...allCustomers, ...env.items];
-        }
-        totalPages = env.pages || 1;
-        currentPage++;
-      } while (currentPage <= totalPages);
-
-      if (!allCustomers.length) return;
-
-      const headers = [
-        t('cust_thCustomer', language),
-        t('cust_thLocation', language),
-        t('cust_thFirstPurchase', language),
-        t('cust_thOrders', language),
-        t('cust_thLtv', language),
-        t('cust_thSegment', language)
-      ];
-      
-      const csvContent = [
-        headers.join(','),
-        ...allCustomers.map((c: Customer) => {
-          const name = c.full_name || c.external_id || c.email || '';
-          const location = [c.region, c.country].filter(Boolean).join(', ') || 'Unknown';
-          const segment = c.ai_segment ? SEGMENT_CONFIG[c.ai_segment]?.label || c.ai_segment : 'Unknown';
-          
-          return [
-            `"${name.replace(/"/g, '""')}"`,
-            `"${location.replace(/"/g, '""')}"`,
-            `"${c.first_purchase_date || 'N/A'}"`,
-            c.total_orders,
-            `"${formatMoney(Number(c.lifetime_value) || 0)}"`,
-            `"${segment.replace(/"/g, '""')}"`
-          ].join(',');
-        })
-      ].join('\n');
-
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const res = await customersApi.exportXlsx({
+        search: search || undefined,
+        sort_by: sortBy,
+        sort_dir: sortDir,
+      });
+      const url = URL.createObjectURL(res.data as Blob);
       const link = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', 'customers_export.csv');
-      link.style.visibility = 'hidden';
+      link.href = url;
+      link.download = 'insightx_customers.xlsx';
       document.body.appendChild(link);
       link.click();
-      document.body.removeChild(link);
+      link.remove();
+      URL.revokeObjectURL(url);
     } catch (err) {
       console.error('Export failed:', err);
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -158,7 +119,7 @@ export default function CustomersPage() {
             </p>
           </div>
           <div className="flex gap-3">
-            <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover rounded-lg text-white font-medium text-sm shadow-lg shadow-primary/20 transition-colors cursor-pointer">
+            <button onClick={handleExport} disabled={exporting} className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover disabled:opacity-60 rounded-lg text-white font-medium text-sm shadow-lg shadow-primary/20 transition-colors cursor-pointer">
               <Download className="w-5 h-5" />
               {t('cust_export', language)}
             </button>

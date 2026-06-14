@@ -29,6 +29,8 @@ import { X, Plus, Sparkles, Layers, ArrowUpRight, ShoppingCart, AlertTriangle } 
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 export function A03MarketBasket({ compact = false }: { compact?: boolean }) {
@@ -136,7 +138,7 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
         topBundles: 'أفضل فرص التجميع',
         aiInsights: 'رؤى الذكاء الاصطناعي',
         avgTx: 'متوسط المعاملة',
-        rankCol: 'الترتيب', productA: 'المنتج أ', productB: 'المنتج ب', coocCol: 'التكرار',
+        rankCol: 'الترتيب', productPair: 'زوج المنتجات', coocCol: 'التكرار',
         confCol: 'الثقة', liftCol: 'الرفع', revenueCol: 'الأثر الإيرادي',
         totalPairs: 'إجمالي الأزواج', multiItemRate: 'معدّل التعدد', avgBasket: 'متوسط السلة', maxBasket: 'أكبر سلة',
         close: 'إغلاق',
@@ -149,7 +151,7 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
         topBundles: 'Top Bundle Opportunities',
         aiInsights: 'AI Insights',
         avgTx: 'Avg transaction',
-        rankCol: 'Rank', productA: 'Product Name', productB: 'Product Name', coocCol: 'Co-occ.',
+        rankCol: 'Rank', productPair: 'Product Pair', coocCol: 'Co-occ.',
         confCol: 'Confidence', liftCol: 'Lift', revenueCol: 'Revenue Impact',
         totalPairs: 'Total Pairs', multiItemRate: 'Multi-item Rate', avgBasket: 'Avg Basket Size', maxBasket: 'Max Basket',
         close: 'Close',
@@ -274,7 +276,7 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-white/10 dark:bg-surface-card"
+            className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-surface-card"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -333,11 +335,11 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
 
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Layers className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -357,7 +359,7 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
               </div>
 
               {/* Drawer Scrollable Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* ── Global Summary Bar: 4 stat tiles ── */}
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -368,59 +370,71 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
                 </div>
 
                 {/* ── Main Grid: Table (left) + Bundle Cards (right) ── */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-5">
 
                   {/* LEFT: Full Affinity Matrix Table (col-span-3) */}
                   <div className="lg:col-span-3 flex flex-col gap-2">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                       {ar ? `مصفوفة التقارب الكاملة — جميع الأزواج الـ ${allRows.length}` : `Full Affinity Matrix — All ${allRows.length} Pairs`}
                     </h3>
-                    <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
-                      <table className="w-full text-left text-xs border-collapse whitespace-nowrap">
+                    <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
+                      <table className="w-full table-fixed text-left text-xs border-collapse">
                         <thead className="sticky top-0 z-10 bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                           <tr>
-                            <th className="px-3 py-2 font-bold w-12">{L.rankCol}</th>
-                            <th className="px-3 py-2 font-bold min-w-[140px]">{L.productA}</th>
-                            <th className="px-3 py-2 font-bold min-w-[140px]">{L.productB}</th>
-                            <th className="px-3 py-2 text-center font-bold w-20">{L.coocCol}</th>
-                            <th className="px-3 py-2 font-bold w-28">{L.confCol}</th>
-                            <th className="px-3 py-2 font-bold w-20">{L.liftCol}</th>
-                            <th className="px-3 py-2 text-end font-bold w-28">{L.revenueCol}</th>
+                            {/* The two product columns were merged into a single
+                                "Product Pair" column: it shows the concatenated
+                                names (not raw IDs) and frees the width the fixed
+                                numeric columns need so headers no longer crush. */}
+                            <th className="px-2 py-2 font-bold w-8 align-middle whitespace-nowrap">{L.rankCol}</th>
+                            <th className="px-2 py-2 font-bold align-middle">{L.productPair}</th>
+                            <th className="px-2 py-2 text-center font-bold w-12 align-middle whitespace-nowrap">{L.coocCol}</th>
+                            <th className="px-2 py-2 font-bold w-20 align-middle whitespace-nowrap">{L.confCol}</th>
+                            <th className="px-2 py-2 font-bold w-14 align-middle whitespace-nowrap">{L.liftCol}</th>
+                            <th className="px-2 py-2 text-end font-bold w-24 align-middle whitespace-nowrap">{L.revenueCol}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                          {allRows.map((r, i) => (
+                          {topSlice(allRows).map((r, i) => (
                             <tr
                               key={r.key}
                               className="cursor-pointer hover:bg-blue-50/30 dark:hover:bg-white/5 transition-colors"
                               onClick={() => { setSelected(r); setBundleNote(false); }}
                             >
-                              <td className="px-3 py-2.5 font-bold text-gray-900 dark:text-white tabular-nums">
+                              <td className="px-2.5 py-2 font-bold text-gray-900 dark:text-white tabular-nums align-middle">
                                 {i + 1}
                               </td>
-                              <td className="px-3 py-2.5 text-gray-800 dark:text-slate-200 font-medium align-middle">
-                                <span className="block truncate max-w-[180px]" title={r.antName}>{r.antName}</span>
+                              <td className="px-2.5 py-2 align-middle">
+                                {/* Concatenated product-name pair (e.g. "Product A + Product B"). */}
+                                <span
+                                  className="block truncate font-medium text-gray-800 dark:text-slate-200"
+                                  title={`${r.antName} + ${r.conName}`}
+                                >
+                                  {r.antName}
+                                  <span className="mx-1 font-bold text-slate-400 dark:text-slate-500">+</span>
+                                  <span className="text-gray-600 dark:text-slate-400">{r.conName}</span>
+                                </span>
                               </td>
-                              <td className="px-3 py-2.5 text-gray-600 dark:text-slate-400 align-middle">
-                                <span className="block truncate max-w-[180px]" title={r.conName}>{r.conName}</span>
-                              </td>
-                              <td className="px-3 py-2.5 text-center tabular-nums text-slate-600 dark:text-slate-400">
+                              <td className="px-2.5 py-1.5 text-center tabular-nums text-slate-600 dark:text-slate-400">
                                 {fmtInt(r.co_occurrences)}
                               </td>
-                              <td className="px-3 py-2.5">
+                              <td className="px-2.5 py-1.5">
                                 <ConfidenceBar confidence={r.confidence} />
                               </td>
-                              <td className="px-3 py-2.5">
+                              <td className="px-2.5 py-1.5">
                                 <LiftBadge lift={r.lift} />
                               </td>
-                              <td className="px-3 py-2.5 text-end tabular-nums font-semibold text-slate-800 dark:text-slate-200">
+                              <td className="px-2.5 py-1.5 text-end tabular-nums font-semibold text-slate-800 dark:text-slate-200">
                                 {fmtMoney(r.revenue_impact, false)}
                               </td>
                             </tr>
                           ))}
                         </tbody>
+                      <TopNote total={allRows.length} />
                       </table>
                     </div>
+
+                    {/* ── AI Insights — fills the space under the matrix ── */}
+                    <DrawerInsights insights={storeData.insights} data={storeData} />
                   </div>
 
                   {/* RIGHT: Bundle Opportunity Estimator (col-span-2) */}
@@ -476,13 +490,10 @@ function ConfidenceBar({ confidence }: { confidence: number }) {
                         );
                       })}
                     </div>
-
-                    {/* ── AI Insights ── */}
-                    <DrawerInsights insights={storeData.insights} data={storeData} />
                   </div>
                 </div>
               </div>
-            </div>{/* /rtl wrapper */}
+            </div>{/* /drawer-content */}
           </div>{/* /panel */}
         </div>,
         portalNode
@@ -502,7 +513,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function SummaryTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col rounded-xl border border-gray-100 bg-gray-50/60 px-4 py-3 dark:border-white/5 dark:bg-white/5">
+    <div className="flex flex-col rounded-xl border border-gray-100 bg-gray-50/60 px-2.5 py-1.5 dark:border-white/5 dark:bg-white/5">
       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</span>
       <span className="mt-1 text-xl font-extrabold leading-none text-gray-900 dark:text-white">{value}</span>
     </div>

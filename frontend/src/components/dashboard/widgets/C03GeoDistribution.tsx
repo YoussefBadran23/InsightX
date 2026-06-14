@@ -17,6 +17,8 @@ import { useUiStore } from '@/stores/uiStore';
 import { num, pct, asNum } from '@/lib/widgets/format';
 import { WidgetEmpty } from './WidgetEmpty';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, yAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
 import { DrawerCsvButton } from './DrawerCsvButton';
 
 interface GeoChartItem {
@@ -55,10 +57,14 @@ function normalize(raw: any): C03VM | null {
   if (!found) return null;
   const [labelKey, rows] = found;
 
-  // Region annotation only makes sense when we're at city level AND the
-  // module also produced a region rollup is not joinable per-city — module
-  // emits marginals only, so region stays null for city rows.
   const top = rows[0];
+
+  // Each city row now carries its own `region` (backend attaches it). Prefer
+  // that; fall back to the grouping label when we're already at region level.
+  const regionOf = (r: any): string | null => {
+    if (r.region != null && String(r.region).trim() !== '') return String(r.region);
+    return labelKey === 'region' ? String(r[labelKey]) : null;
+  };
 
   return {
     topCity: String(top[labelKey]),
@@ -70,7 +76,7 @@ function normalize(raw: any): C03VM | null {
     })),
     regionalLedger: rows.slice(0, 50).map((r: any) => ({
       city: String(r[labelKey]),
-      region: labelKey === 'region' ? String(r[labelKey]) : null,
+      region: regionOf(r),
       customers: asNum(r.customers) ?? 0,
       share_pct: asNum(r.cust_pct),
     })),
@@ -168,7 +174,7 @@ export default function C03GeoDistribution() {
               tickLine={false}
               axisLine={false}
               tick={{ fontSize: 10, fontWeight: 'bold', fill: '#94a3b8' }}
-              width={90}
+              width={yAxisWidth((vm.geoChart ?? []).map((r: any) => r?.city))}
             />
             <Tooltip
               content={<GeoTooltip ar={ar} />}
@@ -209,11 +215,11 @@ export default function C03GeoDistribution() {
 
             {/* Slide-out Panel */}
             <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${
-              ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'
+              'ml-auto animate-slide-in-right'
             }`}>
 
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <Globe className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -232,45 +238,46 @@ export default function C03GeoDistribution() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
 
                 {/* Drawer Body - Regional Ledger Table */}
                 <div className="flex flex-col gap-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
                     {L.ledgerTable}
                   </h3>
-                  <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                  <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
                         <tr>
-                          <th className="px-3 py-2 text-start font-bold">{L.city}</th>
-                          <th className="px-3 py-2 text-start font-bold">{L.region}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.customers}</th>
-                          <th className="px-3 py-2 text-end font-bold">{L.sharePct}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.city}</th>
+                          <th className="px-2.5 py-1.5 text-start font-bold">{L.region}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.customers}</th>
+                          <th className="px-2.5 py-1.5 text-end font-bold">{L.sharePct}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                        {vm.regionalLedger.map((row, i) => (
+                        {topSlice(vm.regionalLedger).map((row, i) => (
                           <tr key={`${row.city}-${i}`} className="hover:bg-blue-50/10 dark:hover:bg-white/5 font-medium">
-                            <td className="px-3 py-2.5 text-gray-950 dark:text-white font-bold flex items-center gap-1.5">
+                            <td className="px-2.5 py-1.5 text-gray-950 dark:text-white font-bold flex items-center gap-1.5">
                               <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: colorAt(i) }} />
                               <span className="truncate max-w-[150px]" title={row.city}>{row.city}</span>
                             </td>
-                            <td className="px-3 py-2.5 text-slate-600 dark:text-slate-400">
+                            <td className="px-2.5 py-1.5 text-slate-600 dark:text-slate-400">
                               <div className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-600 dark:bg-white/10 dark:text-gray-300">
                                 <MapPin className="h-3 w-3" />
                                 {row.region ?? '—'}
                               </div>
                             </td>
-                            <td className="px-3 py-2.5 text-end tabular-nums text-slate-900 dark:text-slate-200">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-900 dark:text-slate-200">
                               {num(row.customers)}
                             </td>
-                            <td className="px-3 py-2.5 text-end tabular-nums font-bold text-emerald-600 dark:text-emerald-400">
+                            <td className="px-2.5 py-1.5 text-end tabular-nums font-bold text-emerald-600 dark:text-emerald-400">
                               {pct(row.share_pct)}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={vm.regionalLedger.length} />
                     </table>
                   </div>
                 </div>

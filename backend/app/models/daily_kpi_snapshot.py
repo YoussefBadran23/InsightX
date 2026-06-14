@@ -69,6 +69,9 @@ class DailyKpiSnapshot(UUIDMixin, TimestampMixin, Base):
     revenue_latam: Mapped[Decimal] = mapped_column(
         Numeric(14, 2), nullable=False, default=Decimal("0.00")
     )
+    revenue_mena: Mapped[Decimal] = mapped_column(
+        Numeric(14, 2), nullable=False, default=Decimal("0.00")
+    )
 
     @property
     def revenue_by_region(self):
@@ -77,6 +80,7 @@ class DailyKpiSnapshot(UUIDMixin, TimestampMixin, Base):
             "EU": self.revenue_eu,
             "APAC": self.revenue_apac,
             "LATAM": self.revenue_latam,
+            "MENA": self.revenue_mena,
         }
 
     def __repr__(self) -> str:

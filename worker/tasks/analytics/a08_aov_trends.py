@@ -291,5 +291,12 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_month_of_year": by_moy,
         "new_vs_returning": new_vs_returning,
         "top_aov_days": top_aov_days,
+        "export": {
+            "daily_trends": daily_records,
+            "weekly_trends": weekly_records,
+            "monthly_trends": monthly_records,
+            "day_of_week": by_dow,
+            "month_of_year": by_moy,
+        },
         "warning": None,
     }

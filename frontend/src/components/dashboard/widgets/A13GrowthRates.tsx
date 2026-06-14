@@ -25,6 +25,9 @@ import { TrendingUp, X, ArrowUpRight, Calendar, Calculator, Sparkles, TrendingDo
 import { useUiStore } from '@/stores/uiStore';
 import { formatMoney } from '@/lib/currency';
 import { DrawerInsights } from './DrawerInsights';
+import { topSlice, moneyAxisWidth } from '@/lib/widgets/layout';
+import { TopNote } from './TopNote';
+import { downloadWidgetXlsx } from '@/lib/widgets/exportCsv';
 export function A13GrowthRates() {
   const storeData = useAnalyticsStore((s) => s.modules['a13']) || {};
   const data = storeData;
@@ -148,7 +151,7 @@ function nextPeriod(p: string): string {
   // Translations
   const L = ar
     ? {
-        exportCSV: 'تصدير CSV',
+        exportCSV: 'تصدير Excel',
         cmgrLabel: 'معدل النمو الشهري المركب',
         yoyLabel: 'النمو السنوي المقارن',
         viewLedger: 'عرض سجل النمو المالي',
@@ -170,9 +173,10 @@ function nextPeriod(p: string): string {
         insightGrowth: 'وتيرة النمو',
         insightYoY: 'المقارنة السنوية',
         insightQuarterly: 'الزخم الربع سنوي',
+        baseline: 'الأساس',
       }
     : {
-        exportCSV: 'Export CSV',
+        exportCSV: 'Export Excel',
         cmgrLabel: 'Compound Monthly Growth Rate (CMGR)',
         yoyLabel: 'Year-over-Year Growth',
         viewLedger: 'View Growth Ledger',
@@ -194,55 +198,27 @@ function nextPeriod(p: string): string {
         insightGrowth: 'Growth Pace',
         insightYoY: 'Annual Comparison',
         insightQuarterly: 'Quarterly Momentum',
+        baseline: 'Baseline',
       };
+
+  // Baseline period (first row) has no prior period to compare against, so
+  // MoM/YoY/QoQ are rightfully null — show a clean "Baseline" badge, not an
+  // empty/broken cell.
+  const BaselineBadge = () => (
+    <span
+      title={ar ? 'فترة الأساس — لا توجد بيانات سابقة للمقارنة' : 'Baseline period — no prior data to compare'}
+      className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-white/10 dark:text-slate-400"
+    >
+      {L.baseline}
+    </span>
+  );
 
   const trendText = summary.trend_label === 'growing' ? L.trendGrowing : summary.trend_label === 'shrinking' ? L.trendShrinking : L.trendStable;
 
-  const handleExportCsv = () => {
-    let csvContent = '';
-
-    // Monthly Data
-    if (monthly?.length) {
-      csvContent += 'Monthly Growth Ledger\n';
-      csvContent += ['Period', 'Revenue', 'Orders', 'AOV', 'MoM Growth %', 'YoY Growth %'].join(',') + '\n';
-      monthly.forEach(r => {
-        csvContent += [
-          r.period,
-          r.revenue,
-          r.orders,
-          r.aov,
-          r.mom_pct || '',
-          r.yoy_pct || ''
-        ].join(',') + '\n';
-      });
-      csvContent += '\n';
-    }
-
-    // Quarterly Data
-    if (quarterly?.length) {
-      csvContent += 'Quarterly Growth Ledger\n';
-      csvContent += ['Period', 'Revenue', 'Orders', 'AOV', 'QoQ Growth %'].join(',') + '\n';
-      quarterly.forEach(r => {
-        csvContent += [
-          r.period,
-          r.revenue,
-          r.orders,
-          r.aov,
-          r.qoq_pct || ''
-        ].join(',') + '\n';
-      });
-    }
-
-    if (!csvContent) return;
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', `growth_rates_export_${new Date().toISOString().split('T')[0]}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  // Export the full A13 workbook (monthly + quarterly growth ledgers) as a
+  // backend-generated, multi-sheet .xlsx.
+  const handleExportCsv = async () => {
+    await downloadWidgetXlsx('a13');
   };
 
   return (
@@ -294,7 +270,7 @@ function nextPeriod(p: string): string {
       {/* ── Composed Chart Area ── */}
       <div className="relative min-h-[160px] flex-1 w-full my-1">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={chartData} margin={{ top: 10, right: -5, left: -25, bottom: 0 }}>
+          <ComposedChart data={chartData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
             <XAxis
               dataKey="period"
               tick={{ fontSize: 9, fill: '#94a3b8', fontWeight: 'semibold' }}
@@ -306,7 +282,7 @@ function nextPeriod(p: string): string {
               tick={{ fontSize: 8, fill: '#94a3b8' }}
               axisLine={false}
               tickLine={false}
-              width={35}
+              width={moneyAxisWidth((chartData ?? []).map((d: any) => d?.revenue))}
             />
             <Tooltip content={<CustomTooltip />} cursor={{ fill: 'currentColor', opacity: 0.02 }} />
             
@@ -367,10 +343,10 @@ function nextPeriod(p: string): string {
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
               
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -398,7 +374,7 @@ function nextPeriod(p: string): string {
               <div className="flex border-b border-gray-100 px-6 dark:border-white/5">
                 <button
                   onClick={() => setActiveTab('monthly')}
-                  className={`border-b-2 px-4 py-3 text-sm font-bold transition-all ${
+                  className={`border-b-2 px-2.5 py-1.5 text-sm font-bold transition-all ${
                     activeTab === 'monthly'
                       ? 'border-blue-500 text-blue-600'
                       : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
@@ -408,7 +384,7 @@ function nextPeriod(p: string): string {
                 </button>
                 <button
                   onClick={() => setActiveTab('quarterly')}
-                  className={`border-b-2 px-4 py-3 text-sm font-bold transition-all ${
+                  className={`border-b-2 px-2.5 py-1.5 text-sm font-bold transition-all ${
                     activeTab === 'quarterly'
                       ? 'border-blue-500 text-blue-600'
                       : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
@@ -419,7 +395,7 @@ function nextPeriod(p: string): string {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 
                 {/* Forecast explanation pitch */}
                 <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-950/20 dark:bg-blue-950/5 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2">
@@ -433,7 +409,7 @@ function nextPeriod(p: string): string {
                 </div>
 
                 {/* Spreadsheet ledger table */}
-                <div className="overflow-x-auto rounded-lg border border-gray-100 dark:border-white/5">
+                <div className="overflow-hidden rounded-lg border border-gray-100 dark:border-white/5">
                   {activeTab === 'monthly' ? (
                     <table className="w-full text-left text-xs border-collapse">
                       <thead className="bg-gray-50 dark:bg-[#1c222e] text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
@@ -447,25 +423,26 @@ function nextPeriod(p: string): string {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5 font-medium">
-                        {monthly.map((r) => (
+                        {topSlice(monthly).map((r) => (
                           <tr key={r.period} className="hover:bg-blue-50/10 dark:hover:bg-white/5">
-                            <td className="px-4 py-3 text-gray-900 dark:text-white font-bold">{r.period}</td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-700 dark:text-slate-300 font-bold">{formatMoney(r.revenue)}</td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">{r.orders.toLocaleString()}</td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">{formatMoney(r.aov)}</td>
-                            <td className={`px-4 py-3 text-end font-extrabold tabular-nums ${
-                              r.mom_pct === null ? 'text-slate-400' : r.mom_pct >= 0 ? 'text-emerald-500' : 'text-red-500'
+                            <td className="px-2.5 py-1.5 text-gray-900 dark:text-white font-bold">{r.period}</td>
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-700 dark:text-slate-300 font-bold">{formatMoney(r.revenue)}</td>
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{r.orders.toLocaleString()}</td>
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{formatMoney(r.aov)}</td>
+                            <td className={`px-2.5 py-1.5 text-end font-extrabold tabular-nums ${
+                              r.mom_pct === null ? '' : r.mom_pct >= 0 ? 'text-emerald-500' : 'text-red-500'
                             }`}>
-                              {r.mom_pct !== null ? `${r.mom_pct >= 0 ? '+' : ''}${r.mom_pct}%` : '—'}
+                              {r.mom_pct !== null ? `${r.mom_pct >= 0 ? '+' : ''}${r.mom_pct}%` : <BaselineBadge />}
                             </td>
-                            <td className={`px-4 py-3 text-end font-extrabold tabular-nums ${
-                              r.yoy_pct === null ? 'text-slate-400' : r.yoy_pct >= 0 ? 'text-blue-500' : 'text-red-400'
+                            <td className={`px-2.5 py-1.5 text-end font-extrabold tabular-nums ${
+                              r.yoy_pct === null ? '' : r.yoy_pct >= 0 ? 'text-blue-500' : 'text-red-400'
                             }`}>
-                              {r.yoy_pct !== null ? `${r.yoy_pct >= 0 ? '+' : ''}${r.yoy_pct}%` : '—'}
+                              {r.yoy_pct !== null ? `${r.yoy_pct >= 0 ? '+' : ''}${r.yoy_pct}%` : <BaselineBadge />}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={monthly.length} />
                     </table>
                   ) : (
                     <table className="w-full text-left text-xs border-collapse">
@@ -479,20 +456,21 @@ function nextPeriod(p: string): string {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100 dark:divide-white/5 font-medium">
-                        {quarterly.map((r) => (
+                        {topSlice(quarterly).map((r) => (
                           <tr key={r.period} className="hover:bg-blue-50/10 dark:hover:bg-white/5">
-                            <td className="px-4 py-3 text-gray-900 dark:text-white font-bold">{r.period}</td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-700 dark:text-slate-300 font-bold">{formatMoney(r.revenue)}</td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">{r.orders.toLocaleString()}</td>
-                            <td className="px-4 py-3 text-end tabular-nums text-slate-600 dark:text-slate-400">{formatMoney(r.aov)}</td>
-                            <td className={`px-4 py-3 text-end font-extrabold tabular-nums ${
-                              r.qoq_pct === null ? 'text-slate-400' : r.qoq_pct >= 0 ? 'text-emerald-500' : 'text-red-500'
+                            <td className="px-2.5 py-1.5 text-gray-900 dark:text-white font-bold">{r.period}</td>
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-700 dark:text-slate-300 font-bold">{formatMoney(r.revenue)}</td>
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{r.orders.toLocaleString()}</td>
+                            <td className="px-2.5 py-1.5 text-end tabular-nums text-slate-600 dark:text-slate-400">{formatMoney(r.aov)}</td>
+                            <td className={`px-2.5 py-1.5 text-end font-extrabold tabular-nums ${
+                              r.qoq_pct === null ? '' : r.qoq_pct >= 0 ? 'text-emerald-500' : 'text-red-500'
                             }`}>
-                              {r.qoq_pct !== null ? `${r.qoq_pct >= 0 ? '+' : ''}${r.qoq_pct}%` : '—'}
+                              {r.qoq_pct !== null ? `${r.qoq_pct >= 0 ? '+' : ''}${r.qoq_pct}%` : <BaselineBadge />}
                             </td>
                           </tr>
                         ))}
                       </tbody>
+                      <TopNote total={quarterly.length} />
                     </table>
                   )}
                 </div>

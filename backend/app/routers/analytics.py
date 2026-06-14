@@ -1,11 +1,14 @@
 """Analytics router — serves cached module results from analysis_results_cache."""
 
+import io
 import uuid
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
+from app.core.excel_export import XLSX_MEDIA_TYPE, build_module_xlsx
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
@@ -49,6 +52,16 @@ _ANALYSIS_TYPE_MAP: dict[str, str] = {
     "clv": "A17_clv_prediction",
     "sentiment": "A18_sentiment_analysis",
 }
+
+# Short-prefix aliases derived from the module registry: 'a01' → 'A01_revenue_summary',
+# 'p03' → 'P03_brand_performance', … (the frontend widgets use these short ids).
+try:
+    import schema as _schema  # mounted from worker/schema.py (compose volume)
+    _ANALYSIS_TYPE_MAP.update({
+        key.split("_")[0].lower(): key for key in _schema.MODULES.keys()
+    })
+except Exception:  # pragma: no cover — schema mount missing in exotic setups
+    pass
 
 
 def _resolve_latest_job(user_id: uuid.UUID, db: Session) -> uuid.UUID | None:
@@ -117,8 +130,104 @@ def get_analytics_summary(
         .all()
     )
 
-    modules: dict[str, Any] = {r.analysis_type: r.result_json for r in results}
+    # Strip the uncapped `export` block from the dashboard payload — full data
+    # is served on demand by GET /analytics/{analysis_type}/export instead.
+    modules: dict[str, Any] = {
+        r.analysis_type: (
+            {k: v for k, v in r.result_json.items() if k != "export"}
+            if isinstance(r.result_json, dict)
+            else r.result_json
+        )
+        for r in results
+    }
     return AnalyticsSummaryOut(job_id=job_id, modules=modules)
+
+
+@router.get(
+    "/{analysis_type}/export",
+    summary="Get the FULL (uncapped) result arrays for a module",
+)
+def get_analytics_export(
+    analysis_type: str,
+    job_id: uuid.UUID | None = Query(default=None, description="Filter by specific upload job"),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Serve the module's uncapped `export` block.
+
+    Modules cap their display arrays (top 20/25/50) for dashboard payload size;
+    the full result set — every customer/product/order the analysis covered —
+    is stored under `result_json["export"]` and only served here, on demand.
+    """
+    db_type = _ANALYSIS_TYPE_MAP.get(analysis_type, analysis_type)
+
+    if not job_id:
+        job_id = _resolve_latest_job(current_user.id, db)
+        if not job_id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="No completed upload jobs found. Upload a CSV first.",
+            )
+
+    job = db.query(UploadJob).filter(
+        UploadJob.id == job_id, UploadJob.user_id == current_user.id
+    ).first()
+    if not job:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
+
+    result = _get_result(db_type, job_id, db)
+    payload = result.result_json if isinstance(result.result_json, dict) else {}
+    export = payload.get("export")
+    if not export:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No export block for this module (re-run the analysis to generate one).",
+        )
+    return {"module": db_type, "job_id": str(job_id), "export": export}
+
+
+@router.get(
+    "/{analysis_type}/export.xlsx",
+    summary="Download a module's full results as a formatted multi-sheet Excel workbook",
+)
+def get_analytics_export_xlsx(
+    analysis_type: str,
+    job_id: uuid.UUID | None = Query(default=None, description="Filter by specific upload job"),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Build a professionally formatted ``.xlsx`` from the module's result.
+
+    Each logical section (Overview, the full uncapped arrays, …) lands on its
+    own clean sheet. Replaces the old single-CSV dump — Excel reads the UTF-8
+    cells (incl. Arabic) natively with no BOM/encoding issues.
+    """
+    db_type = _ANALYSIS_TYPE_MAP.get(analysis_type, analysis_type)
+
+    if not job_id:
+        job_id = _resolve_latest_job(current_user.id, db)
+        if not job_id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="No completed upload jobs found. Upload a CSV first.",
+            )
+
+    job = db.query(UploadJob).filter(
+        UploadJob.id == job_id, UploadJob.user_id == current_user.id
+    ).first()
+    if not job:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
+
+    result = _get_result(db_type, job_id, db)
+    payload = result.result_json if isinstance(result.result_json, dict) else {}
+    workbook = build_module_xlsx(payload)
+
+    filename = f"{db_type}_{job_id}.xlsx"
+    return StreamingResponse(
+        io.BytesIO(workbook),
+        media_type=XLSX_MEDIA_TYPE,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @router.get(

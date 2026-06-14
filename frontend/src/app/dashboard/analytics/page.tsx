@@ -97,14 +97,9 @@ export default function AnalyticsPage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h1 className="text-3xl font-black tracking-tight text-gray-900 dark:text-white">{title}</h1>
-            <p className="text-slate-500 dark:text-slate-400">{subtitle}</p>
           </div>
           
           <div className="flex items-center gap-3">
-            <span className="shrink-0 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-sm font-semibold text-primary">
-              {wiredLabel}
-            </span>
-
             <div className="flex items-center gap-2">
               {isCustomizing ? (
                 <>

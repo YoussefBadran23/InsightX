@@ -245,6 +245,20 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         },
         "clusters": cluster_rows,
         "top_customers_per_cluster": top_per_cluster,
+        # Uncapped: every customer with their assigned cluster + RFM features.
+        "export": {
+            "customers": [
+                {
+                    "customer_id": str(r["customer_id"]),
+                    "cluster_id": int(r["cluster_id"]),
+                    "label": str(label_map.get(int(r["cluster_id"]), f"cluster_{r['cluster_id']}")),
+                    "recency_days": int(r["recency_days"]),
+                    "frequency": int(r["frequency"]),
+                    "monetary": round(float(r["monetary"]), 2),
+                }
+                for r in rfm.to_dict("records")
+            ],
+        },
         "warning": None,
     }
 

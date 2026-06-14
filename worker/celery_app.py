@@ -40,6 +40,9 @@ celery_app = Celery(
         # Importing tasks.analytics fires all 18 @register decorators at worker
         # startup, populating schema.MODULES[key].fn for the pipeline lookup.
         "tasks.analytics",
+        # LLM insight generation — runs on its own 'insights' queue/worker so
+        # slow Gemini calls never starve the analytics + finalize tasks.
+        "tasks.llm_insights",
     ],
 )
 
@@ -74,8 +77,14 @@ celery_app.conf.update(
         
         # Standard analytics go to 'analytics' queue
         "tasks.analytics.*": {"queue": "analytics"},
-        
+
         # Pipeline stages go to the default 'celery' queue
         "tasks.pipeline.*": {"queue": "celery"},
+
+        # LLM insight bullets go to a dedicated 'insights' queue drained by a
+        # separate I/O-bound worker, so 9-30s Gemini calls don't block the
+        # analytics modules or stage6 finalize (which would leave jobs stuck
+        # 'analyzing' until insights drained).
+        "tasks.llm_insights.*": {"queue": "insights"},
     }
 )

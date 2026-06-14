@@ -9,6 +9,7 @@
 import React from 'react';
 import { ShieldCheck, TrendingUp, Lightbulb, AlertTriangle } from 'lucide-react';
 import { useUiStore } from '@/stores/uiStore';
+import { useCurrency } from '@/lib/currency';
 
 export interface Insight {
   type: 'win' | 'opportunity' | 'watch';
@@ -30,6 +31,20 @@ function emphasise(text: string) {
   return text.split(NUM).map((part, i) => (isNum(part)
     ? <strong key={i} className="font-semibold text-gray-900 dark:text-white">{part}</strong>
     : <span key={i}>{part}</span>));
+}
+
+// The model bakes USD amounts straight into the bullet text ("$1,234" in English,
+// "1,234 دولار" in Arabic). Module data is base-USD, so we re-run those amounts
+// through formatMoney — converting + formatting to the user's selected currency —
+// so insights stay consistent with the charts and react to the currency switcher.
+const MONEY_USD = /\$\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s*دولار[ً-ْا]*/g;
+function convertCurrency(text: string, fmt: (v: number) => string): string {
+  if (!text) return text;
+  return text.replace(MONEY_USD, (m, usd, arabic) => {
+    const raw = (usd ?? arabic ?? '').replace(/,/g, '');
+    const n = parseFloat(raw);
+    return Number.isFinite(n) ? fmt(n) : m;
+  });
 }
 
 const humanize = (key: string) =>
@@ -118,6 +133,7 @@ function synthesizeFallback(data: any): Insight[] | null {
 
 export function DrawerInsights({ insights, data }: DrawerInsightsProps) {
   const language = useUiStore((s) => s.language);
+  const { formatMoney } = useCurrency();
   const ar = language === 'ar';
 
   const blocks = insights && insights.length > 0 ? insights : synthesizeFallback(data);
@@ -138,12 +154,16 @@ export function DrawerInsights({ insights, data }: DrawerInsightsProps) {
       };
 
   return (
-    <div className="mt-8 rounded-xl border border-gray-100 bg-gradient-to-br from-indigo-50/50 to-white p-5 dark:border-white/5 dark:from-[#1c222e]/50 dark:to-transparent">
-      <div className="flex items-center gap-2 mb-4">
+    // Gapless drawer rule: the drawer body separates sections with dividers,
+    // so this block carries no outer margin — just its own border + padding.
+    <div className="rounded-xl border border-gray-100 bg-gradient-to-br from-indigo-50/50 to-white p-3 dark:border-white/5 dark:from-[#1c222e]/50 dark:to-transparent">
+      <div className="flex items-center gap-2 mb-2">
         <ShieldCheck className="h-4 w-4 text-indigo-500" />
         <h3 className="text-sm font-bold text-gray-900 dark:text-white">{L.aiInsightsTitle}</h3>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* auto-fit keeps every block at a readable >=220px and reflows the
+          column count with the viewport instead of squishing 3 fixed columns */}
+      <div className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
         {blocks.map((insight, idx) => {
           let Icon = TrendingUp;
           let colorClass = 'text-emerald-500';
@@ -159,15 +179,15 @@ export function DrawerInsights({ insights, data }: DrawerInsightsProps) {
             label = L.watch;
           }
 
-          const text = ar ? insight.ar : insight.en;
+          const text = convertCurrency(ar ? insight.ar : insight.en, formatMoney);
 
           return (
-            <div key={idx} className="rounded-lg bg-white p-3 shadow-sm border border-gray-100/50 dark:bg-slate-900/50 dark:border-white/5">
+            <div key={idx} className="min-w-0 rounded-lg bg-white p-2.5 shadow-sm border border-gray-100/50 dark:bg-slate-900/50 dark:border-white/5">
               <div className={`flex items-center gap-1 text-[10px] font-bold uppercase mb-1 ${colorClass}`}>
-                <Icon className="h-3 w-3" />
+                <Icon className="h-3 w-3 shrink-0" />
                 {label}
               </div>
-              <div className="text-sm font-medium text-gray-800 dark:text-gray-200 leading-relaxed">
+              <div className="text-xs font-medium text-gray-800 dark:text-gray-200 leading-snug break-words">
                 {emphasise(text)}
               </div>
             </div>

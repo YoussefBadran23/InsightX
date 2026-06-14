@@ -218,11 +218,11 @@ function DowTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
             />
 
             {/* Slide-out Panel */}
-            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ${ar ? 'mr-auto animate-slide-in-left' : 'ml-auto animate-slide-in-right'}`}>
-              <div dir={ar ? 'rtl' : 'ltr'} className="flex h-full flex-col overflow-hidden">
+            <div className={`relative flex w-full max-w-5xl flex-col bg-white shadow-2xl transition-all duration-300 dark:bg-[#111622] ml-auto animate-slide-in-right`}>
+              <div dir="ltr" className="flex h-full flex-col overflow-hidden">
               
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-white/5">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <ShoppingBag className="h-5 w-5 text-blue-500" />
                   <h2 className="text-base font-bold text-gray-900 dark:text-white">
@@ -241,7 +241,7 @@ function DowTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+              <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 flex flex-col divide-y divide-gray-100 dark:divide-white/5 [&>*]:py-2 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                   
                   {/* Left Column: New vs Returning Customers split */}
@@ -263,7 +263,7 @@ function DowTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
                       </div>
 
                       {/* Split card stats */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-3">
                         {/* New Buyers Card */}
                         <div className="rounded-lg border border-gray-100 p-4 dark:border-white/5 bg-gray-50/20 dark:bg-slate-900/10">
                           <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">{L.newCustomers}</span>
@@ -298,7 +298,7 @@ function DowTooltip({ active, payload }: { active?: boolean; payload?: any[] }) 
                       <h3 className="text-sm font-bold">{L.dowSeasonality}</h3>
                     </div>
 
-                    <div className="rounded-lg border border-gray-100 dark:border-white/5 p-4 bg-gray-50/20 dark:bg-slate-900/10 h-[300px]">
+                    <div className="rounded-lg border border-gray-100 dark:border-white/5 p-4 bg-gray-50/20 dark:bg-slate-900/10 h-[clamp(140px,28vh,300px)]">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={dowData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                           <XAxis

@@ -242,9 +242,9 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
 
     # ── Top at-risk customers ───────────────────────────────────────────────
     names = _name_map(df)
-    top = current.nlargest(TOP_N_AT_RISK, "churn_probability")
-    top_at_risk = [
-        {
+
+    def _risk_row(r: dict) -> dict[str, Any]:
+        return {
             "customer_id":      str(r["customer_id"]),
             "name":             names.get(str(r["customer_id"]), str(r["customer_id"])),
             "churn_probability": float(r["churn_probability"]),
@@ -253,7 +253,12 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             "monetary":         round(float(r["monetary"]), 2),
             "lifespan_days":    int(r["lifespan_days"]),
         }
-        for r in top.to_dict("records")
+
+    top_at_risk = [_risk_row(r) for r in current.nlargest(TOP_N_AT_RISK, "churn_probability").to_dict("records")]
+    # Uncapped: EVERY current customer with their churn probability.
+    all_scored = [
+        _risk_row(r)
+        for r in current.sort_values("churn_probability", ascending=False).to_dict("records")
     ]
 
     return {
@@ -270,6 +275,7 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "risk_buckets": risk_buckets,
         "feature_importance": feature_importance,
         "top_at_risk": top_at_risk,
+        "export": {"customers": all_scored},
         "warning": None,
     }
 
@@ -325,9 +331,9 @@ def _heuristic_score(df: pd.DataFrame, snapshot: pd.Timestamp,
     ]
 
     names = _name_map(df)
-    top = cur.nlargest(TOP_N_AT_RISK, "churn_probability")
-    top_at_risk = [
-        {
+
+    def _risk_row(r: dict) -> dict[str, Any]:
+        return {
             "customer_id":      str(r["customer_id"]),
             "name":             names.get(str(r["customer_id"]), str(r["customer_id"])),
             "churn_probability": float(r["churn_probability"]),
@@ -336,7 +342,11 @@ def _heuristic_score(df: pd.DataFrame, snapshot: pd.Timestamp,
             "monetary":         round(float(r["monetary"]), 2),
             "lifespan_days":    int(r["lifespan_days"]),
         }
-        for r in top.to_dict("records")
+
+    top_at_risk = [_risk_row(r) for r in cur.nlargest(TOP_N_AT_RISK, "churn_probability").to_dict("records")]
+    all_scored = [
+        _risk_row(r)
+        for r in cur.sort_values("churn_probability", ascending=False).to_dict("records")
     ]
 
     return {
@@ -356,6 +366,7 @@ def _heuristic_score(df: pd.DataFrame, snapshot: pd.Timestamp,
         "risk_buckets": risk_buckets,
         "feature_importance": feature_importance,
         "top_at_risk": top_at_risk,
+        "export": {"customers": all_scored},
         "warning": (
             "Logistic Regression couldn't train (degenerate labels — dataset is "
             "one-time-buyer heavy). Showing recency-based churn decay instead."

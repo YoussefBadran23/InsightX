@@ -139,6 +139,13 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_sentiment":  bucket_stats,
         "happy_high_value":  [_to_record(r) for r in happy_top.to_dict("records")][:5],
         "angry_high_value":  [_to_record(r) for r in angry_top.to_dict("records")][:5],
+        # Uncapped: every commenting customer's sentiment + LTV profile.
+        "export": {
+            "customers": [
+                _to_record(r)
+                for r in per_cust.sort_values("lifetime_value", ascending=False).to_dict("records")
+            ],
+        },
         "warning": None,
     }
 

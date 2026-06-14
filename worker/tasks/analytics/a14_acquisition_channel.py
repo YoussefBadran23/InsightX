@@ -242,5 +242,10 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         "by_channel": by_channel,
         "monthly_acquisition": monthly_acquisition,
         "channel_x_segment": channel_x_segment,
+        "export": {
+            "channel_summary": by_channel,
+            "monthly_acquisition": monthly_acquisition or [],
+            "channel_x_segment": channel_x_segment or [],
+        },
         "warning": None,
     }

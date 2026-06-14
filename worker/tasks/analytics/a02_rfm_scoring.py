@@ -240,6 +240,23 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
             for r in seg_summary.to_dict("records")
         ],
         "score_distribution": score_dist,
+        # Full per-customer RFM roster — uncapped, served via /analytics/{key}/export
+        # (stripped from /analytics/summary to keep the dashboard payload small).
+        "export": {
+            "customers": [
+                {
+                    "customer_id": str(r["customer_id"]),
+                    "name": name_map.get(str(r["customer_id"]), str(r["customer_id"])),
+                    "recency_days": int(r["recency_days"]),
+                    "frequency": int(r["frequency"]),
+                    "monetary": round(float(r["monetary"]), 2),
+                    "R": int(r["R"]), "F": int(r["F"]), "M": int(r["M"]),
+                    "RFM_score": str(r["RFM_score"]),
+                    "segment": str(r["segment"]),
+                }
+                for r in rfm.to_dict("records")
+            ],
+        },
         "top_customers": [
             {
                 "customer_id": str(r["customer_id"]),

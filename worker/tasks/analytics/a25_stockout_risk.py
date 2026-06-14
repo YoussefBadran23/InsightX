@@ -130,7 +130,9 @@ def run(df: pd.DataFrame) -> dict[str, Any]:
         },
         "by_tier":    [{"tier": t, "count": c} for t, c in tier_counts.items()],
         "critical_products": [p for p in products if p["tier"] in ("critical", "out_of_stock")][:25],
-        "all_products": products[:100],  # cap payload
+        "all_products": products[:100],  # display cap
+        # Uncapped: every product's stockout-risk row.
+        "export": {"products": products},
         "warning": None,
     }
 
