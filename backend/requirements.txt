@@ -30,7 +30,8 @@ chardet==5.2.0
 rapidfuzz==3.6.1
 
 # Semantic CSV header matching (optional — code falls back to fuzzy if absent).
-# Pulls torch (~200 MB CPU). Comment out if image size matters more than match quality.
+# Needs torch, which the Dockerfile installs CPU-only (see the torch CPU-index
+# step there) so this doesn't drag in the multi-GB CUDA build.
 sentence-transformers==2.7.0
 numpy==1.26.4
 

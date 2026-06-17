@@ -10,8 +10,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies first (layer cache)
+# Install Python dependencies first (layer cache).
 COPY requirements.txt .
+# Install CPU-only torch from the PyTorch CPU index BEFORE the rest, so
+# sentence-transformers reuses it instead of pulling the multi-GB CUDA/GPU build
+# from PyPI (default Linux wheel). Shrinks the image ~6 GB → faster, cheaper
+# droplet deploys. The +cpu wheel satisfies sentence-transformers' torch>=1.11.
+RUN pip install --no-cache-dir torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application source

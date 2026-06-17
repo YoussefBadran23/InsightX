@@ -29,7 +29,6 @@ from app.schemas.auth import (
     ForgotPasswordRequest,
     ResetPasswordRequest,
     ChangePasswordRequest,
-    AdminLoginRequest,
     TokenResponse,
     UserResponse,
     RegisterResponse,
@@ -291,65 +290,3 @@ def reset_password(body: ResetPasswordRequest, db: Session = Depends(get_db)):
     db.commit()
 
     return MessageResponse(message="Password reset successfully. You can now log in.")
-
-
-# ── POST /auth/admin/login ─────────────────────────────────────────────────────
-# Secret endpoint — NOT listed in the normal register/login flow.
-# Triggered only from the ESC-key admin panel on the frontend.
-# Two-layer security: correct password + correct ADMIN_SECRET_KEY.
-
-@router.post(
-    "/admin/login",
-    response_model=TokenResponse,
-    summary="[SECRET] Admin login — requires admin_key handshake",
-    include_in_schema=False,
-)
-@limiter.limit("5/minute")
-def admin_login(request: Request, body: AdminLoginRequest, db: Session = Depends(get_db)):
-    """
-    Secret admin login endpoint.
-    Called by the ESC-triggered admin panel on the frontend.
-
-    Two security layers:
-    1. body.admin_key must match settings.ADMIN_SECRET_KEY
-    2. The user must have role='admin'
-    """
-    # Layer 1 — validate the secret handshake key
-    if body.admin_key != settings.ADMIN_SECRET_KEY:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Unauthorized",
-        )
-
-    # Layer 2 — validate credentials
-    user = (
-        db.query(User)
-        .filter(
-            User.email == body.email,
-            User.role == "admin",
-            User.deleted_at.is_(None),
-        )
-        .first()
-    )
-
-    if not user or not verify_password(body.password, user.hashed_password):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Unauthorized",
-        )
-
-    if not user.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Account is deactivated",
-        )
-
-    user.last_login_at = datetime.now(timezone.utc)
-    db.commit()
-
-    token, expires_in = create_access_token(
-        subject=str(user.id),
-        extra_claims={"role": "admin", "email": user.email},
-    )
-
-    return TokenResponse(access_token=token, expires_in=expires_in)

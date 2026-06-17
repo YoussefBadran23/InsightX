@@ -5,10 +5,8 @@ from functools import lru_cache
 from pydantic_settings import BaseSettings
 
 _WEAK_SECRETS = {
-    "insightx-admin-secret-change-me",
     "insecure-change-me-in-production",
     "dev-secret-key-replace-in-production",
-    "dev-admin-key-replace-in-production",
     "change_me_to_a_long_random_string",
     "9a3b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b",
     "1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a",
@@ -19,10 +17,6 @@ class Settings(BaseSettings):
     # App
     APP_ENV: str = "development"
     LOG_LEVEL: str = "INFO"
-
-    # Admin secret key — frontend sends this on the ESC admin login panel.
-    # Generate with: python -c "import secrets; print(secrets.token_hex(32))"
-    ADMIN_SECRET_KEY: str = "dev-admin-key-replace-in-production"
 
     # JWT — generate with: python -c "import secrets; print(secrets.token_hex(32))"
     SECRET_KEY: str = "dev-secret-key-replace-in-production"
@@ -93,13 +87,6 @@ def get_settings() -> Settings:
         if s.SECRET_KEY in _WEAK_SECRETS or len(s.SECRET_KEY) < 32:
             print(
                 "FATAL: SECRET_KEY is weak or a placeholder. "
-                "Set a strong value (>=32 chars) in .env before running in production.",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-        if s.ADMIN_SECRET_KEY in _WEAK_SECRETS or len(s.ADMIN_SECRET_KEY) < 32:
-            print(
-                "FATAL: ADMIN_SECRET_KEY is weak or a placeholder. "
                 "Set a strong value (>=32 chars) in .env before running in production.",
                 file=sys.stderr,
             )

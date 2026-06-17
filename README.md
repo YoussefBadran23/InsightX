@@ -65,7 +65,7 @@ Minimum values to fill in:
 
 | File             | Variable                        | Notes                                                  |
 | ---------------- | ------------------------------- | ------------------------------------------------------ |
-| `backend/.env`   | `SECRET_KEY`, `ADMIN_SECRET_KEY`| `python -c "import secrets; print(secrets.token_hex(32))"` |
+| `backend/.env`   | `SECRET_KEY`                    | `python -c "import secrets; print(secrets.token_hex(32))"` |
 | `backend/.env`   | `GOOGLE_API_KEY`                | Free key: https://aistudio.google.com/apikey           |
 | `worker/.env`    | `GOOGLE_API_KEY`                | Same key — worker generates the AI insight bullets     |
 | `frontend/.env.local` | `NEXT_PUBLIC_API_URL`      | `http://localhost:8000` for local dev                  |
@@ -80,8 +80,8 @@ Minimum values to fill in:
 **Prerequisites:** Docker Desktop (or Docker Engine + Compose v2).
 
 ```bash
-docker compose up --build -d        # build & start db, redis, backend, worker, frontend
-docker compose exec backend alembic upgrade head   # first run only: create tables
+docker compose up --build -d        # build & start db, redis, backend, worker, worker_insights, frontend
+# Tables are created automatically — the backend runs `alembic upgrade head` on startup, before uvicorn.
 ```
 
 | Service     | URL                          |
@@ -161,14 +161,13 @@ npm run dev                       # http://localhost:3000
 
 ## 4. Production with Docker
 
-`docker-compose.prod.yml` builds optimized images: backend with 4 uvicorn workers (no reload), worker at concurrency 4, and the frontend as a ~150 MB standalone Next.js image (multi-stage build, non-root user).
+`docker-compose.prod.yml` builds optimized images: backend with 4 uvicorn workers (no reload, CPU-only torch), a Celery worker (concurrency 4) plus a dedicated `worker_insights` worker draining the AI-insight queue, and the frontend as a ~150 MB standalone Next.js image (multi-stage build, non-root user). The backend runs database migrations automatically on startup.
 
 ```bash
 # BACKEND_URL is baked into the frontend at build time (NEXT_PUBLIC_*)
 export BACKEND_URL=http://YOUR_SERVER_IP:8000     # or https://api.yourdomain.com
 
-docker compose -f docker-compose.prod.yml up --build -d
-docker compose -f docker-compose.prod.yml exec backend alembic upgrade head
+docker compose -f docker-compose.prod.yml up --build -d   # migrations auto-run on backend startup
 ```
 
 Differences from dev: no source bind-mounts, no exposed DB/Redis ports, uploads live in a named `uploads_data` volume shared by backend and worker, `restart: always`.
@@ -194,7 +193,7 @@ cd InsightX
 
 cp backend/.env.example backend/.env
 cp worker/.env.example  worker/.env
-nano backend/.env   # set SECRET_KEY, ADMIN_SECRET_KEY, GOOGLE_API_KEY,
+nano backend/.env   # set SECRET_KEY, GOOGLE_API_KEY,
                     # FRONTEND_URL=http://YOUR_SERVER_IP:3000  (CORS)
 nano worker/.env    # set GOOGLE_API_KEY
 ```
@@ -211,8 +210,7 @@ export BACKEND_URL=http://YOUR_SERVER_IP:8000
 ### 5.3 Launch
 
 ```bash
-docker compose -f docker-compose.prod.yml up --build -d
-docker compose -f docker-compose.prod.yml exec backend alembic upgrade head
+docker compose -f docker-compose.prod.yml up --build -d   # migrations auto-run on backend startup
 ```
 
 Open firewall ports and visit the app:
@@ -272,9 +270,11 @@ ufw delete allow 3000 && ufw delete allow 8000
 | --------------------------------- | ---------------- | -------------------------------------------- |
 | `DATABASE_URL`                    | backend, worker  | PostgreSQL connection string                 |
 | `REDIS_URL` / `CELERY_BROKER_URL` / `CELERY_RESULT_BACKEND` | backend, worker | Redis broker / results / cache |
-| `SECRET_KEY`, `ADMIN_SECRET_KEY`  | backend          | JWT signing — generate 32+ hex chars         |
+| `SECRET_KEY`                      | backend          | JWT signing — generate 32+ hex chars         |
 | `ACCESS_TOKEN_EXPIRE_MINUTES`     | backend          | JWT lifetime (default 60)                    |
 | `GOOGLE_API_KEY`, `GEMINI_MODEL`  | backend, worker  | Gemini AI insights (default `gemini-2.5-flash`) |
+| `GEMINI_BATCH_SIZE`               | worker           | Modules per Gemini call (default 13 → ~3 calls/upload) |
+| `RUN_ANALYTICS_MODULES`           | worker           | Must be `1` (set in compose) — else all 39 modules run in placeholder mode |
 | `FRONTEND_URL`                    | backend          | Allowed CORS origin                          |
 | `MAX_UPLOAD_SIZE_MB`              | backend          | CSV upload cap (default 100)                 |
 | `SMTP_*`                          | backend          | Password-reset emails (optional)             |

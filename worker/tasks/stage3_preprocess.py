@@ -145,9 +145,33 @@ def stage3_preprocess(self, job_id_str: str) -> str:
             "gender", "customer_segment", "comment_text", "product_name", "category", 
             "subcategory", "brand", "product_description", "supplier"
         ]
+        
+        MAX_LENGTHS = {
+            "country_code": 2,
+            "currency": 3,
+            "gender": 20,
+            "status": 30,
+            "region": 50,
+            "payment_method": 50,
+            "acquisition_channel": 50,
+            "country": 100,
+            "category": 100,
+            "subcategory": 100,
+            "brand": 100,
+            "supplier": 100,
+            "customer_name": 255,
+            "customer_email": 255,
+            "product_name": 500,
+        }
+        
         for col in string_cols:
             if col in df.columns:
                 df[col] = df[col].astype(str).replace("nan", None)
+                
+                if col in MAX_LENGTHS:
+                    max_len = MAX_LENGTHS[col]
+                    df[col] = df[col].apply(lambda x: x[:max_len] if isinstance(x, str) else x)
+                    
                 # For required IDs, generate uuids if missing? No, drop if missing primary keys
                 if col in ["order_id", "customer_id", "product_id"]:
                     df.dropna(subset=[col], inplace=True)

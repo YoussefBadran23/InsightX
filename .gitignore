@@ -92,3 +92,9 @@ test-results/
 playwright-report/
 **/playwright-report/
 
+# === Office temp/lock files & local-only artifacts ===
+~$*
+InsightX_PREVIEW.docx
+worker/.config/
+worker/_eval/results.json
+

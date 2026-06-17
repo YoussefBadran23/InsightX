@@ -12,7 +12,7 @@ class RegisterRequest(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=255)
     password: str = Field(..., min_length=8, max_length=128)
     # Users can only self-register as "user" or "analyst".
-    # Admin accounts are created separately via the secret admin panel.
+    # Admin accounts, if any, are provisioned directly in the database.
     role: str = Field(default="user", pattern="^(user|analyst)$")
 
 
@@ -33,14 +33,6 @@ class ResetPasswordRequest(BaseModel):
 class ChangePasswordRequest(BaseModel):
     current_password: str
     new_password: str = Field(..., min_length=8, max_length=128)
-
-
-class AdminLoginRequest(BaseModel):
-    """Used exclusively by the secret ESC-triggered admin login panel."""
-    email: EmailStr
-    password: str
-    # Anti-bot header — the frontend sends a secret handshake value
-    admin_key: str = Field(..., min_length=1)
 
 
 # ── Response shapes ───────────────────────────────────────────────────────────

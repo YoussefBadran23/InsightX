@@ -62,13 +62,3 @@ def get_current_user(
             detail="Account is deactivated",
         )
     return user
-
-
-def require_admin(current_user: User = Depends(get_current_user)) -> User:
-    """Dependency that restricts access to admin-role users only."""
-    if current_user.role != "admin":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Admin role required",
-        )
-    return current_user
