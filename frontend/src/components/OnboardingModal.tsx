@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { UploadCloud, CheckCircle2, Loader2, AlertCircle, FileText, ChevronDown, ChevronRight, Check, AlertTriangle, Info, LogOut } from 'lucide-react';
+import { UploadCloud, CheckCircle2, Loader2, AlertCircle, FileText, ChevronDown, ChevronRight, Check, AlertTriangle, Info, LogOut, X } from 'lucide-react';
 import { uploadApi, jobsApi, authApi } from '@/lib/api';
 import { useAuthStore } from '@/stores/authStore';
 import { useUiStore } from '@/stores/uiStore';
@@ -11,6 +11,7 @@ type Stage = 'upload' | 'uploading' | 'reviewing' | 'confirming' | 'processing' 
 
 interface OnboardingModalProps {
   onComplete: () => void;
+  onCancel: () => void;
 }
 
 interface Mapping {
@@ -37,7 +38,7 @@ interface SchemaColumn {
   group: string;
 }
 
-export function OnboardingModal({ onComplete }: OnboardingModalProps) {
+export function OnboardingModal({ onComplete, onCancel }: OnboardingModalProps) {
   const logout = useAuthStore((s) => s.logout);
   const language = useUiStore((s) => s.language);
   const [stage, setStage] = useState<Stage>('upload');
@@ -317,16 +318,28 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
       <div className="relative w-full max-w-3xl bg-white dark:bg-[#16162a] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/5 overflow-hidden flex flex-col max-h-[90vh]">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-purple-500 to-pink-500" />
 
-        {/* Escape hatch — always reachable so a stuck modal can't lock the user out. */}
-        <button
-          type="button"
-          onClick={logout}
-          className="absolute top-3 end-4 z-10 flex items-center gap-1.5 text-xs text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
-          aria-label={t('onb_signOut', language)}
-        >
-          <LogOut className="w-3.5 h-3.5" />
-          <span>{t('onb_signOut', language)}</span>
-        </button>
+        {/* Escape hatches — always reachable so a stuck modal can't lock the user
+            out. Cancel just dismisses; Sign out is the harder fallback. */}
+        <div className="absolute top-3 end-4 z-10 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+            aria-label={t('onb_cancel', language)}
+          >
+            <X className="w-3.5 h-3.5" />
+            <span>{t('onb_cancel', language)}</span>
+          </button>
+          <button
+            type="button"
+            onClick={logout}
+            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
+            aria-label={t('onb_signOut', language)}
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>{t('onb_signOut', language)}</span>
+          </button>
+        </div>
 
         <div className="p-6 sm:p-8 flex-1 overflow-y-auto">
           {/* ── Upload stage ── */}
@@ -457,12 +470,20 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
                   {t('onb_completeDesc', language)}
                 </p>
               </div>
-              <button
-                onClick={onComplete}
-                className="mt-4 bg-primary hover:bg-primary-hover text-white font-semibold py-3 px-8 rounded-xl shadow-lg transition-all duration-200"
-              >
-                {t('onb_viewDashboard', language)}
-              </button>
+              <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  onClick={retry}
+                  className="bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-gray-900 dark:text-white font-semibold py-3 px-8 rounded-xl transition-all duration-200"
+                >
+                  {t('onb_uploadAnother', language)}
+                </button>
+                <button
+                  onClick={onComplete}
+                  className="bg-primary hover:bg-primary-hover text-white font-semibold py-3 px-8 rounded-xl shadow-lg transition-all duration-200"
+                >
+                  {t('onb_viewDashboard', language)}
+                </button>
+              </div>
             </div>
           )}
 

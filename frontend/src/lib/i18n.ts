@@ -312,6 +312,8 @@ const translations = {
     onb_error: 'Something Went Wrong',
     onb_tryAgain: 'Try Again',
     onb_signOut: 'Sign out',
+    onb_cancel: 'Cancel',
+    onb_uploadAnother: 'Upload another CSV',
 
     // ── Settings ──
     settings_title: 'Settings',
@@ -645,6 +647,8 @@ const translations = {
     onb_error: 'حدث خطأ ما',
     onb_tryAgain: 'حاول مرة أخرى',
     onb_signOut: 'تسجيل الخروج',
+    onb_cancel: 'إلغاء',
+    onb_uploadAnother: 'رفع ملف CSV آخر',
 
     // ── Settings ──
     settings_title: 'الإعدادات',

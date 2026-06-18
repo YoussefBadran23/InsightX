@@ -98,6 +98,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       localStorage.setItem(`insightx_onboarded_${user.id}`, '1');
     }
     setShowOnboarding(false);
+    // The modal renders over /dashboard/upload (the home page funnels first-run
+    // accounts there), so closing it alone leaves the user stranded on upload.
+    // Send them to the dashboard home, which now has data to render.
+    router.push('/dashboard');
+  };
+
+  // Dismiss without uploading — mark onboarded so we don't nag again; the user
+  // can still upload anytime from the regular /dashboard/upload page.
+  const handleOnboardingCancel = () => {
+    if (typeof window !== 'undefined' && user?.id) {
+      localStorage.setItem(`insightx_onboarded_${user.id}`, '1');
+    }
+    setShowOnboarding(false);
   };
 
   useEffect(() => {
@@ -342,7 +355,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </main>
 
       {showOnboarding && (
-        <OnboardingModal onComplete={handleOnboardingComplete} />
+        <OnboardingModal onComplete={handleOnboardingComplete} onCancel={handleOnboardingCancel} />
       )}
     </div>
   );
