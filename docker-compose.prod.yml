@@ -60,9 +60,12 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    # Run migrations BEFORE serving so the API never answers requests against a
-    # schema-less DB during the startup window. alembic is idempotent.
-    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4"
+    # Prepare the shared uploads volume — it mounts in root-owned on first use,
+    # which blocks the non-root worker from writing cleaned parquet (stage3
+    # crash-loops on PermissionError). The backend runs as root, so it makes the
+    # tree writable here. Then run migrations BEFORE serving so the API never
+    # answers requests against a schema-less DB. alembic is idempotent.
+    command: sh -c "mkdir -p /app/uploads/cleaned && chmod -R 777 /app/uploads && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4"
 
   # ─────────────────────────────────────────────
   # 4. Celery Worker
@@ -92,6 +95,10 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      # Wait for the backend to prep the shared uploads volume (chmod) so the
+      # non-root worker can write to it without crash-looping on first boot.
+      backend:
+        condition: service_started
     command: celery -A celery_app worker --loglevel=info --concurrency=4 -Q celery,analytics,ml
 
   # ─────────────────────────────────────────────
@@ -121,6 +128,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      backend:
+        condition: service_started
     command: celery -A celery_app worker --loglevel=info --pool=threads --concurrency=4 -Q insights
 
   # ─────────────────────────────────────────────
