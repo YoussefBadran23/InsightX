@@ -217,8 +217,8 @@ export default function SegmentationPage() {
   const activeAvgEng = "84%"; // Placeholder for visual consistency with user's HTML
 
   return (
-    <div className="flex flex-1 overflow-hidden relative h-full bg-slate-50 dark:bg-[#0f1115]">
-      <main className="flex-1 flex flex-col min-w-0 relative">
+    <div className="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden relative h-full bg-slate-50 dark:bg-[#0f1115]">
+      <main className="flex-1 flex flex-col min-w-0 relative min-h-[60vh] lg:min-h-0">
         <div 
           className={`absolute inset-0 w-full h-full overflow-hidden bg-[#f0f4f8] dark:bg-[#0f1115] bubble-container group ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
           onMouseDown={handleMouseDown}
@@ -340,7 +340,7 @@ export default function SegmentationPage() {
       </main>
 
           {/* Right Sidebar */}
-      <aside className="w-[380px] bg-white dark:bg-[#1a1d21] border-l border-slate-200 dark:border-[#282e39] flex flex-col shrink-0 shadow-xl relative transition-all">
+      <aside className="w-full lg:w-[380px] bg-white dark:bg-[#1a1d21] border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-[#282e39] flex flex-col shrink-0 shadow-xl relative transition-all">
         <div className="p-6 border-b border-slate-100 dark:border-[#282e39] bg-white dark:bg-[#1a1d21]">
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-slate-900 dark:text-white text-lg font-bold flex items-center gap-2">

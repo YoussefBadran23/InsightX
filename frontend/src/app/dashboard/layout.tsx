@@ -208,22 +208,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex flex-1 flex-col h-full relative overflow-y-auto custom-scrollbar">
+      <main className="flex flex-1 flex-col h-full relative overflow-y-auto overflow-x-hidden custom-scrollbar">
         {/* Header */}
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 dark:border-surface-border bg-white/95 dark:bg-background-dark/95 backdrop-blur px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-gray-200 dark:border-surface-border bg-white/95 dark:bg-background-dark/95 backdrop-blur px-3 sm:px-6 lg:px-8 py-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {/* Hamburger — opens the sidebar overlay on small screens */}
             <button
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
-              className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
+              className="shrink-0 rounded-lg p-2 text-slate-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h2 className="text-gray-900 dark:text-white text-lg sm:text-xl font-bold">{t('nav_dashboard', language)}</h2>
+            <h2 className="truncate text-gray-900 dark:text-white text-lg sm:text-xl font-bold">{t('nav_dashboard', language)}</h2>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3 md:gap-4">
             <button onClick={() => setShowOnboarding(true)} className="btn btn-primary btn-sm flex items-center gap-2">
               <span className="text-lg leading-none">+</span>
               <span className="hidden sm:inline">{t('nav_newAnalysis', language)}</span>

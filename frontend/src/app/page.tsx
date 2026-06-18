@@ -47,7 +47,7 @@ export default function LandingPage() {
             {/* Left Column */}
             <div className="lg:col-span-6 flex flex-col justify-center text-center lg:text-left space-y-8">
               <div className="space-y-4">
-                <h1 className="font-bold text-5xl lg:text-7xl leading-tight text-gray-900 dark:text-white">
+                <h1 className="font-bold text-4xl sm:text-5xl lg:text-7xl leading-tight text-gray-900 dark:text-white">
                   {t('tagline', language)} <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-pink-500">
                     {t('tagline2', language)}

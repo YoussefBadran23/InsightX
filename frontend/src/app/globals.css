@@ -66,6 +66,12 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   min-height: 100vh;
+  /* Belt-and-suspenders against a single stray wide element triggering a
+     horizontal scroll on mobile (the classic "everything looks shifted /
+     overlapping" symptom). The dashboard header sticks inside <main>, not
+     <body>, so clipping the body's x-axis doesn't affect it. */
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* ── Custom Scrollbar ───────────────────────────────────────────────────── */

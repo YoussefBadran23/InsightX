@@ -42,7 +42,7 @@ function KpiCard({
 }) {
   const language = useUiStore((s) => s.language);
   return (
-    <div className="group relative flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-white/5 dark:bg-surface-card">
+    <div className="group relative flex flex-col gap-2 rounded-xl border border-gray-200 bg-white p-4 sm:p-6 shadow-sm dark:border-white/5 dark:bg-surface-card">
       {fullValue && fullValue !== value && (
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap rounded-lg bg-gray-900 dark:bg-black px-3 py-1.5 text-sm font-medium text-white opacity-0 shadow-xl transition-all duration-200 group-hover:-top-10 group-hover:opacity-100 pointer-events-none">
           {fullValue}
@@ -54,7 +54,7 @@ function KpiCard({
         <Icon className="h-6 w-6 text-primary" />
       </div>
       <div className="mt-1 flex items-baseline gap-3">
-        <p className="text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white">{value}</p>
+        <p className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white truncate">{value}</p>
         <DeltaPill delta={delta} />
       </div>
     </div>

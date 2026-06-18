@@ -91,7 +91,7 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 md:p-8">
+    <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 animate-fade-in">
         {/* ── Header & Toolbar ── */}
         <div className="flex flex-wrap items-end justify-between gap-3">
