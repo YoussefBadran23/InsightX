@@ -1,5 +1,7 @@
 # InsightX
 
+[![CI](https://github.com/YoussefBadran23/InsightX/actions/workflows/ci.yml/badge.svg)](https://github.com/YoussefBadran23/InsightX/actions/workflows/ci.yml)
+
 **Self-service e-commerce analytics platform.** Upload your sales CSV — InsightX cleans it, runs 39 analytics modules (revenue, RFM, market basket, cohort retention, churn prediction, forecasting, and more), and serves interactive dashboards with AI-generated insights. Full English/Arabic (RTL) support.
 
 ---
@@ -263,6 +265,20 @@ ufw delete allow 3000 && ufw delete allow 8000
 - **Backups:** `docker compose -f docker-compose.prod.yml exec db pg_dump -U $POSTGRES_USER $POSTGRES_DB > backup.sql`
 
 ---
+
+## Continuous integration
+
+Every push and every pull request runs the GitHub Actions workflow in `.github/workflows/ci.yml`. It has three jobs that run side by side:
+
+| Job        | What it runs |
+| ---------- | ------------ |
+| `backend`  | Starts PostgreSQL 16 and Redis 7 (with `infrastructure/redis.conf`), runs `alembic upgrade head`, then `tests/test_db.py` and `tests/test_redis.py` |
+| `worker`   | `pytest tests` in `worker/` (module registry, shared coercers and edge cases) |
+| `frontend` | `npm ci` and `npm run build`. Lint and type check are reported only. `npm test` runs once a test script exists |
+
+Not run in CI yet: `backend/tests/test_api.py` (needs the full Docker stack and the demo data), the Redis to Celery round-trip test (needs a running worker) and the worker tests that read processed demo parquet files (they skip themselves when the files are missing). `pytest` is not listed in the requirements files, so the workflow installs it on its own.
+
+A failing run blocks a merge only after branch protection for `main` requires the `backend`, `worker` and `frontend` checks (GitHub: Settings > Branches).
 
 ## Environment variables reference
 
