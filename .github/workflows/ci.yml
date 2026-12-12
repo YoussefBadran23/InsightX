@@ -1,0 +1,174 @@
+# Continuous integration for InsightX (issue 10, requirement NFR-07, risk R-06).
+#
+# When it runs: on every push, on every pull request, and by hand
+# (Actions tab, "Run workflow").
+#
+# What it runs:
+#   backend   Starts PostgreSQL and Redis (Redis uses infrastructure/redis.conf), applies the
+#             Alembic migrations, then runs backend/tests/test_db.py and test_redis.py.
+#   worker    Runs worker/tests (module registry, shared coercers and edge cases).
+#   frontend  Installs the packages, builds the app, reports lint and type-check results,
+#             and runs "npm test" as soon as a test script exists.
+#
+# What it does not run yet (these need the full Docker stack and the demo data):
+#   backend/tests/test_api.py, the Redis to Celery round-trip test, and the worker tests
+#   that read the processed demo parquet files (they skip themselves when the files are missing).
+#
+# A failing run blocks a merge only after branch protection for main requires the
+# checks "backend", "worker" and "frontend" (GitHub: Settings > Branches).
+
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer run for the same branch and event replaces an older one. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: insightx_user
+          POSTGRES_PASSWORD: insightx_pass
+          POSTGRES_DB: insightx_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U insightx_user -d insightx_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://insightx_user:insightx_pass@localhost:5432/insightx_db
+      REDIS_URL: redis://localhost:6379/0
+      CELERY_BROKER_URL: redis://localhost:6379/0
+      CELERY_RESULT_BACKEND: redis://localhost:6379/0
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Start Redis with the project configuration
+        run: |
+          docker run -d --name redis -p 6379:6379 \
+            -v "$GITHUB_WORKSPACE/infrastructure/redis.conf:/usr/local/etc/redis/redis.conf:ro" \
+            redis:7-alpine redis-server /usr/local/etc/redis/redis.conf
+          for i in $(seq 1 30); do
+            if docker exec redis redis-cli ping | grep -q PONG; then
+              echo "Redis is ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs redis
+          exit 1
+
+      - name: Install the backend packages
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          # CPU-only torch first, as in backend/Dockerfile, so pip skips the CUDA build
+          pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt pytest
+
+      - name: Apply the database migrations
+        working-directory: backend
+        run: alembic upgrade head
+
+      # test_db.py runs alembic with cwd=/app, the path used inside the Docker container
+      - name: Make the backend folder available as /app
+        run: sudo ln -s "$GITHUB_WORKSPACE/backend" /app
+
+      - name: Run the backend tests
+        working-directory: backend
+        run: python -m pytest tests/test_db.py tests/test_redis.py -v --tb=short -k "not celery_broker_roundtrip"
+
+  worker:
+    name: worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      RUN_ANALYTICS_MODULES: "1"
+      # The worker imports models from backend/app (see worker/celery_app.py)
+      PYTHONPATH: ${{ github.workspace }}/backend
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: worker/requirements.txt
+
+      - name: Install the worker packages
+        working-directory: worker
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Run the worker tests
+        working-directory: worker
+        run: python -m pytest tests -v --tb=short -rs
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Build the app
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+
+      # Reported only for now, so that existing findings do not block the first CI runs.
+      - name: Lint (reported only)
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Type check (reported only)
+        run: npx tsc --noEmit
+        continue-on-error: true
+
+      # There are no frontend tests yet (issue 12). This step runs them once "npm test" exists.
+      - name: Run the frontend tests
+        run: npm test --if-present
